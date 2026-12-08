@@ -12,7 +12,7 @@ addresses: [0x94A654, 0x57E72C, 0x57F944, 0x1938D0, 0x193764]
 tags: ["menu", "keyboard", "chat"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: gpt-6.1-sol
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
