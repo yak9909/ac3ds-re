@@ -12,7 +12,7 @@ addresses: [0x81B41C, 0x193988, 0x57B238, 0x19FC58, 0x6D1428, 0x2257E8, 0x6D5DA8
 tags: ["menu","layout","map","chat","keyboard"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: gpt-6
+by: gpt-6.1-sol
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
