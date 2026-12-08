@@ -643,7 +643,8 @@ IDA-gpt-6-F007: normal chat parent input wait; result1 enters Out (193988 -> chi
 他地域: USA=001938BC  EUR=001938DC
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x001938AC,line,"F-383 (static + PC ARM): Normal chat BsMenuChat window In calls UiScreen_OpenById(0x23E,parent,0,0). Preferred request-recording hook site for native SWKBD; next 0x1938B0 STR stores real child at parent+0xDC. No device test; do not block here on APT."
-0x001938D0,func,"IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture; hardware unverified): Waits global live keyboard 0x94A654 to clear, then requests generic actor destruction of the parent chat window. Confirms a parent-window retirement phase after keyboard disappearance.
+0x001938D0,func,"[ACNL-F0790] MEDIUM: Waits for the published BsSkb pointer to become null before destroying the parent.
+IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture; hardware unverified): Waits global live keyboard 0x94A654 to clear, then requests generic actor destruction of the parent chat window. Confirms a parent-window retirement phase after keyboard disappearance.
 IDA-gpt-6-F007: waits live94A654==0 before Actor_RequestDestroy(parent); Release193C3C clears manager+492. Do not clear manager slot early or restore old actor pointers."
 0x001938EC,line,"IDA-opus-5.5-F044: state table 0x848BC8 #3 'send' calc. Waits BsSkb close anim (+1396 +20==2), vc_SUBMIT_CHAT, TextManager_SetText(tm,0,-1)."
 0x001938EC,repeatable,"IDA-opus-5.5-F044: state table 0x848BC8 #3 'send' calc. Waits BsSkb close anim (+1396 +20==2), vc_SUBMIT_CHAT, TextManager_SetText(tm,0,-1)."

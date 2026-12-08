@@ -791,3 +791,5 @@
 | ACNL-F0786 | キーボードのMenuFlags0x40と0x80は全体の切り替え中を示さない | MEDIUM | A | active |  |  |
 | ACNL-F0787 | 下画面の退場入口は型別であり共通の破棄要求は入退場を代行しない | MEDIUM | A | active |  |  |
 | ACNL-F0788 | 通常チャット取消と持ち物の戻る要求は異なる受付段から地図同期復帰へ進む | MEDIUM | A | active |  |  |
+| ACNL-F0789 | メニュー共有入力結果はチャット・カタログ・時計設定に使われる | MEDIUM | A | active |  |  |
+| ACNL-F0790 | BsSkbの公開ポインタは初期化完了時に自身を指しReleaseで消える | MEDIUM | A | active |  |  |
