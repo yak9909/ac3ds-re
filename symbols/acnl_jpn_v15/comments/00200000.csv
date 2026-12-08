@@ -52,7 +52,8 @@ dFieldFactory.cpp 由来。vtable は 0x008598BC・0x008598F0・0x00859924・0x0
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0021C76C,func,"BsMenuCatalog init hides BsHandCursor (manager+500), not BsMenuTab (manager+480). It does not set MENU_FLAGS bits 0x08/0x10."
 0x0021CC10,func,BsMenuCatalog update treats MENU_FLAGS bit 0x20 as destroy/close request. This is its only MENU_FLAGS dependency.
-0x0021CF20,func,"Catalog teardown releases catalog resources and sets byte_949D23=1, but does not restore tabs/cursor/player state/field controller or clear lower-menu handshake bits."
+0x0021CF20,func,"[ACNL-F0789] MEDIUM: Catalog end writes shared menu input result 1 for decision index 1, otherwise 0.
+Catalog teardown releases catalog resources and sets byte_949D23=1, but does not restore tabs/cursor/player state/field controller or clear lower-menu handshake bits."
 0x00221190,line,"IDA-opus-5.5-F005: MapBase_PlaceBuildingIcons(map, book, keep): per book slot (x>=16) alloc icon (MapBase_AllocBuildingIcon) and MapBase_PutIconAtTile; then PlacePlayerMark (book 0) and RebuildTouchList. Pools (MapIcon 788B): +0x4 x14 fixed (houses), +0x2B1C x10 count +0xB3B0, +0x49E4 x8 count +0xB3AC. Called once at BsMenuMapVillage create step 9 with (proc+0xA7C,0,1). gohan re-runs it after hiding pools and zeroing counts."
 0x00221190,repeatable,"IDA-opus-5.5-F005: MapBase_PlaceBuildingIcons(map, book, keep): per book slot (x>=16) alloc icon (MapBase_AllocBuildingIcon) and MapBase_PutIconAtTile; then PlacePlayerMark (book 0) and RebuildTouchList. Pools (MapIcon 788B): +0x4 x14 fixed (houses), +0x2B1C x10 count +0xB3B0, +0x49E4 x8 count +0xB3AC. Called once at BsMenuMapVillage create step 9 with (proc+0xA7C,0,1). gohan re-runs it after hiding pools and zeroing counts."
 0x002212B8,line,IDA-opus-5.5-F006: the ONLY call of MapBase_AllocBuildingIcon (no CRO import). The allocator has no bound check; overflow is the game's own behavior (star icon / rail fence vanishes). gohan briefly guarded this BL but removed it per user instruction (do not change game code or limits); gohan now only re-runs the step-9 function when pools fit.
@@ -186,7 +187,8 @@ IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source co
 0x0028501C,func,IDA-gpt-6.1-sol-F001 / MEDIUM: R0=minX世界float*、R1=minZ*、R2=endX*、R3=endZ*。現在のField属性を走査し、対象属性14/18/17/19/44/43/20/47/48/46/246/247/45の外接境界を作る。家の家具マスを16x16全体と取り違えない。0x2853A8とModuleIndoor 0xB06174の範囲検査で照合。
 0x002853A8,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=minX int*、R1=minZ*、R2=maxX inclusive*、R3=maxZ inclusive*。0x28501Cの世界境界→0x317090でマス化、上端を1減らす。利用側ではmax+1にして半開区間へ。Room_TryPutFurnitureAtとModuleIndoorの移動判定の独立使用を照合。
 IDA-gpt-6.1-sol-F005 / HIGH（引数対応は親実測と静的一致）: R0=minX*,R1=minZ*,R2=maxX*,R3=maxZ*。上端を1減らし両端含む範囲へ。2026-10-08実測はx[4,11],z[5,12]。入口起点(8,14)はHHD由来のクランプで探索前に(8,12)へ。占有位置の引数は別で実位置を維持。"
-0x0028C5C0,func,"IDA-gpt-6-F003 (MEDIUM, static ARM + independent source/caller/previous evidence; 2026-10-12): Result46/47 termination paths call vc_UPDATE_MENU only. Restoring the field belongs to the native tab menu-out caller, not this clock window. Direct borrowed-screen caller must provide equivalent restoration."
+0x0028C5C0,func,"[ACNL-F0789] MEDIUM: Result code 46 and shared menu input result 1 permit committing the date.
+IDA-gpt-6-F003 (MEDIUM, static ARM + independent source/caller/previous evidence; 2026-10-12): Result46/47 termination paths call vc_UPDATE_MENU only. Restoring the field belongs to the native tab menu-out caller, not this clock window. Direct borrowed-screen caller must provide equivalent restoration."
 0x0028C5C0,line,"★BsMenuSetupTime_Update — ゲーム内「時計あわせ」ウィンドウの更新 (F-60)。
 根拠: BsMenuSetupTime_Ctor(0x28D254) と同一クラス領域、UiAnim ""G_inout_00"" を回し
 結果コード 46 で時刻を確定、47 で終了処理。

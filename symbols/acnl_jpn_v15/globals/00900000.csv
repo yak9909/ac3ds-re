@@ -455,6 +455,7 @@ address,size,name,type,confidence,source,refs
 0x00949D24,1,g_BsMenuTabCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
 0x00949D25,1,g_BsMenuMapCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
 0x00949D29,1,g_BsMenuSubscreenCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
+0x00949D3B,1,g_MenuInputResult,unsigned __int8,MEDIUM,analysis,ACNL-F0789
 0x00949D4C,4,g_BsMenuMgr,void *,MEDIUM,analysis,ACNL-F0756
 0x00949D68,4,vc_MENU_FLAGS,MenuFlags,,legacy-idb,
 0x00949D88,1,g_BsMenuTabCloseSelectionFlag,unsigned __int8,MEDIUM,analysis,ACNL-F0756
@@ -462,6 +463,7 @@ address,size,name,type,confidence,source,refs
 0x0094A02C,4,g_BsMenuRoomLightSwitch,BsMenuRoomLightSwitch_T022 *,,legacy-idb,
 0x0094A3D0,4,g_RoomTransitionRequestAndCurrentKind,struct RoomTransitionKindPair,,legacy-idb,
 0x0094A5BC,4,g_BsShadowViewMgr,,,legacy-idb,
+0x0094A654,4,g_BsSkb,void *,MEDIUM,analysis,ACNL-F0790
 0x0094A6BC,1,g_BsStrcMgrCreateStep,,,legacy-idb,
 0x0094A6C0,4,g_BsStrcMgr,,,legacy-idb,
 0x0094A6FE,1,vc_ACMESSAGEBOX_2_POINT,,,legacy-idb,
