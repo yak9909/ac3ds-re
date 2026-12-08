@@ -789,3 +789,5 @@
 | ACNL-F0784 | 部屋命令の入口0x565794は上下activeフェーダーの状態1またはnullを要求する | MEDIUM | A | active |  |  |
 | ACNL-F0785 | 下画面の静止とタブcalcの後処理責任は別である | MEDIUM | A | active |  |  |
 | ACNL-F0786 | キーボードのMenuFlags0x40と0x80は全体の切り替え中を示さない | MEDIUM | A | active |  |  |
+| ACNL-F0787 | 下画面の退場入口は型別であり共通の破棄要求は入退場を代行しない | MEDIUM | ? | active |  |  |
+| ACNL-F0788 | 通常チャット取消と持ち物の戻る要求は異なる受付段から地図同期復帰へ進む | MEDIUM | ? | active |  |  |
