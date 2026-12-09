@@ -12,7 +12,7 @@ addresses: [0x8508FC, 0x81B41C, 0x81B310, 0x817154, 0x818B70, 0x81A7A0]
 tags: ["menu"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: gpt-6.1-sol
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
