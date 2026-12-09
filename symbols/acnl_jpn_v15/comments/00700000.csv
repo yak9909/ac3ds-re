@@ -318,6 +318,7 @@ IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ItemParamRecord+0x19の上位4
 IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。R0=ExpHeap/R1=signed alignment→最大連続量。符号はheap+0x50 directionと掛ける。iconは絶対末尾確保の前後、構築後に余白検査。原本ExpHeap+リンク済み新APIで正/反方向・fragment・返却を照合。 根拠 work/codex/out/t022_catalog_fix8/report.md。実機適用は親。
 [ACNL-F0766] MEDIUM（静的命令列＋呼び元／vtable）。74D8B0..R1をabs・power-of-two検査し+50 directionとsigned乗算。sead ExpHeap vtable+40。"
 0x0074DC18,func,IDA-gpt-6.1-sol-F010 / MEDIUM: R0=ExpHeap、R1=size、R2=正alignment、R3=heap+0x74 の探索mode。free list末尾 heap+0x78 からprevへ探索。0x74DC60以降でend-sizeの整列切下げとpadding込みfitを判定。原本ARM1176の末尾alloc 12例と返却を照合。PUSH/POP R4-R7、BX LR。
+0x0074F2A0,repeatable,"[ACNL-F0784] FaderBase and Color/Moment/Wipe vslot+12. LDRB R0,[R0,#5]; BX LR. Reads state without writes: 0=fade-in complete, 1=fade-out-side state (also set directly by Ctor mode=1 and sub_5658E8; no fade-out history guaranteed), 2/3=fade out/in active."
 0x0074F2A8,func,[ACNL-F0732] MEDIUM。VramExpHeap vslot+0x14。CPU側free list head heap+0x4Cからnode+8でたどりnode+0xCを合算。ExpHeapのfree/used offsetとは異なる。ロック取得/解除があるため読み取りだけの測定では呼び出さず同じ走査をPCで行う。
 0x0074F2EC,func,[ACNL-F0732] MEDIUM。VramExpHeap vslot+0x18。alignment最小4・非2冪なら4。free head+0x4C、node+0x14開始を整列、node+0xC量からpaddingを引いた最大。画像が置けても分割用CPUノード確保が失敗し得る。
 0x0074F3FC,func,"[ACNL-F0737] MEDIUM; Number-free input type names; see type comments for prefix extent.
@@ -522,4 +523,3 @@ g_GpuCmdPtr を記録長ぶん進める（＝場所を予約する）。
 0x007ECF98,repeatable,"IDA-opus-5.5-F004: profile 0x80 AcStrcFieldObj factory: new 0x254 then ModuleOutdoor ctor via import veneer 0x1507CC (static.crs anonymous import, CRO seg0 0x00B28D98 at convenience base)."
 0x007EE558,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: profile0xE2のfactory。descriptor0x94EA60の実名AcFtrMusicJacket、8 B ctor/destructor表0x9504CCのctorポインタで照合。曲47/49は家具族74で同じprofileへ。派生実体/描画は未ロードCROのstub0x15056C以降で未確認。
 0x007F1E3C,line,F-90: Type 0xBC factory overwrites the AcFtr base vptrs. Static literal at 0x7F1E48 is 0x7B1428; runtime/code_runtime resolves it to 0x7B1430. Outdoor generic create then reads vptr+8 as ARM instruction 0xE1A04000. Base AcFtr vptrs completed pre/create/post with result 2.
-0x0074F2A0,repeatable,"[ACNL-F0784] FaderBase and Color/Moment/Wipe vslot+12. LDRB R0,[R0,#5]; BX LR. Reads state without writes: 0=fade-in complete, 1=fade-out-side state (also set directly by Ctor mode=1 and sub_5658E8; no fade-out history guaranteed), 2/3=fade out/in active."

@@ -447,6 +447,7 @@ address,size,name,type,confidence,source,refs
 0x00949338,1,g_CatalogPreview,,,legacy-idb,
 0x00949534,4,vc_INSECT_DATA_POINTER,,,legacy-idb,
 0x00949718,4,g_BsMenuBg,void *,MEDIUM,analysis,ACNL-F0756
+0x009499EA,1,g_BsMenuInputCommentActive,,,analysis,ACNL-F0796
 0x009499EC,4,g_ActiveBsMenuItem,void *,,legacy-idb,
 0x009499FC,8,vc_POINTER_FUNC,struct GohanItemActionPmf8,,legacy-idb,
 0x00949C30,1,vc_MAPBOOL,unsigned __int8,,legacy-idb,
@@ -498,6 +499,7 @@ address,size,name,type,confidence,source,refs
 0x009563F4,4,vc_MAX,,,legacy-idb,
 0x00956500,8,vc_REALTIME,unsigned __int64,,legacy-idb,
 0x00957ED4,4,vc_DATAPOINTER,void *,MEDIUM,legacy-idb,ACNL-F0777
+0x009580E1,1,g_TextInputResultReady,,,analysis,ACNL-F0796
 0x009580E6,1,g_guiButtonsBusy,,,legacy-idb,
 0x00958114,4,vc_CHATPOINT,,,legacy-idb,
 0x0096EA94,4,g_GpuCmdPtr,unsigned int *,,legacy-idb,

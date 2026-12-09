@@ -8,6 +8,10 @@ struct ACNL_TownTransferState;
 struct AcnlBsMenuChestPrefixF006;
 struct AcnlButtonNodeSetupF011;
 struct AcnlChangeStockItemPrefixF006;
+struct AcnlControllerOffsetListF103;
+struct AcnlControllerPrefixF005;
+struct AcnlControllerPrefixF103;
+struct AcnlControllerWrapperPrefixF103;
 struct AcnlDragControlPrefixF010;
 struct AcnlDragEndpointsF008;
 struct AcnlDragIconGroupF010;
@@ -27,23 +31,31 @@ struct AcnlLayoutRecordPrefix_F016;
 struct AcnlMenuScreenListF006;
 struct AcnlMenuScreenNodeF006;
 struct AcnlPadReaderPrefix;
+struct AcnlPadReaderPrefixF103;
 struct AcnlPadState;
+struct AcnlPadStateF103;
 struct AcnlPartsDragNodeF010;
 struct AcnlPartsDragNodeF012;
 struct AcnlPlayerInventoryFinanceF010;
 struct AcnlPlayerSave;
 struct AcnlRoomCameraPrefix;
+struct AcnlTouchState;
 struct AcnlUiAnimStorageF010;
 struct AcnlUiMtx34F005;
 struct AcnlUiPoint2;
+struct AcnlUiPoint2F005;
 struct AcnlUiPoint2I;
+struct AcnlUiPoint2IF005;
 struct AcnlUiPoint3F005;
 struct AcnlUiRectF005;
 struct AcnlWordFix65F011;
+struct ArcResAccReader;
 struct AttachProcessEvent;
 struct AttachThreadEvent;
 struct BsMenuRoomLightSwitch_T022;
+struct CameraViewPrefix;
 struct CodeSetHeader;
+struct CommonScrollBar;
 struct CpuRegisters;
 struct DebugEventInfo;
 struct DebuggerBreakExceptionEvent;
@@ -68,6 +80,7 @@ struct GohanItemActionPmf8;
 struct GohanNativeDate;
 struct GpuCmdListStoragePrefix;
 struct IPCStaticBuffer;
+struct InstSelect8;
 struct IslandRuntimeBuilding;
 struct IslandRuntimeData;
 struct IslandRuntimeItem;
@@ -93,6 +106,7 @@ struct NwFontTagProcessor;
 struct NwFontTagProcessorVtable;
 struct NwFontTextBatchGlyph;
 struct NwFontTextBatchPrefix;
+struct NwFontTextWriter;
 struct NwFontTglp;
 struct NwLytAlphaCompare;
 struct NwLytAnimationLink;
@@ -131,7 +145,9 @@ struct RoomCameraPmf8;
 struct RoomCameraProfile20;
 struct RoomTransitionKindPair;
 struct ScheduleInOutEvent;
+struct ScriptWordFix38;
 struct SeadControllerBasePrefix;
+struct SeadControllerMgrPrefix;
 struct SeadControllerPrefix;
 struct SeadControllerWrapperPrefix;
 struct SeadCtrControllerVtable;
@@ -214,14 +230,6 @@ union uint32x4_t;
 union uint64x2_t;
 union uint8x16_t;
 union uint8x8_t;
-struct AcnlTouchState;
-struct CameraViewPrefix;
-struct ScriptWordFix38;
-struct SeadControllerMgrPrefix;
-struct ArcResAccReader;
-struct InstSelect8;
-struct CommonScrollBar;
-struct NwFontTextWriter;
 
 // type: ACNL_BbsPost
 #pragma pack(push, 2)
@@ -406,6 +414,102 @@ enum AcnlClosetMenuIdF006
   AcnlClosetMenu_Normal_F006 = 0x3D,
   AcnlClosetMenu_Warehouse_F006 = 0x89,
 };
+
+// type: AcnlControllerOffsetListF103
+#pragma pack(push, 2)
+struct AcnlControllerOffsetListF103
+{
+  void *prev;
+  void *next;
+  unsigned int count;
+  unsigned int node_offset;
+};
+#pragma pack(pop)
+
+// type: AcnlPointerFlagsF005
+enum __bitmask AcnlPointerFlagsF005
+{
+  AcnlPointerValid_F005 = 0x1,
+  AcnlPointerPressed_F005 = 0x2,
+  AcnlPointerReleased_F005 = 0x4,
+  AcnlPointerClearPosition_F005 = 0x8,
+};
+
+// type: AcnlUiPoint2F005
+#pragma pack(push, 2)
+struct AcnlUiPoint2F005
+{
+  float x;
+  float y;
+};
+#pragma pack(pop)
+
+// type: AcnlUiPoint2IF005
+#pragma pack(push, 2)
+struct AcnlUiPoint2IF005
+{
+  int x;
+  int y;
+};
+#pragma pack(pop)
+
+// type: AcnlControllerPrefixF005
+#pragma pack(push, 2)
+struct AcnlControllerPrefixF005
+{
+  void *vtable;
+  unsigned int pressed;
+  unsigned int released;
+  unsigned int repeat;
+  AcnlPointerFlagsF005 pointer_flags;
+  AcnlUiPoint2IF005 pixel_int;
+  AcnlUiPoint2F005 pointer_min;
+  AcnlUiPoint2F005 pointer_max;
+  unsigned int held_frames[32];
+  unsigned __int8 repeat_delay[32];
+  unsigned __int8 repeat_interval[32];
+  float axis0_press_threshold;
+  float axis1_press_threshold;
+  float axis0_release_threshold;
+  float axis1_release_threshold;
+  int button_count;
+  int axis0_bit;
+  int axis1_bit;
+  int pointer_bit;
+  unsigned int idle_frames;
+  unsigned int held;
+  AcnlUiPoint2F005 pixel_float;
+  AcnlUiPoint2F005 axis0;
+  AcnlUiPoint2F005 axis1;
+  AcnlUiPoint2F005 unk_12C;
+};
+#pragma pack(pop)
+
+// type: AcnlControllerPrefixF103
+#pragma pack(push, 2)
+struct AcnlControllerPrefixF103
+{
+  AcnlControllerPrefixF005 base;
+  unsigned __int8 unk_134;
+  unsigned __int8 unk_135[3];
+  void *manager;
+  AcnlControllerOffsetListF103 addons;
+  AcnlControllerOffsetListF103 wrappers;
+};
+#pragma pack(pop)
+
+// type: AcnlControllerWrapperPrefixF103
+#pragma pack(push, 2)
+struct AcnlControllerWrapperPrefixF103
+{
+  AcnlControllerPrefixF005 base;
+  unsigned __int8 unk_134[16];
+  AcnlControllerPrefixF103 *source;
+  unsigned __int8 enabled;
+  unsigned __int8 unk_149[43];
+  unsigned __int8 source_bit_index[32];
+};
+#pragma pack(pop)
 
 // type: AcnlMenuScreenNodeF006
 #pragma pack(push, 2)
@@ -785,10 +889,34 @@ struct AcnlPadReaderPrefix
 };
 #pragma pack(pop)
 
+// type: AcnlPadReaderPrefixF103
+#pragma pack(push, 2)
+struct AcnlPadReaderPrefixF103
+{
+  void *handle;
+  unsigned int unk_4;
+  unsigned int previous_held;
+  unsigned __int8 unk_C[36];
+  unsigned __int8 seed_previous_held;
+};
+#pragma pack(pop)
+
 // type: AcnlPadState
 #pragma pack(push, 2)
 /// [ACNL-F0737] MEDIUM; 0x10-byte pad output: held/pressed/released at +0/+4/+8 and signed circle x/y at +0xC/+0xE. This is the device cache after ReadPadState, not necessarily raw HID.
 struct AcnlPadState
+{
+  unsigned int held;
+  unsigned int pressed;
+  unsigned int released;
+  __int16 circle_x;
+  __int16 circle_y;
+};
+#pragma pack(pop)
+
+// type: AcnlPadStateF103
+#pragma pack(push, 2)
+struct AcnlPadStateF103
 {
   unsigned int held;
   unsigned int pressed;
@@ -1011,6 +1139,21 @@ enum ArbitrationType
   ARBITRATION_DECREMENT_AND_WAIT_IF_LESS_THAN_TIMEOUT = 0x4,
 };
 
+// type: ArcResAccReader
+#pragma pack(push, 4)
+/// [ACNL-F0768] MEDIUM: object size 584 B. Unverified fields remain unk_. Pointers to undefined object/array element types remain void *.
+struct ArcResAccReader
+{
+  void *vptr;
+  void *resource_accessor;
+  void *arc_data;
+  void *accessor_vptr;
+  unsigned __int8 unk_10[328];
+  void *loaded_arc;
+  unsigned __int8 unk_15C[236];
+};
+#pragma pack(pop)
+
 // type: uint32_t
 typedef unsigned int uint32_t;
 
@@ -1095,6 +1238,461 @@ struct CodeSetHeader
   u32 padding2;
   u64 program_id;
 };
+
+// type: NwLytPaneLink
+#pragma pack(push, 1)
+/// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
+struct NwLytPaneLink
+{
+  NwLytPaneLink *next;                  ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence.
+  NwLytPaneLink *prev;
+};
+#pragma pack(pop)
+
+// type: NwLytAnimationLinkList
+#pragma pack(push, 1)
+/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Empty sentinel points to its own address, not the count word.
+struct NwLytAnimationLinkList
+{
+  unsigned int count;
+  NwLytPaneLink sentinel;
+};
+#pragma pack(pop)
+
+// type: NwLytAnimTransform
+struct NwLytAnimTransform;
+
+// type: NwLytAnimationLink
+#pragma pack(push, 1)
+/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Sentinel stores only the first 8 bytes; real links are 0x10 bytes.
+struct NwLytAnimationLink
+{
+  NwLytPaneLink link;
+  NwLytAnimTransform *transform;
+  unsigned __int16 target_index;
+  unsigned __int8 disabled;
+  unsigned __int8 unk_F;
+};
+#pragma pack(pop)
+
+// type: NwLytDrawContext
+struct NwLytDrawContext;
+
+// type: NwLytDrawInfoVtable
+#pragma pack(push, 1)
+/// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
+struct NwLytDrawInfoVtable
+{
+  void *unk_0;                          ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence.
+  void *unk_4;
+};
+#pragma pack(pop)
+
+// type: NwFontCharWidths
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence.
+struct NwFontCharWidths
+{
+  signed __int8 left;                   ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence.
+  unsigned __int8 glyph_width;
+  signed __int8 char_width;
+};
+#pragma pack(pop)
+
+// type: NwFontCmap
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+struct NwFontCmap
+{
+  unsigned __int16 first_character;     ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+  unsigned __int16 last_character;
+  unsigned __int16 method;
+  unsigned __int8 unk_6[2];
+  NwFontCmap *next;
+};
+#pragma pack(pop)
+
+// type: NwFontCwdh
+#pragma pack(push, 1)
+/// [ACNL-F0717] NwFontCharWidths[last_glyph-first_glyph+1] immediately follows at +8, with stride 3.
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+struct NwFontCwdh
+{
+  unsigned __int16 first_glyph;         ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+  unsigned __int16 last_glyph;
+  NwFontCwdh *next;
+  NwFontCharWidths widths[];
+};
+#pragma pack(pop)
+
+// type: NwFontTglp
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+struct NwFontTglp
+{
+  unsigned __int8 cell_width;           ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+  unsigned __int8 cell_height;
+  signed __int8 baseline;
+  unsigned __int8 max_char_width;
+  unsigned int sheet_bytes;
+  unsigned __int16 sheet_count;
+  unsigned __int16 sheet_format;
+  unsigned __int16 sheet_columns;
+  unsigned __int16 sheet_rows;
+  unsigned __int16 sheet_width;
+  unsigned __int16 sheet_height;
+  void *sheet_data;
+};
+#pragma pack(pop)
+
+// type: NwFontFinf
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+struct NwFontFinf
+{
+  unsigned __int8 unk_0[1];             ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
+  signed __int8 line_feed;
+  unsigned __int16 alternate_glyph;
+  NwFontCharWidths default_widths;
+  unsigned __int8 encoding;
+  NwFontTglp *tglp;
+  NwFontCwdh *cwdh;
+  NwFontCmap *cmap;
+  unsigned __int8 height;
+  unsigned __int8 width;
+  unsigned __int8 ascent;
+  unsigned __int8 unk_17[1];
+};
+#pragma pack(pop)
+
+// type: NwFontGlyph
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence.
+struct NwFontGlyph
+{
+  void *sheet_data;                     ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence.
+  NwFontCharWidths widths;
+  unsigned __int8 height;
+  unsigned __int16 sheet_width;
+  unsigned __int16 sheet_height;
+  unsigned __int16 cell_x;
+  unsigned __int16 cell_y;
+  unsigned __int16 sheet_format;
+  unsigned __int8 unk_12[2];
+  NwFontGlyphTextureDescriptor *texture_descriptor;
+};
+#pragma pack(pop)
+
+// type: NwFontResFontVtable
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence.
+struct NwFontResFontVtable
+{
+  void *unk_0;                          ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence.
+  void *unk_4;
+  int (__fastcall *get_width)(NwFontResFont *font);
+  int (__fastcall *get_height)(NwFontResFont *font);
+  void *unk_10;
+  void *unk_14;
+  void *unk_18;
+  void *unk_1C;
+  void *unk_20;
+  int (__fastcall *get_line_feed)(NwFontResFont *font);
+  void *unk_28;
+  void *unk_2C;
+  void *unk_30;
+  void *unk_34;
+  void *unk_38;
+  void *unk_3C;
+  void (__fastcall *get_glyph)(NwFontResFont *font, NwFontGlyph *glyph, unsigned __int16 character);
+  bool (__fastcall *has_glyph)(NwFontResFont *font, unsigned __int16 character);
+  int (__fastcall *get_encoding)(NwFontResFont *font);
+  void *unk_4C;
+  void *unk_50;
+  void *unk_54;
+  void (__fastcall *set_linear_filter)(NwFontResFont *font, bool at_small, bool at_large);
+  void *unk_5C;
+  void *unk_60;
+  void *unk_64;
+  int (__fastcall *get_glyph_sheet_count)(NwFontResFont *font);
+};
+#pragma pack(pop)
+
+// type: NwFontResFont
+#pragma pack(push, 1)
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Actual size 0x18, confirmed by allocation and independent embedded-object boundary; not 0x20.
+struct NwFontResFont
+{
+  NwFontResFontVtable *vptr;            ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Actual size 0x18, confirmed by allocation and independent embedded-object boundary; not 0x20.
+  void *resource;
+  NwFontFinf *font_info;
+  NwFontGlyphTextureDescriptor *glyph_texture_descriptors;
+  unsigned int filter_flags;
+  unsigned __int16 cached_character;
+  unsigned __int16 cached_glyph;
+};
+#pragma pack(pop)
+
+// type: NwFontGlyphTextureDescriptor
+#pragma pack(push, 1)
+/// [ACNL-F0717] MEDIUM: static producer/consumer evidence. 0x14 stride. Address conversion precedes >>3. +0x11..0x13 are not initialized by Init.
+struct NwFontGlyphTextureDescriptor
+{
+  unsigned int texture_handle;
+  NwFontResFont *font;
+  unsigned int physical_address_div8;
+  unsigned __int16 height;
+  unsigned __int16 width;
+  unsigned __int8 gpu_format;
+  unsigned __int8 unk_11[3];
+};
+#pragma pack(pop)
+
+// type: NwFontTextBatchGlyph
+#pragma pack(push, 1)
+/// [ACNL-F0718] MEDIUM: static producer/consumer evidence. 0x2C bytes. height_delta = -glyph_height * scale_y; positional x/y and UV endpoints are shader input data.
+struct NwFontTextBatchGlyph
+{
+  float width;
+  float height_delta;
+  float x;
+  float y;
+  unsigned int top_color;
+  unsigned int bottom_color;
+  float u0;
+  float v0;
+  float u1;
+  float v1;
+  NwFontGlyphTextureDescriptor *texture_descriptor;
+};
+#pragma pack(pop)
+
+// type: NwFontTextBatchPrefix
+#pragma pack(push, 1)
+/// [ACNL-F0718] Complete fixed header, size 0x28; unknown bytes +A remain unassigned. NwFontTextBatchGlyph[max_chars] follows. glyph_bits is a visited bitmap, NOT font pixels. draw_glyph_limit defaults to 0xFFFF and is separate from allocated capacity.
+/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
+struct NwFontTextBatchPrefix
+{
+  unsigned int max_chars;               ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
+  unsigned __int16 glyph_count;
+  unsigned __int16 draw_glyph_limit;
+  unsigned __int8 built;
+  unsigned __int8 flags;
+  unsigned __int8 unk_A[2];
+  unsigned __int8 *glyph_bits;
+  unsigned int *commands;
+  unsigned int *command_buffer;
+  unsigned int *aux_buffer;
+  unsigned int command_words;
+  unsigned int command_word_capacity;
+  unsigned int first_color_command_word;
+  NwFontTextBatchGlyph glyphs[];
+};
+#pragma pack(pop)
+
+// type: NwLytTextWork
+#pragma pack(push, 1)
+/// [ACNL-F0712] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
+struct NwLytTextWork
+{
+  unsigned __int8 unk_0[316];           ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
+  NwFontTextBatchPrefix *batch;
+  unsigned __int8 unk_140[36];
+  float pane_mtx[3][4];
+  unsigned __int8 unk_194[336];
+};
+#pragma pack(pop)
+
+// type: NwLytDrawInfo
+#pragma pack(push, 1)
+/// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
+struct NwLytDrawInfo
+{
+  NwLytDrawInfoVtable *vptr;            ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence.
+  float projection_mtx[4][4];
+  float view_mtx[3][4];
+  float location_adjust_scale[2];
+  float global_alpha;
+  NwLytTextWork *text_work;
+  unsigned __int8 unk_84[4];
+  unsigned __int8 flags;
+  unsigned __int8 unk_89[3];
+};
+#pragma pack(pop)
+
+// type: NwLytPaneVtable
+#pragma pack(push, 1)
+/// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
+struct NwLytPaneVtable
+{
+  void *unk_0;                          ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence.
+  void *unk_4;
+  void *unk_8;
+  void *unk_C;
+  void *unk_10;
+  void *unk_14;
+  void *unk_18;
+  void *unk_1C;
+  void *unk_20;
+  void *unk_24;
+  void *unk_28;
+  void *unk_2C;
+  void *unk_30;
+  void (__fastcall *animate_recursive)(NwLytPane *pane, unsigned int flags);
+  void (__fastcall *animate_self)(NwLytPane *pane, unsigned int flags);
+  void *unk_3C;
+  void *unk_40;
+  void *unk_44;
+  void (__fastcall *unbind_own_animations)(NwLytPane *pane, NwLytAnimTransform *transform);
+  NwLytAnimationLink *(__fastcall *find_animation_link)(NwLytPane *pane, NwLytAnimTransform *transform);
+  void *unk_50;
+  void *unk_54;
+  void *unk_58;
+  void (__fastcall *calculate_mtx)(NwLytPane *pane, NwLytDrawInfo *draw_info);
+  void *unk_60;
+  void *unk_64;
+  unsigned int *(__fastcall *draw_self)(NwLytPane *pane, unsigned int *cursor, NwLytDrawInfo *draw_info, NwLytDrawContext *draw_context);
+  void *unk_6C;
+};
+#pragma pack(pop)
+
+// type: NwLytPane
+#pragma pack(push, 1)
+/// [ACNL-F0710] MEDIUM, static producer/consumer evidence. children is a sentinel; links point to child+4. flags bit0=visible.
+struct NwLytPane
+{
+  NwLytPaneVtable *vptr;                ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence. children is a sentinel; links point to child+4. flags bit0=visible.
+  NwLytPaneLink sibling_link;
+  NwLytPane *parent;
+  unsigned __int8 unk_10[4];
+  NwLytPaneLink children;
+  NwLytAnimationLinkList animation_links;
+  float translate[3];
+  float rotate[3];
+  float scale[2];
+  float width;
+  float height;
+  float local_mtx[3][4];
+  float global_mtx[3][4];
+  unsigned __int8 unk_B0[4];
+  unsigned __int8 alpha;
+  unsigned __int8 global_alpha;
+  unsigned __int8 base_position;
+  unsigned __int8 flags;
+  unsigned __int8 unk_B8[28];
+};
+#pragma pack(pop)
+
+// type: SsysMaLayoutNodeVtable
+#pragma pack(push, 1)
+/// [ACNL-F0714] MEDIUM: static producer/consumer evidence. Seven slots at 0x900608; Build slot is NOT a one-argument callback.
+struct SsysMaLayoutNodeVtable
+{
+  void *unk_0;
+  void *unk_4;
+  void (__fastcall *replay_recorded_list)(SsysMaLayoutNode *layout);
+  void (__fastcall *calculate)(SsysMaLayoutNode *layout);
+  bool (__fastcall *build)(SsysMaLayoutNode *layout, const char *name, void *resource_holder, unsigned int command_bytes);
+  void (__fastcall *record_pane_tree)(SsysMaLayoutNode *layout);
+  void (__fastcall *setup_projection_matrix)(SsysMaLayoutNode *layout);
+};
+#pragma pack(pop)
+
+// type: SsysMaLayoutNode
+#pragma pack(push, 1)
+/// [ACNL-F0714] view_eye.z is +0xF8; animation_flags is +0xFC, neither is enable/screen.
+/// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
+struct SsysMaLayoutNode
+{
+  SsysMaLayoutNodeVtable *vptr;         ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence.
+  SsysMaLayoutNode *prev;
+  SsysMaLayoutNode *next;
+  unsigned __int8 priority;
+  unsigned __int8 unk_D[19];
+  NwLytPane *root;
+  unsigned __int8 unk_24[4];
+  float width;
+  float height;
+  NwLytDrawInfo draw_info;
+  float inverse_view_mtx[3][4];
+  unsigned __int8 unk_EC[4];
+  float view_eye[3];
+  unsigned int animation_flags;
+  unsigned int command_list_id;
+  unsigned int record_offset;
+  unsigned int record_bytes;
+  unsigned int record_gx_offset;
+  unsigned int record_gx_count;
+  unsigned int replay_state_mask;
+  unsigned int command_capacity_bytes;
+  unsigned __int8 replay_option;
+  unsigned __int8 record_dirty;
+  unsigned __int8 unk_11E[1];
+  unsigned __int8 projection_ready;
+  unsigned __int8 stereo_enabled;
+  unsigned __int8 projection_mode;
+  unsigned __int8 unk_122[18];
+  unsigned int display;
+  unsigned __int8 unk_138[20];
+};
+#pragma pack(pop)
+
+// type: UiAnim
+#pragma pack(push, 4)
+/// [ACNL-F0767] MEDIUM: object size 40 B. Unverified fields remain unk_. Pointers to undefined object/array element types remain void *.
+struct UiAnim
+{
+  void *vptr;
+  float total_frames;
+  float cur_time;
+  float prev_time;
+  float rate;
+  unsigned __int8 flags;
+  unsigned __int8 unk_15[3];
+  NwLytAnimTransform *transform;
+  unsigned __int8 bound;
+  unsigned __int8 unk_1D[1];
+  unsigned __int16 content_count;
+  void *content_work;
+  unsigned __int8 unk_24[4];
+};
+#pragma pack(pop)
+
+// type: CommonScrollBar
+#pragma pack(push, 4)
+/// [ACNL-F0774] MEDIUM/static. Size 0x798, bounded by CatalogBase next field. +6FB: UpdateDrag suppresses when 1; Update clears each frame; exact role unknown. +6DC is nested controller flags (bit 8 input lock). Unnamed callback and geometry fields remain raw.
+struct CommonScrollBar
+{
+  void *vptr;                           ///< +0x0: 299FF0/FF4; vt[4] takes local point
+  ArcResAccReader arc_reader;           ///< +0x4: 299FF8; F0768
+  SsysMaLayoutNode layout;              ///< +0x24C: 29A000 ctor; 2986D4/D8 touch transform
+  UiAnim select_anim;                   ///< +0x398: 299958/95C select resource
+  UiAnim touch_anim;                    ///< +0x3C0: 299968/96C touch resource
+  UiAnim kind_anim;                     ///< +0x3E8: 299978/97C kind resource
+  UiAnim ng_anim;                       ///< +0x410: 299988/98C ng resource
+  unsigned __int8 unk_438[704];
+  unsigned __int8 input_disabled;       ///< +0x6F8: 299E40 setter; controller flags bit8 at 6DC
+  unsigned __int8 unk_6F9[1];
+  unsigned __int8 drag_active;          ///< +0x6FA: 2982F8=1; 2997BC=0; 298674 gate
+  unsigned __int8 drag_blocked_this_frame; ///< +0x6FB: [ACNL-F0776] MEDIUM; 2990E0=1; 29867C..84 skips drag; 299C54..5C clears at next Update
+  unsigned __int8 unk_6FC[32];
+  int top_row;                          ///< +0x71C: 2987B0 store; signed clamp at 2987BC..D4
+  int max_top_row;                      ///< +0x720: 299AD4..AF0 max(0,N-V+1); SetPos clamp
+  float row_offset;                     ///< +0x724: 299440/444 remainder; 29886C clears
+  unsigned __int8 unk_728[28];
+  unsigned __int8 input_mode;           ///< +0x744: 299194/198=2 touch; 29931C/338=3 hand
+  unsigned __int8 unk_745[3];
+  float row_pitch;                      ///< +0x748: 299998/9A4; 299414/41C divide
+  unsigned int row_limit;               ///< +0x74C: 2999C4/C8 rows-1; CalcKnob uses row_limit-1
+  unsigned int item_count;              ///< +0x750: 2999A8/9B4; CalcKnob division
+  unsigned __int8 unk_754[12];
+  void *callback_context;               ///< +0x760: 29A10C stores ctor R1; 29950C loads before callback
+  NwLytPane *knob_pane;                 ///< +0x764: 2995A4 N_btn_00; 2987E0/8818 translate
+  unsigned __int8 unk_768[32];
+  NwLytPane *all_pane;                  ///< +0x788: 299634 N_All; 299B2C/B44 visible
+  unsigned __int8 unk_78C[12];
+};
+#pragma pack(pop)
 
 // type: CpuRegisters
 struct CpuRegisters
@@ -1665,6 +2263,38 @@ struct IPCStaticBuffer
   void *p;
 };
 
+// type: InstSelect8
+#pragma pack(push, 4)
+/// [ACNL-F0773] MEDIUM/static. Size 4812 B (F0769). top_row is scroll_bar.top_row, absolute +0x940. Row words are obtained via vt[25], not stored in a verified member. +0xAB4: legacy reads controller+0xB4 to compare an acquired node; exact role/type not verified (2F7234 stores node, 2F72F0 clears). +0xAEC: 8*28B row-layout storage; +0xBCC: 8*224B node storage; left raw.
+struct InstSelect8
+{
+  void *vptr;                           ///< +0x0: F0769
+  unsigned __int8 unk_4[40];
+  SsysMaLayoutNode layout;              ///< +0x2C: 1C5B10 ctor; 1C5218/21C build
+  UiAnim enter_anim;                    ///< +0x178: 1C5254/258; 1C55BC..D0 bind/start
+  UiAnim leave_anim;                    ///< +0x1A0: 1C5288/28C; CatalogBase ctor
+  unsigned __int8 unk_1C8[80];
+  NwLytPane *frame_pane;                ///< +0x218: 1C5374/37C N_frame_00; 1C55F8 consumer
+  void *row_messages;                   ///< +0x21C: 1C52C0..CC alloc row_count*196; 1B02D8..F4 consumer; element type undefined
+  void *row_layouts;                    ///< +0x220: F0769; 28B elements, +C pane, +10..18 position
+  CommonScrollBar scroll_bar;           ///< +0x224: 1C5B48 ctor; 1C5434/438 init
+  unsigned __int8 scroll_kind;          ///< +0x9BC: 1C5B54 default2; 1C5354 init kind
+  unsigned __int8 unk_9BD[3];
+  int row_count;                        ///< +0x9C0: F0769=8, number of reusable rows
+  int item_count;                       ///< +0x9C4: 1C5424..30 init N; 1C5518 refresh count
+  unsigned int text_capacity;           ///< +0x9C8: 1C52F0..F4 alloc message buffer; ctor1C5B6C=0
+  float row_pitch;                      ///< +0x9CC: 1C53B0..BC row0.y-row1.y; scroll init
+  unsigned __int8 animation_active;     ///< +0x9D0: 1C55DC/5688 set on transition; 1C59F0/5A80 clear
+  unsigned __int8 input_disabled;       ///< +0x9D1: 1B0320..338 maps to controller bit8; 1C56F4 clear
+  unsigned __int8 unk_9D2[42];
+  void *row_nodes;                      ///< +0x9FC: F0769; 1AF898..B0 224B stride
+  unsigned __int8 unk_A00[228];
+  NwLytPane *selection_pane;            ///< +0xAE4: 1AFC38/40 P_slct_00; 1AF958..968 prepend
+  int selected_index;                   ///< +0xAE8: 1AF8D4 new index; 1B06C0/C4 -1 sentinel
+  unsigned __int8 unk_AEC[2016];
+};
+#pragma pack(pop)
+
 // type: IslandRuntimeBuilding
 #pragma pack(push, 2)
 struct __attribute__((packed)) IslandRuntimeBuilding
@@ -1800,30 +2430,6 @@ enum MsgStreamCode
   MSGCODE_Type15 = 0xF,
 };
 
-// type: NwFontCharWidths
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence.
-struct NwFontCharWidths
-{
-  signed __int8 left;                   ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence.
-  unsigned __int8 glyph_width;
-  signed __int8 char_width;
-};
-#pragma pack(pop)
-
-// type: NwFontCmap
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-struct NwFontCmap
-{
-  unsigned __int16 first_character;     ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-  unsigned __int16 last_character;
-  unsigned __int16 method;
-  unsigned __int8 unk_6[2];
-  NwFontCmap *next;
-};
-#pragma pack(pop)
-
 // type: NwFontCmapScanPair
 #pragma pack(push, 1)
 /// [ACNL-F0717] MEDIUM: static producer/consumer evidence. Pairs are sorted by character for binary search.
@@ -1842,142 +2448,6 @@ struct NwFontCmapScanPrefix
   NwFontCmap cmap;
   unsigned __int16 pair_count;
   NwFontCmapScanPair pairs[];
-};
-#pragma pack(pop)
-
-// type: NwFontCwdh
-#pragma pack(push, 1)
-/// [ACNL-F0717] NwFontCharWidths[last_glyph-first_glyph+1] immediately follows at +8, with stride 3.
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-struct NwFontCwdh
-{
-  unsigned __int16 first_glyph;         ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-  unsigned __int16 last_glyph;
-  NwFontCwdh *next;
-  NwFontCharWidths widths[];
-};
-#pragma pack(pop)
-
-// type: NwFontTglp
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-struct NwFontTglp
-{
-  unsigned __int8 cell_width;           ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-  unsigned __int8 cell_height;
-  signed __int8 baseline;
-  unsigned __int8 max_char_width;
-  unsigned int sheet_bytes;
-  unsigned __int16 sheet_count;
-  unsigned __int16 sheet_format;
-  unsigned __int16 sheet_columns;
-  unsigned __int16 sheet_rows;
-  unsigned __int16 sheet_width;
-  unsigned __int16 sheet_height;
-  void *sheet_data;
-};
-#pragma pack(pop)
-
-// type: NwFontFinf
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-struct NwFontFinf
-{
-  unsigned __int8 unk_0[1];             ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Normalized resource body AFTER the 8-byte chunk header; pointers are rebased.
-  signed __int8 line_feed;
-  unsigned __int16 alternate_glyph;
-  NwFontCharWidths default_widths;
-  unsigned __int8 encoding;
-  NwFontTglp *tglp;
-  NwFontCwdh *cwdh;
-  NwFontCmap *cmap;
-  unsigned __int8 height;
-  unsigned __int8 width;
-  unsigned __int8 ascent;
-  unsigned __int8 unk_17[1];
-};
-#pragma pack(pop)
-
-// type: NwFontResFontVtable
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence.
-struct NwFontResFontVtable
-{
-  void *unk_0;                          ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence.
-  void *unk_4;
-  int (__fastcall *get_width)(NwFontResFont *font);
-  int (__fastcall *get_height)(NwFontResFont *font);
-  void *unk_10;
-  void *unk_14;
-  void *unk_18;
-  void *unk_1C;
-  void *unk_20;
-  int (__fastcall *get_line_feed)(NwFontResFont *font);
-  void *unk_28;
-  void *unk_2C;
-  void *unk_30;
-  void *unk_34;
-  void *unk_38;
-  void *unk_3C;
-  void (__fastcall *get_glyph)(NwFontResFont *font, NwFontGlyph *glyph, unsigned __int16 character);
-  bool (__fastcall *has_glyph)(NwFontResFont *font, unsigned __int16 character);
-  int (__fastcall *get_encoding)(NwFontResFont *font);
-  void *unk_4C;
-  void *unk_50;
-  void *unk_54;
-  void (__fastcall *set_linear_filter)(NwFontResFont *font, bool at_small, bool at_large);
-  void *unk_5C;
-  void *unk_60;
-  void *unk_64;
-  int (__fastcall *get_glyph_sheet_count)(NwFontResFont *font);
-};
-#pragma pack(pop)
-
-// type: NwFontResFont
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Actual size 0x18, confirmed by allocation and independent embedded-object boundary; not 0x20.
-struct NwFontResFont
-{
-  NwFontResFontVtable *vptr;            ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Actual size 0x18, confirmed by allocation and independent embedded-object boundary; not 0x20.
-  void *resource;
-  NwFontFinf *font_info;
-  NwFontGlyphTextureDescriptor *glyph_texture_descriptors;
-  unsigned int filter_flags;
-  unsigned __int16 cached_character;
-  unsigned __int16 cached_glyph;
-};
-#pragma pack(pop)
-
-// type: NwFontGlyphTextureDescriptor
-#pragma pack(push, 1)
-/// [ACNL-F0717] MEDIUM: static producer/consumer evidence. 0x14 stride. Address conversion precedes >>3. +0x11..0x13 are not initialized by Init.
-struct NwFontGlyphTextureDescriptor
-{
-  unsigned int texture_handle;
-  NwFontResFont *font;
-  unsigned int physical_address_div8;
-  unsigned __int16 height;
-  unsigned __int16 width;
-  unsigned __int8 gpu_format;
-  unsigned __int8 unk_11[3];
-};
-#pragma pack(pop)
-
-// type: NwFontGlyph
-#pragma pack(push, 1)
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence.
-struct NwFontGlyph
-{
-  void *sheet_data;                     ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence.
-  NwFontCharWidths widths;
-  unsigned __int8 height;
-  unsigned __int16 sheet_width;
-  unsigned __int16 sheet_height;
-  unsigned __int16 cell_x;
-  unsigned __int16 cell_y;
-  unsigned __int16 sheet_format;
-  unsigned __int8 unk_12[2];
-  NwFontGlyphTextureDescriptor *texture_descriptor;
 };
 #pragma pack(pop)
 
@@ -2002,45 +2472,23 @@ struct NwFontTagProcessor
 };
 #pragma pack(pop)
 
-// type: NwFontTextBatchGlyph
-#pragma pack(push, 1)
-/// [ACNL-F0718] MEDIUM: static producer/consumer evidence. 0x2C bytes. height_delta = -glyph_height * scale_y; positional x/y and UV endpoints are shader input data.
-struct NwFontTextBatchGlyph
+// type: NwFontTextWriter
+#pragma pack(push, 4)
+/// [ACNL-F0775] MEDIUM/static. nw::font::TextWriter storage, 100 B. Natural member alignment 4; observed callers use 8-aligned stack. CharWriter base occupies +0..4B; no vptr at +0. +58 initialized to 4: candidate for NW tabWidth (LOW, unnamed). +64 onward belongs to caller/processor, not this object.
+struct NwFontTextWriter
 {
-  float width;
-  float height_delta;
-  float x;
-  float y;
-  unsigned int top_color;
-  unsigned int bottom_color;
-  float u0;
-  float v0;
-  float u1;
-  float v1;
-  NwFontGlyphTextureDescriptor *texture_descriptor;
-};
-#pragma pack(pop)
-
-// type: NwFontTextBatchPrefix
-#pragma pack(push, 1)
-/// [ACNL-F0718] Complete fixed header, size 0x28; unknown bytes +A remain unassigned. NwFontTextBatchGlyph[max_chars] follows. glyph_bits is a visited bitmap, NOT font pixels. draw_glyph_limit defaults to 0xFFFF and is separate from allocated capacity.
-/// [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
-struct NwFontTextBatchPrefix
-{
-  unsigned int max_chars;               ///< [ACNL-F0711] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
-  unsigned __int16 glyph_count;
-  unsigned __int16 draw_glyph_limit;
-  unsigned __int8 built;
-  unsigned __int8 flags;
-  unsigned __int8 unk_A[2];
-  unsigned __int8 *glyph_bits;
-  unsigned int *commands;
-  unsigned int *command_buffer;
-  unsigned int *aux_buffer;
-  unsigned int command_words;
-  unsigned int command_word_capacity;
-  unsigned int first_color_command_word;
-  NwFontTextBatchGlyph glyphs[];
+  unsigned __int8 unk_0[36];
+  float scale_x;                        ///< +0x24: 4D5BA8 default1; 4D51F4 width/font width
+  float scale_y;                        ///< +0x28: 4D5BAC default1; 4D5200 height/font height
+  unsigned __int8 unk_2C[16];
+  void *font;                           ///< +0x3C: 4BAD80/88 TextBox font; 4D51C4 virtual metrics; abstract Font type undefined
+  unsigned __int8 unk_40[12];
+  float width_limit;                    ///< +0x4C: 7E84A8 FLT_MAX; 4BADBC pane width; 7E7C38 consumer
+  float char_spacing;                   ///< +0x50: 7E7D5C/64 horizontal advance; 7E83A0..AC cursor X
+  float line_spacing;                   ///< +0x54: 7E7B08/28 vertical extent; 8268CC..D8 lineFeed*scale_y plus spacing
+  unsigned __int8 unk_58[4];
+  unsigned int draw_flags;              ///< +0x5C: 4BAE74 alignment flags; ctor7E84B0 zero
+  NwFontTagProcessor *tag_processor;    ///< +0x60: 7E849C default; 4BADCC override; 7E7BFC dispatch
 };
 #pragma pack(pop)
 
@@ -2055,42 +2503,6 @@ struct NwLytAlphaCompare
 };
 #pragma pack(pop)
 
-// type: NwLytAnimTransform
-struct NwLytAnimTransform;
-
-// type: NwLytPaneLink
-#pragma pack(push, 1)
-/// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
-struct NwLytPaneLink
-{
-  NwLytPaneLink *next;                  ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence.
-  NwLytPaneLink *prev;
-};
-#pragma pack(pop)
-
-// type: NwLytAnimationLink
-#pragma pack(push, 1)
-/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Sentinel stores only the first 8 bytes; real links are 0x10 bytes.
-struct NwLytAnimationLink
-{
-  NwLytPaneLink link;
-  NwLytAnimTransform *transform;
-  unsigned __int16 target_index;
-  unsigned __int8 disabled;
-  unsigned __int8 unk_F;
-};
-#pragma pack(pop)
-
-// type: NwLytAnimationLinkList
-#pragma pack(push, 1)
-/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Empty sentinel points to its own address, not the count word.
-struct NwLytAnimationLinkList
-{
-  unsigned int count;
-  NwLytPaneLink sentinel;
-};
-#pragma pack(pop)
-
 // type: NwLytBlendMode
 #pragma pack(push, 1)
 /// [ACNL-F0715] MEDIUM: static producer/consumer evidence.
@@ -2100,49 +2512,6 @@ struct NwLytBlendMode
   unsigned __int8 source_factor;
   unsigned __int8 destination_factor;
   unsigned __int8 logical_operation;
-};
-#pragma pack(pop)
-
-// type: NwLytDrawContext
-struct NwLytDrawContext;
-
-// type: NwLytDrawInfoVtable
-#pragma pack(push, 1)
-/// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
-struct NwLytDrawInfoVtable
-{
-  void *unk_0;                          ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence.
-  void *unk_4;
-};
-#pragma pack(pop)
-
-// type: NwLytTextWork
-#pragma pack(push, 1)
-/// [ACNL-F0712] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
-struct NwLytTextWork
-{
-  unsigned __int8 unk_0[316];           ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence. Partial prefix only; size is NOT the complete object/allocation size.
-  NwFontTextBatchPrefix *batch;
-  unsigned __int8 unk_140[36];
-  float pane_mtx[3][4];
-  unsigned __int8 unk_194[336];
-};
-#pragma pack(pop)
-
-// type: NwLytDrawInfo
-#pragma pack(push, 1)
-/// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
-struct NwLytDrawInfo
-{
-  NwLytDrawInfoVtable *vptr;            ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence.
-  float projection_mtx[4][4];
-  float view_mtx[3][4];
-  float location_adjust_scale[2];
-  float global_alpha;
-  NwLytTextWork *text_work;
-  unsigned __int8 unk_84[4];
-  unsigned __int8 flags;
-  unsigned __int8 unk_89[3];
 };
 #pragma pack(pop)
 
@@ -2220,69 +2589,6 @@ enum NwLytMaterialCountMask
   NwLytMaterialCountMask_AlphaCompare = 0x200,
   NwLytMaterialCountMask_BlendMode = 0x400,
 };
-
-// type: NwLytPaneVtable
-#pragma pack(push, 1)
-/// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
-struct NwLytPaneVtable
-{
-  void *unk_0;                          ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence.
-  void *unk_4;
-  void *unk_8;
-  void *unk_C;
-  void *unk_10;
-  void *unk_14;
-  void *unk_18;
-  void *unk_1C;
-  void *unk_20;
-  void *unk_24;
-  void *unk_28;
-  void *unk_2C;
-  void *unk_30;
-  void (__fastcall *animate_recursive)(NwLytPane *pane, unsigned int flags);
-  void (__fastcall *animate_self)(NwLytPane *pane, unsigned int flags);
-  void *unk_3C;
-  void *unk_40;
-  void *unk_44;
-  void (__fastcall *unbind_own_animations)(NwLytPane *pane, NwLytAnimTransform *transform);
-  NwLytAnimationLink *(__fastcall *find_animation_link)(NwLytPane *pane, NwLytAnimTransform *transform);
-  void *unk_50;
-  void *unk_54;
-  void *unk_58;
-  void (__fastcall *calculate_mtx)(NwLytPane *pane, NwLytDrawInfo *draw_info);
-  void *unk_60;
-  void *unk_64;
-  unsigned int *(__fastcall *draw_self)(NwLytPane *pane, unsigned int *cursor, NwLytDrawInfo *draw_info, NwLytDrawContext *draw_context);
-  void *unk_6C;
-};
-#pragma pack(pop)
-
-// type: NwLytPane
-#pragma pack(push, 1)
-/// [ACNL-F0710] MEDIUM, static producer/consumer evidence. children is a sentinel; links point to child+4. flags bit0=visible.
-struct NwLytPane
-{
-  NwLytPaneVtable *vptr;                ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence. children is a sentinel; links point to child+4. flags bit0=visible.
-  NwLytPaneLink sibling_link;
-  NwLytPane *parent;
-  unsigned __int8 unk_10[4];
-  NwLytPaneLink children;
-  NwLytAnimationLinkList animation_links;
-  float translate[3];
-  float rotate[3];
-  float scale[2];
-  float width;
-  float height;
-  float local_mtx[3][4];
-  float global_mtx[3][4];
-  unsigned __int8 unk_B0[4];
-  unsigned __int8 alpha;
-  unsigned __int8 global_alpha;
-  unsigned __int8 base_position;
-  unsigned __int8 flags;
-  unsigned __int8 unk_B8[28];
-};
-#pragma pack(pop)
 
 // type: NwLytTexCoordQuad
 #pragma pack(push, 1)
@@ -2836,60 +3142,6 @@ struct SsysMaAllocator
 };
 #pragma pack(pop)
 
-// type: SsysMaLayoutNodeVtable
-#pragma pack(push, 1)
-/// [ACNL-F0714] MEDIUM: static producer/consumer evidence. Seven slots at 0x900608; Build slot is NOT a one-argument callback.
-struct SsysMaLayoutNodeVtable
-{
-  void *unk_0;
-  void *unk_4;
-  void (__fastcall *replay_recorded_list)(SsysMaLayoutNode *layout);
-  void (__fastcall *calculate)(SsysMaLayoutNode *layout);
-  bool (__fastcall *build)(SsysMaLayoutNode *layout, const char *name, void *resource_holder, unsigned int command_bytes);
-  void (__fastcall *record_pane_tree)(SsysMaLayoutNode *layout);
-  void (__fastcall *setup_projection_matrix)(SsysMaLayoutNode *layout);
-};
-#pragma pack(pop)
-
-// type: SsysMaLayoutNode
-#pragma pack(push, 1)
-/// [ACNL-F0714] view_eye.z is +0xF8; animation_flags is +0xFC, neither is enable/screen.
-/// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
-struct SsysMaLayoutNode
-{
-  SsysMaLayoutNodeVtable *vptr;         ///< [ACNL-F0712] MEDIUM, static producer/consumer evidence.
-  SsysMaLayoutNode *prev;
-  SsysMaLayoutNode *next;
-  unsigned __int8 priority;
-  unsigned __int8 unk_D[19];
-  NwLytPane *root;
-  unsigned __int8 unk_24[4];
-  float width;
-  float height;
-  NwLytDrawInfo draw_info;
-  float inverse_view_mtx[3][4];
-  unsigned __int8 unk_EC[4];
-  float view_eye[3];
-  unsigned int animation_flags;
-  unsigned int command_list_id;
-  unsigned int record_offset;
-  unsigned int record_bytes;
-  unsigned int record_gx_offset;
-  unsigned int record_gx_count;
-  unsigned int replay_state_mask;
-  unsigned int command_capacity_bytes;
-  unsigned __int8 replay_option;
-  unsigned __int8 record_dirty;
-  unsigned __int8 unk_11E[1];
-  unsigned __int8 projection_ready;
-  unsigned __int8 stereo_enabled;
-  unsigned __int8 projection_mode;
-  unsigned __int8 unk_122[18];
-  unsigned int display;
-  unsigned __int8 unk_138[20];
-};
-#pragma pack(pop)
-
 // type: SsysMaLayoutList
 #pragma pack(push, 1)
 /// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
@@ -3113,27 +3365,6 @@ struct TiledByteGridPrefix
 };
 #pragma pack(pop)
 
-// type: UiAnim
-#pragma pack(push, 4)
-/// [ACNL-F0767] MEDIUM: object size 40 B. Unverified fields remain unk_. Pointers to undefined object/array element types remain void *.
-struct UiAnim
-{
-  void *vptr;
-  float total_frames;
-  float cur_time;
-  float prev_time;
-  float rate;
-  unsigned __int8 flags;
-  unsigned __int8 unk_15[3];
-  NwLytAnimTransform *transform;
-  unsigned __int8 bound;
-  unsigned __int8 unk_1D[1];
-  unsigned __int16 content_count;
-  void *content_work;
-  unsigned __int8 unk_24[4];
-};
-#pragma pack(pop)
-
 // type: WeatherParticleSlot
 #pragma pack(push, 2)
 struct WeatherParticleSlot
@@ -3348,107 +3579,3 @@ typedef unsigned int uintptr_t;
 
 // type: va_list
 typedef void **va_list;
-
-// type: ArcResAccReader
-#pragma pack(push, 4)
-/// [ACNL-F0768] MEDIUM: object size 584 B. Unverified fields remain unk_. Pointers to undefined object/array element types remain void *.
-struct ArcResAccReader
-{
-  void *vptr;
-  void *resource_accessor;
-  void *arc_data;
-  void *accessor_vptr;
-  unsigned __int8 unk_10[328];
-  void *loaded_arc;
-  unsigned __int8 unk_15C[236];
-};
-#pragma pack(pop)
-
-// type: CommonScrollBar
-#pragma pack(push, 4)
-/// [ACNL-F0774] MEDIUM/static. Size 0x798, bounded by CatalogBase next field. +6FB: UpdateDrag suppresses when 1; Update clears each frame; exact role unknown. +6DC is nested controller flags (bit 8 input lock). Unnamed callback and geometry fields remain raw.
-struct CommonScrollBar
-{
-  void * vptr; ///< +0x0: 299FF0/FF4; vt[4] takes local point
-  ArcResAccReader arc_reader; ///< +0x4: 299FF8; F0768
-  SsysMaLayoutNode layout; ///< +0x24C: 29A000 ctor; 2986D4/D8 touch transform
-  UiAnim select_anim; ///< +0x398: 299958/95C select resource
-  UiAnim touch_anim; ///< +0x3C0: 299968/96C touch resource
-  UiAnim kind_anim; ///< +0x3E8: 299978/97C kind resource
-  UiAnim ng_anim; ///< +0x410: 299988/98C ng resource
-  unsigned __int8 unk_438[704];
-  unsigned __int8 input_disabled; ///< +0x6F8: 299E40 setter; controller flags bit8 at 6DC
-  unsigned __int8 unk_6F9[1];
-  unsigned __int8 drag_active; ///< +0x6FA: 2982F8=1; 2997BC=0; 298674 gate
-  unsigned __int8 drag_blocked_this_frame; ///< +0x6FB: [ACNL-F0776] MEDIUM; 2990E0=1; 29867C..84 skips drag; 299C54..5C clears at next Update
-  unsigned __int8 unk_6FC[32];
-  int top_row; ///< +0x71C: 2987B0 store; signed clamp at 2987BC..D4
-  int max_top_row; ///< +0x720: 299AD4..AF0 max(0,N-V+1); SetPos clamp
-  float row_offset; ///< +0x724: 299440/444 remainder; 29886C clears
-  unsigned __int8 unk_728[28];
-  unsigned __int8 input_mode; ///< +0x744: 299194/198=2 touch; 29931C/338=3 hand
-  unsigned __int8 unk_745[3];
-  float row_pitch; ///< +0x748: 299998/9A4; 299414/41C divide
-  unsigned int row_limit; ///< +0x74C: 2999C4/C8 rows-1; CalcKnob uses row_limit-1
-  unsigned int item_count; ///< +0x750: 2999A8/9B4; CalcKnob division
-  unsigned __int8 unk_754[12];
-  void * callback_context; ///< +0x760: 29A10C stores ctor R1; 29950C loads before callback
-  NwLytPane * knob_pane; ///< +0x764: 2995A4 N_btn_00; 2987E0/8818 translate
-  unsigned __int8 unk_768[32];
-  NwLytPane * all_pane; ///< +0x788: 299634 N_All; 299B2C/B44 visible
-  unsigned __int8 unk_78C[12];
-};
-#pragma pack(pop)
-
-// type: NwFontTextWriter
-#pragma pack(push, 4)
-/// [ACNL-F0775] MEDIUM/static. nw::font::TextWriter storage, 100 B. Natural member alignment 4; observed callers use 8-aligned stack. CharWriter base occupies +0..4B; no vptr at +0. +58 initialized to 4: candidate for NW tabWidth (LOW, unnamed). +64 onward belongs to caller/processor, not this object.
-struct NwFontTextWriter
-{
-  unsigned __int8 unk_0[36];
-  float scale_x; ///< +0x24: 4D5BA8 default1; 4D51F4 width/font width
-  float scale_y; ///< +0x28: 4D5BAC default1; 4D5200 height/font height
-  unsigned __int8 unk_2C[16];
-  void * font; ///< +0x3C: 4BAD80/88 TextBox font; 4D51C4 virtual metrics; abstract Font type undefined
-  unsigned __int8 unk_40[12];
-  float width_limit; ///< +0x4C: 7E84A8 FLT_MAX; 4BADBC pane width; 7E7C38 consumer
-  float char_spacing; ///< +0x50: 7E7D5C/64 horizontal advance; 7E83A0..AC cursor X
-  float line_spacing; ///< +0x54: 7E7B08/28 vertical extent; 8268CC..D8 lineFeed*scale_y plus spacing
-  unsigned __int8 unk_58[4];
-  unsigned int draw_flags; ///< +0x5C: 4BAE74 alignment flags; ctor7E84B0 zero
-  NwFontTagProcessor * tag_processor; ///< +0x60: 7E849C default; 4BADCC override; 7E7BFC dispatch
-};
-#pragma pack(pop)
-
-// type: InstSelect8
-#pragma pack(push, 4)
-/// [ACNL-F0773] MEDIUM/static. Size 4812 B (F0769). top_row is scroll_bar.top_row, absolute +0x940. Row words are obtained via vt[25], not stored in a verified member. +0xAB4: legacy reads controller+0xB4 to compare an acquired node; exact role/type not verified (2F7234 stores node, 2F72F0 clears). +0xAEC: 8*28B row-layout storage; +0xBCC: 8*224B node storage; left raw.
-struct InstSelect8
-{
-  void * vptr; ///< +0x0: F0769
-  unsigned __int8 unk_4[40];
-  SsysMaLayoutNode layout; ///< +0x2C: 1C5B10 ctor; 1C5218/21C build
-  UiAnim enter_anim; ///< +0x178: 1C5254/258; 1C55BC..D0 bind/start
-  UiAnim leave_anim; ///< +0x1A0: 1C5288/28C; CatalogBase ctor
-  unsigned __int8 unk_1C8[80];
-  NwLytPane * frame_pane; ///< +0x218: 1C5374/37C N_frame_00; 1C55F8 consumer
-  void * row_messages; ///< +0x21C: 1C52C0..CC alloc row_count*196; 1B02D8..F4 consumer; element type undefined
-  void * row_layouts; ///< +0x220: F0769; 28B elements, +C pane, +10..18 position
-  CommonScrollBar scroll_bar; ///< +0x224: 1C5B48 ctor; 1C5434/438 init
-  unsigned __int8 scroll_kind; ///< +0x9BC: 1C5B54 default2; 1C5354 init kind
-  unsigned __int8 unk_9BD[3];
-  int row_count; ///< +0x9C0: F0769=8, number of reusable rows
-  int item_count; ///< +0x9C4: 1C5424..30 init N; 1C5518 refresh count
-  unsigned int text_capacity; ///< +0x9C8: 1C52F0..F4 alloc message buffer; ctor1C5B6C=0
-  float row_pitch; ///< +0x9CC: 1C53B0..BC row0.y-row1.y; scroll init
-  unsigned __int8 animation_active; ///< +0x9D0: 1C55DC/5688 set on transition; 1C59F0/5A80 clear
-  unsigned __int8 input_disabled; ///< +0x9D1: 1B0320..338 maps to controller bit8; 1C56F4 clear
-  unsigned __int8 unk_9D2[42];
-  void * row_nodes; ///< +0x9FC: F0769; 1AF898..B0 224B stride
-  unsigned __int8 unk_A00[228];
-  NwLytPane * selection_pane; ///< +0xAE4: 1AFC38/40 P_slct_00; 1AF958..968 prepend
-  int selected_index; ///< +0xAE8: 1AF8D4 new index; 1B06C0/C4 -1 sentinel
-  unsigned __int8 unk_AEC[2016];
-};
-#pragma pack(pop)
-
