@@ -462,10 +462,12 @@ address,size,name,type,confidence,source,refs
 0x0094A010,4,vc_CURRENT_OPEN_TPC_MENU,,,legacy-idb,
 0x0094A02C,4,g_BsMenuRoomLightSwitch,BsMenuRoomLightSwitch_T022 *,,legacy-idb,
 0x0094A3D0,4,g_RoomTransitionRequestAndCurrentKind,struct RoomTransitionKindPair,,legacy-idb,
+0x0094A44C,4,g_BsShadowMapMgr,void *,MEDIUM,analysis,ACNL-F0794
+0x0094A458,4,g_BsShadowMapCommands,BsShadowMapCommandEntry *,MEDIUM,analysis,ACNL-F0794
 0x0094A5BC,4,g_BsShadowViewMgr,,,legacy-idb,
 0x0094A654,4,g_BsSkb,void *,MEDIUM,analysis,ACNL-F0790
 0x0094A6BC,1,g_BsStrcMgrCreateStep,,,legacy-idb,
-0x0094A6C0,4,g_BsStrcMgr,,,legacy-idb,
+0x0094A6C0,4,g_BsStrcMgr,void *,MEDIUM,analysis,ACNL-F0800
 0x0094A6FE,1,vc_ACMESSAGEBOX_2_POINT,,,legacy-idb,
 0x0094A720,4,g_BsTimeBelWindow,void *,MEDIUM,analysis,ACNL-F0753
 0x0094A82C,4,g_WeatherPaperActiveCount,,,legacy-idb,
@@ -480,7 +482,7 @@ address,size,name,type,confidence,source,refs
 0x0094CA48,4,g_DrawContext,,,legacy-idb,
 0x0094CA60,4,g_TypeNode_g3d_FuncNode,,,legacy-idb,
 0x0094CC48,4,g_ParentHeap,void **,,analysis,ACNL-F0765
-0x0094CC68,4,g_BsStrcMgrParentHeap,,,legacy-idb,
+0x0094CC68,4,g_BsStrcMgrParentHeap,SeadExpHeapPrefix *,MEDIUM,analysis,ACNL-F0801
 0x0094CC9C,4,vc_KEEPCONNECTION_POINT,,,legacy-idb,
 0x0094D238,4,vc_ISLANDSHOPPOINTER,,,legacy-idb,
 0x0094D644,4,g_NetGameMgrPtr,void *,,legacy-idb,
@@ -497,6 +499,7 @@ address,size,name,type,confidence,source,refs
 0x009563EC,4,vc_EXGAMEDATA,,,legacy-idb,
 0x009563F4,4,vc_MAX,,,legacy-idb,
 0x00956500,8,vc_REALTIME,unsigned __int64,,legacy-idb,
+0x00957A35,255,kFieldAttrCanPlantFlowerTable,const unsigned __int8[255],MEDIUM,analysis,ACNL-F0796
 0x00957ED4,4,vc_DATAPOINTER,void *,MEDIUM,legacy-idb,ACNL-F0777
 0x009580E6,1,g_guiButtonsBusy,,,legacy-idb,
 0x00958114,4,vc_CHATPOINT,,,legacy-idb,
@@ -512,7 +515,7 @@ address,size,name,type,confidence,source,refs
 0x0096F304,4,g_GraphicMemoryMgr,T022_GraphicMemoryMgrPrefix *,MEDIUM,analysis,ACNL-F0760
 0x0096F3F8,4,g_ActiveTopFader,struct FaderBase *,MEDIUM,static-analysis,ACNL-F0784
 0x0096F3FC,4,g_ActiveBottomFader,struct FaderBase *,MEDIUM,static-analysis,ACNL-F0784
-0x0096FC06,4,vc_U0DATA,,,legacy-idb,
+0x0096FC06,6,vc_U0DATA,const unsigned __int16[3],MEDIUM,analysis,ACNL-F0802
 0x0096FC2C,4,g_UiResourceLoadAlignment,int,MEDIUM,analysis,ACNL-F0760
 0x0096FC38,4,g_LayoutMgr,SsysMaLayoutMgr *,MEDIUM,analysis,ACNL-F0712
 0x0096FC3C,4,g_UiLayoutAllocator,SsysMaAllocator *,MEDIUM,analysis,ACNL-F0760
@@ -528,6 +531,7 @@ address,size,name,type,confidence,source,refs
 0x009ADAA0,4,vc_D_EXHIBITION,,,legacy-idb,
 0x009AE15C,72,g_DropDataTable,DropData[4],,analysis,ACNL-F0744
 0x009AE504,1280,g_TreeHitCounts,u32[320],,analysis,ACNL-F0744
+0x009AEA04,168,g_RoomDataTable,unsigned int[42],MEDIUM,analysis,ACNL-F0795
 0x009C3098,8,g_SceneContexts,,,legacy-idb,
 0x009C30A0,4,g_SceneContext_2,,,legacy-idb,
 0x009C30A4,12,g_SceneTraversers,,,legacy-idb,

@@ -793,3 +793,16 @@
 | ACNL-F0788 | 通常チャット取消と持ち物の戻る要求は異なる受付段から地図同期復帰へ進む | MEDIUM | A | active |  |  |
 | ACNL-F0789 | メニュー共有入力結果はチャット・カタログ・時計設定に使われる | MEDIUM | A | active |  |  |
 | ACNL-F0790 | BsSkbの公開ポインタは初期化完了時に自身を指しReleaseで消える | MEDIUM | A | active |  |  |
+| ACNL-F0791 | 占有マップは4層のバイト配列ポインタで、層1に建物スロットを記す | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0792 | 橋の生成位置に加える持ち上げ量は0x6DE560のfloat 32.0 | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0793 | 住民の家の建物ID表は0x8887A0から10個を走査する | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0794 | 影の管理役と建物ごとのコマンド表は生成時に対応付けられる | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0795 | 部屋データ表の0番は現在の部屋を指す可変の別名 | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0796 | 花の可否表は属性コード255未満のバイト値を返す | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0797 | 建物名の表は符号付きバイトをSTR_Fobj_nameの番号に変換する | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0798 | CameraGame_ApplyTargetは全モードの目標値を適用しS0に補間率を返す | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0799 | CameraGameの削除デストラクタはvc_CAMERA1を解除して実体を解放する | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0800 | g_BsStrcMgrは建物管理役へのポインタ | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0801 | 建物用StrcHeapの実体に既存のExpHeap前半型を適用する | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0802 | vc_U0DATAは部屋遷移へ渡す16ビット値3個の定数 | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0803 | Building_GetFootprintの引数は座標x,y,建物IDで戻り値は足元データ | MEDIUM | 未記入 | active |  |  |

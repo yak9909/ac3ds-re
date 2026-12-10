@@ -149,3 +149,6 @@
 | ACNL-F0734 | GX 完了カウンタと Framework の前回リスト待ち | 実行中GXリスト+0x28は要求の完了割り込みで進み、+0x24の提出数と別。Frameworkは前回リストの実行終了を待ってからクリアする。VBlankや経過フレーム数だけでは画像の最終参照完了にならない。 | MEDIUM | A |  |  |
 | ACNL-F0762 | fgobj の公開 Proc と view 行列、BaseMgr のプロセス表は別の大域資源である | fgobj Procは公開/破棄で変わるポインタ、描画カメラはview行列を含むインライン実体、BaseMgrはプロセス表を持つ管理体へのポインタである。 | MEDIUM | A |  |  |
 | ACNL-F0764 | 0x4EDC74 はアニメの再生速度（1 回の更新で進めるフレーム量）を設定する | 0x4EDC74(anim, rate) は AnimEvaluator の +64 に float を書く。+64 は 0x49BB0C が「1 回の更新で現在フレームに足す量」として読む（0 なら更新しない、初期値 1.0）。再生速度の設定。 | MEDIUM | A |  |  |
+| ACNL-F0794 | 影の管理役と建物ごとのコマンド表は生成時に対応付けられる | 0x94A44C は BsShadowMapMgr の実体へのポインタ。0x94A458 は {コマンド列のポインタ, 語数} 8バイト単位の表へのポインタ。 | MEDIUM | 未記入 |  |  |
+| ACNL-F0798 | CameraGame_ApplyTargetは全モードの目標値を適用しS0に補間率を返す | 0x1A5124の既存名CameraGame_ApplyTargetを保持する。0x1A5128はADD R5,R0,#0x100。S0の戻り値は呼び出し元で使用される。 | MEDIUM | 未記入 |  |  |
+| ACNL-F0799 | CameraGameの削除デストラクタはvc_CAMERA1を解除して実体を解放する | 0x1A7C1C はCameraGameの削除デストラクタ。vc_CAMERA1を0にし、埋め込みの参照を解除した後に実体を解放する。 | MEDIUM | 未記入 |  |  |

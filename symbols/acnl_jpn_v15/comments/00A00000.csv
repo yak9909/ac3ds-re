@@ -12,6 +12,7 @@ address,kind,text
   +0x38/+0x3C 区間, +0x40 再生レート(全スロット1.0), +0x44 現在フレーム,
   +0x48 総フレーム数, +0x4C 超過処理 (0x4D3EFC=clamp単発 / 0x4D3E70=wrapループ)
 IDA-gpt-6-sol-F006: four player-actor pointers indexed by player number. vc_PLAYERINSTANCE 0x5C27D8 reads base 0xAA7994; reset functions 0x5BEF9C/0x5BEFDC/0x5C85D4 clear four slots. Runtime outdoor slot 0 measured 0x33099E3C in 2026-09-19 evidence; not a universal address claim."
+0x00AB1DE4,repeatable,[ACNL-F0791] MEDIUM static. 0xAB1DE4 は112×96バイトの占有層へのポインタ4個。層1の値は建物のスロット番号、0xFFは空き。
 0x00ABD380,repeatable,[ACNL-F0762] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Inline camera object used by fgobj_DrawList. Prefix only: Camera_GetViewMatrix returns+0xA4 for pass1024 and+0x144 otherwise. Not a camera pointer or CameraGame.
 0x00ACF6B0,line,IDA-gpt-6-F002: Date_GetRaw returns this 12-byte current date; Time_SetFromDate and original epoch conversion independently match GohanNativeDate layout. Changes must go through native time/save APIs.
 0x00ACF6E0,repeatable,"[ACNL-F0761] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Inline40-byte touch state (not pointer).1B6B84 passes its address to1B7874. +0 current,+0x1A previous held;+0x20/+0x24 centered layout coordinates."
