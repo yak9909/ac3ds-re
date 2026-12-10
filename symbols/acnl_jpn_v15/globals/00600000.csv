@@ -60,4 +60,5 @@ address,size,name,type,confidence,source,refs
 0x006B02E8,4,vc_SCARE_WHEN_TOO_CLOSE_OR_MISSING_WITH_NET,,,legacy-idb,
 0x006B95BC,4,vc_SEED_ITEM_LEGIT,,,legacy-idb,
 0x006D2ADC,4,vc_OPENMENU,,,legacy-idb,
+0x006DE560,4,g_BsStrcBridgeSpawnLift,float,MEDIUM,analysis,ACNL-F0792
 0x006FA8A8,4,vc_ITEM_DELETE_PATCH,,,legacy-idb,

@@ -113,6 +113,8 @@ address,size,name,type,confidence,source,refs
 0x00880F14,4,vc_SP6,,,legacy-idb,
 0x00883328,660,g_RoomFlagTable,unsigned int[165],MEDIUM,analysis,ACNL-F0692
 0x008835BC,660,g_RoomFurnitureCapacity,,,legacy-idb,
+0x00887B94,252,kBuildingNameMessageIndexTable,const signed __int8[252],MEDIUM,analysis,ACNL-F0797
+0x008887A0,10,kNpcHouseBuildingIdTable,const unsigned __int8[10],MEDIUM,analysis,ACNL-F0793
 0x008889D0,4,_ZTVN47_GLOBAL__N__23_dSvInsectConvention_cpp_5e7668e423KameyamaForeachFunctionE,,,legacy-idb,
 0x008889DC,4,_ZTIN47_GLOBAL__N__23_dSvInsectConvention_cpp_5e7668e423KameyamaForeachFunctionE,,,legacy-idb,
 0x008889E8,77,_ZTSN47_GLOBAL__N__23_dSvInsectConvention_cpp_5e7668e423KameyamaForeachFunctionE,,,legacy-idb,

@@ -63,3 +63,4 @@
 | ACNL-F0749 | 住民日次処理・出口遷移・苗の枯死処理の呼出契約と番地 | 住民日次処理ラッパー・プレイヤーセーブ番号・現在部屋の出口遷移、および ID 3/4 に置換する苗の枯死処理を命名した。Room_UseExit の第6引数は整数フラグで、旧記録の float 説を訂正する。 | MEDIUM | A |  |  |
 | ACNL-F0759 | 0x12D294 は即時 flush ではなく GPU キャッシュ範囲の登録ラッパである | 0x12D294はGPUへ見せる範囲をマネージャに登録する。実際のGSPGPU_FlushDataCacheは別の後段処理でまとめて呼ばれる。 | MEDIUM | A |  |  |
 | ACNL-F0760 | UI のレイアウトと資源は別のアロケータ変数を使い、描画命令は graphic MemoryMgr を経由する | 0x96FC3C/0x96FC40は別々のSsysMaAllocatorポインタで初期化時に同じ2D_UI_Heapを使う。0x96FC2Cはロード整列値、0x96F304は描画メモリの管理体へのポインタである。 | MEDIUM | A |  |  |
+| ACNL-F0801 | 建物用StrcHeapの実体に既存のExpHeap前半型を適用する | g_BsStrcMgrParentHeapはStrcHeapとして生成されるExpHeapへのポインタ。既存の部分型SeadExpHeapPrefix *を適用する。 | MEDIUM | A |  |  |

@@ -137,6 +137,8 @@ IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: const char* const[5931]。Item
 
 bit2 の無い Outdoor は Wii U 連携ミニゲーム 2 部屋のみ (flags=0x08000000)。
 IDA-gpt-6.1-sol-F014 MEDIUM (static + original ARM1176 partial execution). Evidence work/evidence/hhd_room_camera/, design docs/topics/hhd_room_camera_design.md. No hardware test. Port house gate is (flags&0x108)==0x108 and (flags&0xC0)!=0. Original table pairs player-house0x188, NPC-house0x148. Uses room "
+0x00887B94,repeatable,"[ACNL-F0797] MEDIUM static. 0x887B94 は建物IDに対応する符号付き8ビットのメッセージ番号。アクセス範囲はID<0xFCで、-1は名前なし。 LDRSB lookup, valid ID < 0xFC; -1 means no name."
+0x008887A0,repeatable,[ACNL-F0793] MEDIUM static. 住民の家の分類は0x8887A0の先頭10バイトで行う。既存の44バイトの配列定義全体を住民の家のID表とは扱わない。 Only 10 IDs; old 44-byte item includes unrelated trailing data.
 0x00889550,repeatable,"Vapecord plugin ADDRESSES: EMOTICONS
 他地域: USA=008902A4  EUR=0088F130  KOR=00888500
 （プラグイン作者のラベル。検証済みの識別ではない）"

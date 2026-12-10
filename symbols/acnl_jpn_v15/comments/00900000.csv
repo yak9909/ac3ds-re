@@ -81,10 +81,13 @@ IDA-gpt-6.1-sol-F004 / MEDIUM: 旧名vc_DATA（Vapecord由来）。BsMenuRoomLig
 0x0094A3D0,line,"★F-358: 遷移の種別／要求。0xFFFF = 要求なし、通常の部屋変更は 1。
 Room_SetTransitionKind(0x00605F14) が書き、Room_PollTransitionRequest(0x00605FA4) が 0xFFFF へ戻す。実機確認済
 IDA-gpt-6-F001 (gpt-6): Two u16 fields, not one room ID: requested transition kind at +0 (0xFFFF=no pending request), current transition kind at +2. Room_SetTransitionKind stores request; Room_PollTransitionRequest copies current to +4, request to current, then clears request. AR word 0x00010001 sets both kinds=1."
+0x0094A44C,repeatable,"[ACNL-F0794] MEDIUM static. 0x94A44C は BsShadowMapMgr の実体へのポインタ。0x94A458 は {コマンド列のポインタ, 語数} 8バイト単位の表へのポインタ。 Entry stride 8; commands pointer +0, word count +4; manager count +0x64."
 0x0094A458,line,"IDA-opus-5.5-F037: BsShadowMapMgr per-structure shadow table {cmd ptr, words} x mgr+100, index = StrcMgr list 0x67CC index."
+0x0094A458,repeatable,"[ACNL-F0794] MEDIUM static. 0x94A44C は BsShadowMapMgr の実体へのポインタ。0x94A458 は {コマンド列のポインタ, 語数} 8バイト単位の表へのポインタ。 Entry stride 8; commands pointer +0, word count +4; manager count +0x64."
 0x0094A654,line,"[ACNL-F0790] MEDIUM: Live BsSkb pointer: InitStep publishes this, Release clears it, parent waits for null. No existing BsSkb type; void * preserves the pointer without inventing a layout.
 IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture; hardware unverified): Live keyboard pointer. Ordinary-chat parent may still retire after this clears; style launch waits this pointer AND menu-manager ordinary chat slot+0x1EC to clear.
 IDA-gpt-6-T008 (2026-10-12 user correction; gohan integration): CORRECTION to F005's HHD handoff requirement: native chat lifetime above remains valid, but does not require a separate command-side close/wait. HhdScreen::Show already owns field retirement and waiting. hair/style/eye/eyes now delegate directly while chat is bound; external CloseChat/parent-keyboard gate is retained only for the time-menu path. The prior CPU fixture showed the added gate, not that early HHD invocation was a defect. fix2 scroll was user hardware-confirmed; hair was still broken."
+0x0094A6C0,repeatable,[ACNL-F0800] MEDIUM static. g_BsStrcMgrにはBsStrcMgr実体のアドレスが入り、未使用時は0となる。全体の構造を仮定しないvoid *型を付ける。
 0x0094A6FE,repeatable,"Vapecord plugin ADDRESSES: ACMESSAGEBOX_2_POINT
 他地域: USA=00951702  EUR=009506FE  KOR=009496FE
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -145,6 +148,7 @@ vtable（4 スロットのみ）:
 型ノードは +0 が親へのポインタ。親は 0x96F0F0。
 ※Itanium ABI の RTTI（ti_* / vtbl_*）とは別の、sead 風の簡易型情報。"
 0x0094CC48,line,[ACNL-F0765] HIGH: 子ヒープの親になる sead::ExpHeap へのポインタ。0x94CC68 は別の建物用ヒープ
+0x0094CC68,repeatable,"[ACNL-F0801] MEDIUM static. g_BsStrcMgrParentHeapはStrcHeapとして生成されるExpHeapへのポインタ。既存の部分型SeadExpHeapPrefix *を適用する。 SeadExpHeapPrefix is a partial prefix, not the full allocation size."
 0x0094CC9C,repeatable,"Vapecord plugin ADDRESSES: KEEPCONNECTION_POINT
 他地域: USA=00953CA0  EUR=00952C9C  KOR=0094BC9C
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -201,6 +205,7 @@ Vapecord Game::SetCurrentTime (USA 0x95D508) はここへ差分を加算する�
 0x00956500,repeatable,"Vapecord plugin ADDRESSES: REALTIME
 他地域: USA=0095D508  EUR=0095C500  KOR=00955500
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00957A35,repeatable,[ACNL-F0796] MEDIUM static. FieldAttr_CanPlantFlower は0x957A35の255要素の表を引く。属性コードが255以上なら0番を引く。
 0x00957B34,line,IDA-opus-5.5-F017: 属性コードの衝突分類表（255 B）。FieldAttr_CollisionClass 0x5CD3C0 が引く。
 0x00957ED4,repeatable,"[ACNL-F0777] MEDIUM/static: void * message_data object; load value into R0 for vc_NPC_2_SETUP; destructor clears global.
 Vapecord plugin ADDRESSES: DATAPOINTER
@@ -251,7 +256,8 @@ IDA-gpt-6.1-sol-F011 / MEDIUM。nwlyt全体allocatorポインタ。Layout/AnimTr
 0x0096F2EC,repeatable,"[ACNL-F0761] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. sead::ControllerMgr singleton from540488/540748. Prefix only through table+0xD8; +0xD0 count,+0xD4 unknown,+0xD8 SeadControllerPrefix**."
 0x0096F304,line,"IDA-gpt-6.1-sol-F011 / MEDIUM。graphic::MemoryMgrポインタ。初期a1[5]はFCRAM commandHeap、a1[6]/[7]はVRAM。icon98,304 Bの条件付き借用は割当時heapを保持して同じheapへ返す。固定boot番地0x3228A7C8を埋め込まない。"
 0x0096F304,repeatable,"[ACNL-F0760] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. graphic::MemoryMgr pointer, existing prefix type. Global dispatch120A18, vtable904FA4, memoryType0x10000 uses manager+0x14 heap."
-0x0096FC06,repeatable,"Vapecord plugin ADDRESSES: U0DATA
+0x0096FC06,repeatable,"[ACNL-F0802] MEDIUM static. vc_U0DATAはポインタ変数ではなく、16ビット値3個の並び。vc_RELOADFUNCの第4引数にはその先頭アドレスを渡す。 Inline 6-byte constant; pass address, not its contents as pointer.
+Vapecord plugin ADDRESSES: U0DATA
 他地域: USA=00976C0E  EUR=00975C06  KOR=0096EC06
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0096FC2C,repeatable,[ACNL-F0760] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Default signed alignment word initially0x80.5671BC loads toR2;5671CC passes to569EB8 heap allocation path. Not a pointer.
@@ -314,6 +320,7 @@ Flags: bit0 IsInside / bit1 PlayerSide / bit2-4 FruitTree / bit5 CrashTree / bit
   &g_DigRecordArray[-1] = 0x9AE22E へ書く（F-39 の SIGSEGV の正体）。"
 0x009AE504,line,"[ACNL-F0744] MEDIUM static: Packed 2-bit hits/cell: t=X+80*Y-0x510, word=t>>4, shift=(t&15)*2. 0x597CE0 reads, 0x59F830 validates; 0x5A037C updates. Independent clears 0x30808C and 0x5A19EC set 0x500 bytes to zero.
 木の打撃カウンタ 2bit/マス (F-42)。t = X + 80*Y - 0x510、word = [t>>4]、shift = (t&0xF)*2"
+0x009AEA04,repeatable,"[ACNL-F0795] MEDIUM static. 0x9AEA04 は部屋データの32ビットアドレス表。[0] は現在の部屋への別名で、村専用の固定ポインタではない。 [0] aliases current room, not village-only; 0..41 confirmed by producers."
 0x009C3098,line,"★g_SceneContexts[3] — nw::gfx::SceneContext × 3 (F-111)。
 Render_InitGlobal(0x4E97CC) が sub_48E384 で生成。
 [0]=0x9C3098 [1]=0x9C309C [2]=0x9C30A0(g_SceneContext_2)
