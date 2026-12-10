@@ -6,7 +6,7 @@ summary: "通常の命令2・メニューアウト・チャット終了・メニ
 date: 2026-12-10
 category: ui
 build: acnl_jpn_v15
-confidence: "HIGH"          # LOW / MEDIUM / HIGH
+confidence: "MEDIUM"          # LOW / MEDIUM / HIGH
 tool: exports+codebytes+supplied-observation
 addresses: [0x6D3F04, 0x6D4E5C, 0x6D5AB8, 0x6D7194, 0x6D701C, 0x6D6F60, 0x850754]
 tags: ["menu", "map", "chat"]
@@ -23,7 +23,7 @@ corrected_by: []
 ---
 ## 結論
 
-通常フィールドの4経路は状態18（地図同期タブ入場）へ合流する。HIGHは下記チャット終了時の置換と命令2による復帰の静的解析＋提供実機観察に限る。全経路・全部屋の実測ではない。
+通常フィールドの4経路は状態18（地図同期タブ入場）へ合流する。MEDIUM（4経路の参照元と遷移の静的命令列）。チャット終了時の置換と命令2による復帰には提供実機観察があるが、生のログが添えられないので確度には数えない。全経路・全部屋の実測ではない。
 
 ## 根拠
 

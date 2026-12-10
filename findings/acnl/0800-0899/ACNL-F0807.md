@@ -6,7 +6,7 @@ summary: "カタログの更新は0x20で破棄を要求する。カタログ機
 date: 2026-12-10
 category: ui
 build: acnl_jpn_v15
-confidence: "HIGH"          # LOW / MEDIUM / HIGH
+confidence: "MEDIUM"          # LOW / MEDIUM / HIGH
 tool: exports+codebytes+supplied-observation
 addresses: [0x21CC10, 0x21CF20, 0x8489C8]
 tags: ["menu", "catalog"]
@@ -23,7 +23,7 @@ corrected_by: []
 ---
 ## 結論
 
-0x20はカタログにも届く終了要求である。HIGH（更新・終了の静的命令列とカタログ機からの提供実機観察）。消費時に必ず自分で0x20を下ろす契約ではない。
+0x20はカタログにも届く終了要求である。MEDIUM（更新・終了の静的命令列と原本の状態表）。カタログ機からの提供実機観察もあるが、生のログが添えられないので確度には数えない。消費時に必ず自分で0x20を下ろす契約ではない。
 
 ## 根拠
 
@@ -32,7 +32,7 @@ corrected_by: []
 - 0x21CC18〜34: vc_MENU_FLAGSの0x20を検査しActor_RequestDestroy(this)後、2を返す。
 - End0x21CF20は決定index1ならg_MenuInputResult=1、それ以外は0。byte_949D23=1を通知する（0x21CF5C、0x21D038など）。
 - 初期化0x21C928〜が状態表0x8489C8と件数15を設定する。次表は原本の名前とPMF。
-- 実機: 2026-12-10 司令塔の GDB アタッチ・gohan の実装での利用者の実機確認。カタログ機から開いたカタログに0x20を立てると閉じ、取消と同じ「ご利用ありがとうございました」の会話へ進んだ。flagsは0x84→0xA4のまま残った。
+- 実機: 2026-12-10 司令塔の GDB アタッチ・gohan の実装での利用者の実機確認。カタログ機から開いたカタログに0x20を立てると閉じ、取消と同じ「ご利用ありがとうございました」の会話へ進んだ。flagsは0x84→0xA4のまま残った。出所は _local/task/request.md。
 - 同実機でタブのcalcはゲーム自身の待機0x6D4444。タブの27状態と11ボタンにカタログの項目は無く、カタログactorは別の状態表を持つ。
 
 | index | ゲームの名前 | 名前の番地 | enter | calc |

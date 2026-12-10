@@ -6,7 +6,7 @@ summary: "状態7はタブ入場完了と0x02を待ち、入力欄・MenuFlow完
 date: 2026-12-10
 category: ui
 build: acnl_jpn_v15
-confidence: "HIGH"          # LOW / MEDIUM / HIGH
+confidence: "MEDIUM"          # LOW / MEDIUM / HIGH
 tool: exports+codebytes+supplied-observation
 addresses: [0x6D67F0, 0x6D474C]
 tags: ["menu", "inventory"]
@@ -23,7 +23,7 @@ corrected_by: []
 ---
 ## 結論
 
-状態7を通らずタブ選択へ移すだけでは、状態7の後始末は実行されない。HIGH（後始末の静的命令列と、持ち物終了時に同じ後始末を伴わせた提供実機観察）。
+状態7を通らずタブ選択へ移すだけでは、状態7の後始末は実行されない。MEDIUM（後始末の静的命令列と ChangeState の静的命令列）。持ち物終了時に同じ後始末を伴わせた提供実機観察もあるが、生のログが添えられないので確度には数えない。
 
 ## 根拠
 

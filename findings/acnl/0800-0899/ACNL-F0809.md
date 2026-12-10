@@ -6,7 +6,7 @@ summary: "BsMenuInputCommentは入力結果1/2を受け、自分で子キーボ�
 date: 2026-12-10
 category: ui
 build: acnl_jpn_v15
-confidence: "HIGH"          # LOW / MEDIUM / HIGH
+confidence: "MEDIUM"          # LOW / MEDIUM / HIGH
 tool: exports+codebytes+supplied-observation
 addresses: [0x2DA198, 0x2DA304, 0x2DA460, 0x2DA47C, 0x25C81C, 0x9499EA, 0x9580E1, 0xAD0278, 0x522D40, 0x57B778, 0x57B238]
 tags: ["menu", "keyboard"]
@@ -23,7 +23,7 @@ corrected_by: []
 ---
 ## 結論
 
-キーボードの閉鎖要求と、呼び出した親への入力結果通知は別の契機。HIGH（親・子・パスポートの静的命令列と、ソパカのコメント入力の提供実機観察）。
+キーボードの閉鎖要求と、呼び出した親への入力結果通知は別の契機。MEDIUM（親・子・パスポートの静的命令列）。ソパカのコメント入力の提供実機観察もあるが、生のログが添えられないので確度には数えない。
 
 ## 根拠
 

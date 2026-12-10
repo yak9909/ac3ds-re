@@ -807,8 +807,8 @@
 | ACNL-F0802 | vc_U0DATAは部屋遷移へ渡す16ビット値3個の定数 | MEDIUM | A | active |  |  |
 | ACNL-F0803 | Building_GetFootprintの引数は座標x,y,建物IDで戻り値は足元データ | MEDIUM | A | active |  |  |
 | ACNL-F0804 | BsMenuTabの状態表は27件の名前と入口・更新PMFを持つ | MEDIUM | A | active |  |  |
-| ACNL-F0805 | 通常の下画面復帰はタブ状態18へ合流し、待機への置換で地図生成も止まる | HIGH | A | active |  |  |
-| ACNL-F0806 | タブ状態7の終了処理は入力欄・MenuFlow・終了要求を整えてタブ選択へ進む | HIGH | A | active |  |  |
-| ACNL-F0807 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | HIGH | A | active |  |  |
+| ACNL-F0805 | 通常の下画面復帰はタブ状態18へ合流し、待機への置換で地図生成も止まる | MEDIUM | A | active |  |  |
+| ACNL-F0806 | タブ状態7の終了処理は入力欄・MenuFlow・終了要求を整えてタブ選択へ進む | MEDIUM | A | active |  |  |
+| ACNL-F0807 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | MEDIUM | A | active |  |  |
 | ACNL-F0808 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | MEDIUM | A | active |  |  |
-| ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | HIGH | A | active |  |  |
+| ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | MEDIUM | A | active |  |  |
