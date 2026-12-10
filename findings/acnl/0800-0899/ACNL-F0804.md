@@ -1,5 +1,5 @@
 ---
-id: ACNL-F0791
+id: ACNL-F0804
 aliases: []
 title: "BsMenuTabの状態表は27件の名前と入口・更新PMFを持つ"
 summary: "タブ+20の状態機械は27件の状態表をcalc PMFで引き、入口を即時実行する。同族の切替関数も表検索を使うがthis補正値が異なる。"

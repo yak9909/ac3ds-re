@@ -1,5 +1,5 @@
 ---
-id: ACNL-F0795
+id: ACNL-F0808
 aliases: []
 title: "パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す"
 summary: "パスポートはNeutralの更新で0x20を読み、Out入口で0x20を解除し、退場完了で0x08/0x10を解除して終了を通知する。"

@@ -114,11 +114,11 @@ Framework_WaitAndPresentFrame を呼んでから this+0x170 の後始末をす�
 Framework_WaitAndPresentFrame を呼んでから this+0x170 の後始末をする"
 0x0025A790,line,"IDA-opus-5.5-F102: pocket menu state 'へやにかざる2' calc (state table 0x84EF44). After sub_259EC4(…,12,1) it calls the action from off_949F80 indexed by the chosen action (+168)."
 0x0025A790,repeatable,"IDA-opus-5.5-F102: pocket menu state 'へやにかざる2' calc (state table 0x84EF44). After sub_259EC4(…,12,1) it calls the action from off_949F80 indexed by the chosen action (+168)."
-0x0025BBC0,func,[ACNL-F0795] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
-0x0025BFF8,func,[ACNL-F0795] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
-0x0025C0B8,func,[ACNL-F0795] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x0025BBC0,func,[ACNL-F0808] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x0025BFF8,func,[ACNL-F0808] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x0025C0B8,func,[ACNL-F0808] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
 0x0025C410,line,control
-0x0025C81C,func,[ACNL-F0796] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x0025C81C,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
 0x0025D870,line,control
 0x00262698,line,"IDA-opus-5.5-F037 (HIGH): BsShadowMapMgr FuncNode draw. Loops i < mgr+100 over dword_94A458 {cmd,words} (8 B, same index as StrcMgr list 0x67CC) and calls sub_76EB48(StrcMgr,i). Table only built at scene create (sub_265544)."
 0x00262698,repeatable,"IDA-opus-5.5-F037 (HIGH): BsShadowMapMgr FuncNode draw. Loops i < mgr+100 over dword_94A458 {cmd,words} (8 B, same index as StrcMgr list 0x67CC) and calls sub_76EB48(StrcMgr,i). Table only built at scene create (sub_265544)."
@@ -492,10 +492,10 @@ IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent calle
 0x002D52D4,func,IDA-gpt-6.1-sol-F007 / MEDIUM: R0=保存部屋データ、R1=Item*。0x200+0xF2へItem_Copyする末尾分岐。HouseRoom setterの書き側とRoom_GetCurrentWallpaper0x52851Cの別読取りが一致。許可/音/Net送信/variant初期化はこの下位関数にはない。明示設定のテント例外では自宅/外観0/相手なしを確認して+0x20=0も書く（未実機）。
 0x002D5728,func,IDA-gpt-6.1-sol-F007 / MEDIUM: R0=保存部屋データ、R1=Item*。0x200+0xF6へItem_Copyする末尾分岐。HouseRoom setterとRoom_GetCurrentFlooring0x528314が同じ欄を使用。下位関数に許可/音/Net/variant処理なし。テント例外は明示設定で+0x21=0も書く（未実機）。
 0x002D69EC,line,tex_map
-0x002DA198,func,[ACNL-F0796] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
-0x002DA304,func,[ACNL-F0796] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
-0x002DA460,func,[ACNL-F0796] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
-0x002DA47C,func,[ACNL-F0796] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x002DA198,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x002DA304,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x002DA460,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+0x002DA47C,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
 0x002DBBFC,line,this
 0x002E0244,line,layout
 0x002E0274,line,layout

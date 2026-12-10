@@ -22,7 +22,7 @@ IDA-gpt-6-sol-F006: four player-actor pointers indexed by player number. vc_PLAY
 0x00AD0253,repeatable,"Vapecord plugin ADDRESSES: KEYENTER
 他地域: USA=00AD7253  EUR=00AD6253  KOR=00ACF253
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x00AD0278,line,[ACNL-F0796] MEDIUM; Native table or shared notification; see finding for verified scope.
+0x00AD0278,line,[ACNL-F0809] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x00AD05C0,repeatable,"Vapecord plugin ADDRESSES: KEYAT
 他地域: USA=00AD75C0  EUR=00AD65C0  KOR=00ACF5C0
 （プラグイン作者のラベル。検証済みの識別ではない）"

@@ -185,7 +185,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0057AE28,28,vc_ADDR3,,,legacy-idb,,
 0x0057AE88,228,Actor_ctor,,,legacy-idb,,
 0x0057B100,152,,,,legacy-idb,,
-0x0057B238,152,BsSkb_RequestClose,,,analysis,ACNL-F0796,
+0x0057B238,152,BsSkb_RequestClose,,,analysis,ACNL-F0809,
 0x0057B778,856,BsSkb_Wait_Calc,,,legacy-idb,,
 0x0057CA00,276,BsSkb_ButtonsInUpdate,,,legacy-idb,,
 0x0057CB20,368,BsSkb_WindowInUpdate,,,legacy-idb,,

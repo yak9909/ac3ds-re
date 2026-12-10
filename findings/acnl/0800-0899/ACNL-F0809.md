@@ -1,5 +1,5 @@
 ---
-id: ACNL-F0796
+id: ACNL-F0809
 aliases: []
 title: "コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する"
 summary: "BsMenuInputCommentは入力結果1/2を受け、自分で子キーボードを閉じて消滅を待つ。キーボードだけの閉鎖では親とパスポートのComment待ちが残る。"

@@ -793,9 +793,9 @@
 | ACNL-F0788 | 通常チャット取消と持ち物の戻る要求は異なる受付段から地図同期復帰へ進む | MEDIUM | A | active |  |  |
 | ACNL-F0789 | メニュー共有入力結果はチャット・カタログ・時計設定に使われる | MEDIUM | A | active |  |  |
 | ACNL-F0790 | BsSkbの公開ポインタは初期化完了時に自身を指しReleaseで消える | MEDIUM | A | active |  |  |
-| ACNL-F0791 | BsMenuTabの状態表は27件の名前と入口・更新PMFを持つ | MEDIUM | A | active |  |  |
-| ACNL-F0792 | 通常の下画面復帰はタブ状態18へ合流し、待機への置換で地図生成も止まる | HIGH | A | active |  |  |
-| ACNL-F0793 | タブ状態7の終了処理は入力欄・MenuFlow・終了要求を整えてタブ選択へ進む | HIGH | A | active |  |  |
-| ACNL-F0794 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | HIGH | A | active |  |  |
-| ACNL-F0795 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | MEDIUM | A | active |  |  |
-| ACNL-F0796 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | HIGH | A | active |  |  |
+| ACNL-F0804 | BsMenuTabの状態表は27件の名前と入口・更新PMFを持つ | MEDIUM | A | active |  |  |
+| ACNL-F0805 | 通常の下画面復帰はタブ状態18へ合流し、待機への置換で地図生成も止まる | HIGH | A | active |  |  |
+| ACNL-F0806 | タブ状態7の終了処理は入力欄・MenuFlow・終了要求を整えてタブ選択へ進む | HIGH | A | active |  |  |
+| ACNL-F0807 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | HIGH | A | active |  |  |
+| ACNL-F0808 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | MEDIUM | A | active |  |  |
+| ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | HIGH | A | active |  |  |
