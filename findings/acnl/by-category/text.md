@@ -69,4 +69,4 @@
 | ACNL-F0752 | フォントの登録は名前付き非所有エントリを作り、名前取得は SafeString を返す | フォントの名前・登録・所有者を識別できる。名前取得の返り値は文字列本体ではなく SafeString、登録の返り値は登録エントリである。 | MEDIUM | A |  |  |
 | ACNL-F0763 | TextWriter のデストラクタ 0x4D5BCC は何も解放しない | 0x4D5BCCはTextWriterの使用終了時に呼ばれる空のデストラクタであり、フォントや文字バッチを解放しない。 | MEDIUM | A |  |  |
 | ACNL-F0777 | メッセージ管理体ポインタ vc_DATAPOINTER の型 | vc_DATAPOINTER はメッセージ管理体の先頭を保持する4バイトのポインタであり、公開する型は void * とする。vc_NPC_2_SETUP の message_data へ値を読み出して渡す。 | MEDIUM | A |  |  |
-| ACNL-F0797 | 建物名の表は符号付きバイトをSTR_Fobj_nameの番号に変換する | 0x887B94 は建物IDに対応する符号付き8ビットのメッセージ番号。アクセス範囲はID<0xFCで、-1は名前なし。 | MEDIUM | 未記入 |  |  |
+| ACNL-F0797 | 建物名の表は符号付きバイトをSTR_Fobj_nameの番号に変換する | 0x887B94 は建物IDに対応する符号付き8ビットのメッセージ番号。アクセス範囲はID<0xFCで、-1は名前なし。 | MEDIUM | A |  |  |

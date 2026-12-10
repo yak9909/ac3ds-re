@@ -60,11 +60,11 @@
 | ACNL-F0622 | 家の部屋の壁紙・床をその場で替えるゲーム自身の手順（2026-10-07、MEDIUM: 静的 2 経路。実機未確認） | 解析ソフト: IDA / 解析モデル: opus-5.5。T022 の壁紙・床紙リストの前提。主 IDB に命名・注記・保存済み。 | MEDIUM | S |  |  |
 | ACNL-F0641 | 村の風船は `AcBalloon` Actorで、生成・破裂・プレゼント配置を既存経路から制御できる | **確度: HIGH（静的実装経路を複数箇所で確認）。チートとしての実機実行は未確認。** | HIGH | B |  |  |
 | ACNL-F0680 | 二系統の独立再解析は主要結論で一致し、旧timing説明だけが矛盾していた | **確度: HIGH（main raw bytesのfresh Ghidra decompile + raw ModuleVillage.cro命令列 + 既存hardware observations）。Ghidra-gpt-sol-5.6-F039 AR実装自体は未実機。** | HIGH | B |  |  |
-| ACNL-F0791 | 占有マップは4層のバイト配列ポインタで、層1に建物スロットを記す | 0xAB1DE4 は112×96バイトの占有層へのポインタ4個。層1の値は建物のスロット番号、0xFFは空き。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0792 | 橋の生成位置に加える持ち上げ量は0x6DE560のfloat 32.0 | BsStrcMgr_SpawnStructures は橋の場合、基点の地面の高さに0x6DE560の32.0を加える。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0793 | 住民の家の建物ID表は0x8887A0から10個を走査する | 住民の家の分類は0x8887A0の先頭10バイトで行う。既存の44バイトの配列定義全体を住民の家のID表とは扱わない。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0795 | 部屋データ表の0番は現在の部屋を指す可変の別名 | 0x9AEA04 は部屋データの32ビットアドレス表。[0] は現在の部屋への別名で、村専用の固定ポインタではない。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0796 | 花の可否表は属性コード255未満のバイト値を返す | FieldAttr_CanPlantFlower は0x957A35の255要素の表を引く。属性コードが255以上なら0番を引く。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0800 | g_BsStrcMgrは建物管理役へのポインタ | g_BsStrcMgrにはBsStrcMgr実体のアドレスが入り、未使用時は0となる。全体の構造を仮定しないvoid *型を付ける。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0802 | vc_U0DATAは部屋遷移へ渡す16ビット値3個の定数 | vc_U0DATAはポインタ変数ではなく、16ビット値3個の並び。vc_RELOADFUNCの第4引数にはその先頭アドレスを渡す。 | MEDIUM | 未記入 |  |  |
-| ACNL-F0803 | Building_GetFootprintの引数は座標x,y,建物IDで戻り値は足元データ | Building_GetFootprintはR0=x、R1=y、R2=建物IDを受け、足元テンプレートの先頭または0をR0に返す。 | MEDIUM | 未記入 |  |  |
+| ACNL-F0791 | 占有マップは4層のバイト配列ポインタで、層1に建物スロットを記す | 0xAB1DE4 は112×96バイトの占有層へのポインタ4個。層1の値は建物のスロット番号、0xFFは空き。 | MEDIUM | A |  |  |
+| ACNL-F0792 | 橋の生成位置に加える持ち上げ量は0x6DE560のfloat 32.0 | BsStrcMgr_SpawnStructures は橋の場合、基点の地面の高さに0x6DE560の32.0を加える。 | MEDIUM | A |  |  |
+| ACNL-F0793 | 住民の家の建物ID表は0x8887A0から10個を走査する | 住民の家の分類は0x8887A0の先頭10バイトで行う。既存の44バイトの配列定義全体を住民の家のID表とは扱わない。 | MEDIUM | A |  |  |
+| ACNL-F0795 | 部屋データ表の0番は現在の部屋を指す可変の別名 | 0x9AEA04 は部屋データの32ビットアドレス表。[0] は現在の部屋への別名で、村専用の固定ポインタではない。 | MEDIUM | A |  |  |
+| ACNL-F0796 | 花の可否表は属性コード255未満のバイト値を返す | FieldAttr_CanPlantFlower は0x957A35の255要素の表を引く。属性コードが255以上なら0番を引く。 | MEDIUM | A |  |  |
+| ACNL-F0800 | g_BsStrcMgrは建物管理役へのポインタ | g_BsStrcMgrにはBsStrcMgr実体のアドレスが入り、未使用時は0となる。全体の構造を仮定しないvoid *型を付ける。 | MEDIUM | A |  |  |
+| ACNL-F0802 | vc_U0DATAは部屋遷移へ渡す16ビット値3個の定数 | vc_U0DATAはポインタ変数ではなく、16ビット値3個の並び。vc_RELOADFUNCの第4引数にはその先頭アドレスを渡す。 | MEDIUM | A |  |  |
+| ACNL-F0803 | Building_GetFootprintの引数は座標x,y,建物IDで戻り値は足元データ | Building_GetFootprintはR0=x、R1=y、R2=建物IDを受け、足元テンプレートの先頭または0をR0に返す。 | MEDIUM | A |  |  |
