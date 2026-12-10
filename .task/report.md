@@ -1,7 +1,7 @@
 （ワーカーの最終の返答を司令塔が保存した）
 DONE_WITH_CONCERNS
 
-ACNL-F0804〜F0796を作成し、40関数・6データを命名して作業用IDB・symbolsへ反映しました。topics・索引も更新済みです。audit・lintは通過しました。
+ACNL-F0804〜F0809を作成し、40関数・6データを命名して作業用IDB・symbolsへ反映しました。topics・索引も更新済みです。audit・lintは通過しました。
 
 命名には `BsMenuTab_TabsOutEnter`、`BsMenuInputComment_*`、状態表3件、入力通知3件などを含みます。全一覧は `_local/evidence/178/names-applied.json` にあります。
 
@@ -27,3 +27,10 @@ ACNL-F0804〜F0796を作成し、40関数・6データを命名して作業用ID
 - **F0807／HIGH**：0x21CC10・0x21CF20。カタログの0x20終了と要求ビットの残留。
 - **F0808／MEDIUM**：0x25BBC0・0x25C0B8・0x25BFF8。パスポートのNeutral→Outと通知解除。
 - **F0809／HIGH**：0x2DA304・0x25C81C。コメント入力の結果通知、子の閉鎖、親の終了待ち。
+
+## 直し（深い検証の指摘、司令塔が実施）
+
+- 記録の番号を F0791〜F0796 から F0804〜F0809 へ付け替えた（main の #179 が F0791〜F0803 を先に使った）。上の番号は付け替え後。
+- F0805・F0806・F0807・F0809 を MEDIUM に下げた（実機の生ログを添えられない）。実機の行と出所は残した。
+- 旧名の 9 型を symbols と IDB の作業用コピーから除いた。型は main の 295 型と同じ。
+- 状態 7・8・12・14 の関数名を役割の名前へ（0x6D67F0 MenuOutWaitUpdate、WaitBeforeTabSelect*、MenuOutWaitKind7*、ChatEndMenuClose*）。根拠は F0804 に追記。

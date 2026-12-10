@@ -8,7 +8,7 @@ category: ui
 build: acnl_jpn_v15
 confidence: "MEDIUM"          # LOW / MEDIUM / HIGH
 tool: exports+codebytes+supplied-observation
-addresses: [0x8508FC, 0x81B41C, 0x81B310, 0x817154, 0x818B70, 0x81A7A0]
+addresses: [0x8508FC, 0x81B41C, 0x81B310, 0x817154, 0x818B70, 0x81A7A0, 0x6D67F0, 0x6D7728, 0x6D783C, 0x6D76E4]
 tags: ["menu"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
@@ -66,7 +66,12 @@ corrected_by: []
 | 25 | 画像投稿 | 0x90ba6c | 0x6d6b18 | 0x6d68a0 |
 | 26 | ランダムマッチ帰還 | 0x90b878 | 0x6d6f90 | 0x6d6c4c |
 
+- 同名の状態と、名前の付け方（関数名は状態番号でなく役割で分ける。全関数書き出しと IDB の参照で確認）:
+  - 状態7のcalc 0x6D67F0は、状態18のcalc 0x6D6F60（MapSyncTabsInUpdate）が off_8507FC 経由で移る先。入口0x6D6AC4（MenuOutWaitEnter）と対にして `BsMenuTab_MenuOutWaitUpdate` とする（旧名 TabsInFinishUpdate は F0756 の名前。表の役割「メニューアウト待ち」に合わせて改めた）。
+  - 状態8（待機）は、タブ選択0x6D474Cの選択結果が2のとき off_8507AC 経由で入る（0x6D4A3C〜0x6D4AC0）。calc 0x6D7728は dword_949D98 が0になるのを待ってタブ選択へ戻り、入口0x6D77E0は空。状態0（0x6D4444、何もしない待機）と分けて `BsMenuTab_WaitBeforeTabSelectEnter/Update` とする。dword_949D98 の意味は未確認。
+  - 状態12（メニューアウト待ち）の入口0x6D78F4は、g_BsMenuMgr+0x1E4 が0なら MENU_FLAGS の0x01を落とし0x02を立てる。calc 0x6D783Cは状態7と同じく UpdateEnter と0x02を待つが、MenuFlowの完了通知は kind7 だけで、+0x568/+0x6EC の0x08を落とし +0x10B4/+0x1238 に sub_2E016C を呼ぶ。状態7と分けて `BsMenuTab_MenuOutWaitKind7Enter/Update` とする。この状態へ移す参照元は見つかっていない。
+  - 状態14（下メニュー切り替え）は、チャット終了待ち0x6D5510が off_8507EC 経由で入る（0x6D5590）。入口0x6D7784は選択欄+6427が6/7なら+6580に0x40/0x80を立て、BeginExitの後 MENU_FLAGS に0x20（終了要求）を立てる。calc 0x6D76E4は UpdateExit と Menu_IsIdleAndEmpty を待ってタブ出現待ち（状態11）へ移る。状態5の既存名 LowerMenuSwitch と分けて `BsMenuTab_ChatEndMenuCloseEnter/Update` とする。
 
 ## 反証条件・未確認点
 
-全状態の実機追跡ではない。表中の同名状態（待機0/8、メニューアウト待ち7/12）は別のPMFを持つ。状態表の名前と既存の用途名が異なっても既存名を置換しない。
+全状態の実機追跡ではない。表中の同名状態（待機0/8、メニューアウト待ち7/12）は別のPMFを持つ。0x6D67F0 以外は、状態表の名前と既存の用途名が異なっても既存名を置換しない。状態8の待つ dword_949D98、状態12の入り口、sub_2E016C の役割は未確認。
