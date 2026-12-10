@@ -519,7 +519,7 @@
 | ACNL-F0513 | 親ヒープ *(0x94CC48) の空きは 484 KB。UnitCursor とプレビューを並べると足りない／駅・役場のプレビュー名（2026-09-24、HIGH（実機の読み取り）／MEDIUM（名前、静的）） | HIGH | S | active |  |  |
 | ACNL-F0514 | 衝突判定（歩けないマス）= 足元の属性コードをゲームの分類表 byte_957B34 で引いて 0 でないマス／プレビューの無限ロードとクラッシュの原因（2026-09-24、MEDIUM（静的＋利用者の説明と一致。実機の歩行では未確認）） | MEDIUM | S | active |  |  |
 | ACNL-F0515 | 設置プレビューはゲーム自身の公共事業プレビューと同じ 3 資源で組める／衝突判定の「一回り小さい」形（2026-09-23、MEDIUM（静的。実機未確認）） | MEDIUM | S | active |  |  |
-| ACNL-F0516 | 建物エディターの下調べ — カメラ・プレイヤーの停止・占有マップ・足元の読み方（2026-09-23、MEDIUM（静的。実機未確認）） | MEDIUM | S | active |  |  |
+| ACNL-F0516 | 建物エディターの下調べ — カメラ・プレイヤーの停止・占有マップ・足元の読み方（2026-09-23、MEDIUM（静的。実機未確認）） | MEDIUM | S | active |  | 訂正あり |
 | ACNL-F0517 | 選んだ建物の青＋透明度の揺れ（gohan BuildingHighlight）が実機で動いた（2026-09-23、HIGH） | HIGH | S | active |  |  |
 | ACNL-F0518 | 役場・リサイクルショップも集め方どおり全体が青。全段使用の材質は近似、モデルビューアは汎用の書き出し（2026-09-23、HIGH（役場・店）／MEDIUM（モデルビューア、静的）） | HIGH | S | active |  |  |
 | ACNL-F0519 | 建物ごとのモデルはゲームのデータから集められる。写しの置き場は gohan 自身のメモリでよい（2026-09-23、HIGH（静的＋実機）） | HIGH | S | active |  |  |
@@ -806,3 +806,9 @@
 | ACNL-F0801 | 建物用StrcHeapの実体に既存のExpHeap前半型を適用する | MEDIUM | A | active |  |  |
 | ACNL-F0802 | vc_U0DATAは部屋遷移へ渡す16ビット値3個の定数 | MEDIUM | A | active |  |  |
 | ACNL-F0803 | Building_GetFootprintの引数は座標x,y,建物IDで戻り値は足元データ | MEDIUM | A | active |  |  |
+| ACNL-F0804 | BsMenuTabの状態表は27件の名前と入口・更新PMFを持つ | MEDIUM | A | active |  |  |
+| ACNL-F0805 | 通常の下画面復帰はタブ状態18へ合流し、待機への置換で地図生成も止まる | MEDIUM | A | active |  |  |
+| ACNL-F0806 | タブ状態7の終了処理は入力欄・MenuFlow・終了要求を整えてタブ選択へ進む | MEDIUM | A | active |  |  |
+| ACNL-F0807 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | MEDIUM | A | active |  |  |
+| ACNL-F0808 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | MEDIUM | A | active |  |  |
+| ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | MEDIUM | A | active |  |  |

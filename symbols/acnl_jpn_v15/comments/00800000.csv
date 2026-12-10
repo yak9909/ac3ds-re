@@ -50,6 +50,7 @@ address,kind,text
 0x0084886C,repeatable,"Vapecord plugin ADDRESSES: ARGDATA
 他地域: USA=008499E4  EUR=00848870  KOR=0084786C
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x008489C8,line,[ACNL-F0807] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x00848B18,repeatable,"[ACNL-F0755] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. ctlg_list_kind frame table read by BsMenuCatalog_StartListEnter. 11 float words precede next string; {0,0,0,0,0,1,2,2,3,0,0}."
 0x00848BA0,repeatable,"Vapecord plugin ADDRESSES: WINDOW_OUT
 他地域: USA=00849D18  EUR=00848BA4  KOR=00847BA0
@@ -57,8 +58,10 @@ address,kind,text
 0x0084A3D4,repeatable,"Vapecord plugin ADDRESSES: SUB_84B550
 他地域: USA=0084B550  EUR=0084A3DC  KOR=008493D8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0084F6E0,line,[ACNL-F0808] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x0085080C,line,IDA-gpt-6-F007: native tab-index to menu-request-ID byte table; index6 maps menu5. ChatTabsOut->WaitChatTabsEnter6D72C0 uses this table; runtime registry word table maps menu5 to screen0x23F initialized by787004 (normal BsMenuChat ctor193C90).
-0x008508FC,line,"IDA-gpt-6-F007: BsMenuTab 27x20 state records; normal chat index9 -> calc6D6214/enter6D6440, index10 ->6D70F8/6D72C0, index13 WaitChatEnd6D5510, return through6D5FB0 ->6D5AB8 ->map/tab restoration ->TabSelect6D474C. Active chat is not FieldIdle."
+0x008508FC,line,"[ACNL-F0804] MEDIUM; Native table or shared notification; see finding for verified scope.
+IDA-gpt-6-F007: BsMenuTab 27x20 state records; normal chat index9 -> calc6D6214/enter6D6440, index10 ->6D70F8/6D72C0, index13 WaitChatEnd6D5510, return through6D5FB0 ->6D5AB8 ->map/tab restoration ->TabSelect6D474C. Active chat is not FieldIdle."
 0x00853938,repeatable,"Vapecord plugin ADDRESSES: ACMESSAGEBOX_3_POINT
 他地域: USA=008578A0  EUR=0085672C  KOR=00852904
 （プラグイン作者のラベル。検証済みの識別ではない）"

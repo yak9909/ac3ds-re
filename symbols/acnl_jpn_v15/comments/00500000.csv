@@ -733,7 +733,8 @@ IDA-gpt-6.1-sol-F016 MEDIUM: raw ARM 0x56F524..0x56F530 calls UnregisterActor on
 0x0057AE88,line,"IDA-opus-5.5-F004: Actor base ctor. actor+0x14/+0x20 = pos (from g_ActorSpawnPos), +0x2C.. = rot u16x3 (g_ActorSpawnRot)."
 0x0057AE88,repeatable,"IDA-opus-5.5-F004: Actor base ctor. actor+0x14/+0x20 = pos (from g_ActorSpawnPos), +0x2C.. = rot u16x3 (g_ActorSpawnRot)."
 0x0057B100,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 書込ゲートが通れば0x751FDCのセルポインタへItem_Copyする。IDカテゴリ変換なし。用途以外のsave-I/Oゲート全意味は今回未調査。
-0x0057B238,func,"BsSkb close-request contract: mode 16 has extra text/letter work. Sets this+4549=1; unless current state is 57D444, transitions through member-function-pointer table [851358] to 57CE64. Does not immediately destroy BsSkb or clear [94A654]. Follow 57CF04 -> 51F4C0 -> generic lifecycle -> 57F944.
+0x0057B238,func,"[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
+BsSkb close-request contract: mode 16 has extra text/letter work. Sets this+4549=1; unless current state is 57D444, transitions through member-function-pointer table [851358] to 57CE64. Does not immediately destroy BsSkb or clear [94A654]. Follow 57CF04 -> 51F4C0 -> generic lifecycle -> 57F944.
 IDA-gpt-6-F007: BsSkb primary vt17 normal close request, locks input and enters button-out then window-out. Parent BsMenuChat Out-enter calls this; freeze/no-op vtable would prevent native Release."
 0x0057B778,func,"[ACNL-F0789] MEDIUM: Writes the shared menu input result conditionally on keyboard+4424; cancel writes byte 0.
 IDA-gpt-6-F007: native 2-button Cancel (decided index0) clears byte949D3B when self+4424, writes self+4580=1, then publishes ready1/result1. Result1 alone omits BsMenuTab state13 completion notification; Submit index1/result2 is separate. T009 pause/detach bypassed this chain; T010 uses native cancel wire and lets native Calc/Draw/Release run."

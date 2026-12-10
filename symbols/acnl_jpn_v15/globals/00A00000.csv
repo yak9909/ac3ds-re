@@ -12,6 +12,7 @@ address,size,name,type,confidence,source,refs
 0x00AD0050,1,vc_ISOPEN,,,legacy-idb,
 0x00AD0158,4,vc_NUMBERS,TextInputConstraintFlags,,legacy-idb,
 0x00AD0253,1,vc_KEYENTER,,,legacy-idb,
+0x00AD0278,4,g_TextInputResult,,,analysis,ACNL-F0809
 0x00AD05C0,64,vc_KEYAT,,,legacy-idb,
 0x00AD0630,4,vc_CUSTOMKEY,,,legacy-idb,
 0x00AD995C,4,g_GpuCmdListMgr,GpuCmdListStoragePrefix *,MEDIUM,analysis,

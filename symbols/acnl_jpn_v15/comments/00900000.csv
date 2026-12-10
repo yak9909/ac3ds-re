@@ -43,6 +43,7 @@ address,kind,text
 他地域: USA=00950534  EUR=0094F534  KOR=00948534
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00949718,repeatable,[ACNL-F0756] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. BsMenuBg_InitStep6944DC publishes this; teardown6947A8 clears it; BsMenuBg_StartLeave called by menu-out update. No struct; void*.
+0x009499EA,line,[ACNL-F0809] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x009499EC,line,"IDA-gpt-6-F013: Current BsMenuItem pointer, assigned by LoadStep and cleared by Dispose (original STR/callers). Lookup must not assume menu-list head. Former name dword_9499EC retained in evidence."
 0x009499FC,line,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: PMF表[0]は0x19AD30/this調整0。通常action0と壁掛けaction42（flag+0x1E9Cを1にしてaction0へ振替）が同じdecorate入口を呼ぶ。
 IDA-gpt-6-F013 / MEDIUM: Native BsMenuItem action PMF table base (legacy vc_POINTER_FUNC label). ARM dispatch index action*8, pair method/encodedThisAdjustment. Confirmed action0=Place,15=Release,16=Eat; ROM labels independently verified. Type describes first entry, not a guessed table bound. GohanPocketAction preserves confirmed cancel41 and wall42 remapping."
@@ -210,6 +211,7 @@ Vapecord Game::SetCurrentTime (USA 0x95D508) はここへ差分を加算する�
 Vapecord plugin ADDRESSES: DATAPOINTER
 他地域: USA=0095EEDC  EUR=0095DED4  KOR=00956ED4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x009580E1,line,[ACNL-F0809] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x00958114,repeatable,"Vapecord plugin ADDRESSES: CHATPOINT
 他地域: USA=0095F11C  EUR=0095E114  KOR=00957114
 （プラグイン作者のラベル。検証済みの識別ではない）"

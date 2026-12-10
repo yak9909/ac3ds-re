@@ -8,9 +8,9 @@ tool_version = "2"
 exported_at = "2026-12-10T09:56:08Z"
 
 [counts]
-functions = 1820
-globals = 8699
-comments = 2811
+functions = 1859
+globals = 8705
+comments = 2855
 vtables = 2586
 lvars = 9
 types = 295
