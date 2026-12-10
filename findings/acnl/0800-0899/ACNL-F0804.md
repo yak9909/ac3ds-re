@@ -70,8 +70,8 @@ corrected_by: []
   - 状態7のcalc 0x6D67F0は、状態18のcalc 0x6D6F60（MapSyncTabsInUpdate）が off_8507FC 経由で移る先。入口0x6D6AC4（MenuOutWaitEnter）と対にして `BsMenuTab_MenuOutWaitUpdate` とする（旧名 TabsInFinishUpdate は F0756 の名前。表の役割「メニューアウト待ち」に合わせて改めた）。
   - 状態8（待機）は、タブ選択0x6D474Cの選択結果が2のとき off_8507AC 経由で入る（0x6D4A3C〜0x6D4AC0）。calc 0x6D7728は dword_949D98 が0になるのを待ってタブ選択へ戻り、入口0x6D77E0は空。状態0（0x6D4444、何もしない待機）と分けて `BsMenuTab_WaitBeforeTabSelectEnter/Update` とする。dword_949D98 の意味は未確認。
   - 状態12（メニューアウト待ち）の入口0x6D78F4は、g_BsMenuMgr+0x1E4 が0なら MENU_FLAGS の0x01を落とし0x02を立てる。calc 0x6D783Cは状態7と同じく UpdateEnter と0x02を待つが、MenuFlowの完了通知は kind7 だけで、+0x568/+0x6EC の0x08を落とし +0x10B4/+0x1238 に sub_2E016C を呼ぶ。状態7と分けて `BsMenuTab_MenuOutWaitKind7Enter/Update` とする。この状態へ移す参照元は見つかっていない。
-  - 状態14（下メニュー切り替え）は、チャット終了待ち0x6D5510が off_8507EC 経由で入る（0x6D5590）。入口0x6D7784は選択欄+6427が6/7なら+6580に0x40/0x80を立て、BeginExitの後 MENU_FLAGS に0x20（終了要求）を立てる。calc 0x6D76E4は UpdateExit と Menu_IsIdleAndEmpty を待ってタブ出現待ち（状態11）へ移る。状態5の既存名 LowerMenuSwitch と分けて `BsMenuTab_ChatEndMenuCloseEnter/Update` とする。
+  - 状態14（下メニュー切り替え）は、チャット終了待ち0x6D5510が off_8507EC 経由で入る（0x6D5590）。入口0x6D7784は選択欄+6427が6/7なら+6580に0x40/0x80を立て、BeginExitの後 MENU_FLAGS に0x20（終了要求）を立てる。calc 0x6D76E4は UpdateExit と Menu_IsIdleAndEmpty を待ち、タブ+0x618 の ButtonActionControl_ClearDecided（0x2F72C4）で決定を消してからタブ出現待ち（状態11）へ移る。状態5の既存名 LowerMenuSwitch と分けて `BsMenuTab_ChatEndMenuCloseEnter/Update` とする。
 
 ## 反証条件・未確認点
 
-全状態の実機追跡ではない。表中の同名状態（待機0/8、メニューアウト待ち7/12）は別のPMFを持つ。0x6D67F0 以外は、状態表の名前と既存の用途名が異なっても既存名を置換しない。状態8の待つ dword_949D98、状態12の入り口、sub_2E016C の役割は未確認。
+全状態の実機追跡ではない。表中の同名状態（待機0/8、メニューアウト待ち7/12）は別のPMFを持つ。用途で付けた既存名は、状態表の名前と異なっても置換しない（例外は表の役割に合わせた 0x6D67F0）。状態8/12/14 の旧名 State8/12/14 は同じ #178 で付けた番号だけの仮の名前で、用途名ではないので役割の名前へ改めた。状態8の待つ dword_949D98、状態12の入り口、sub_2E016C の役割は未確認。
