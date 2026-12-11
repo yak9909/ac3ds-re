@@ -130,4 +130,4 @@
 | ACNL-F0807 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | カタログの更新は0x20で破棄を要求する。カタログ機から開いた実機では取消と同じ会話へ進み、0x20は残った。 | MEDIUM | A |  |  |
 | ACNL-F0808 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | パスポートはNeutralの更新で0x20を読み、Out入口で0x20を解除し、退場完了で0x08/0x10を解除して終了を通知する。 | MEDIUM | A |  |  |
 | ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | BsMenuInputCommentは入力結果1/2を受け、自分で子キーボードを閉じて消滅を待つ。キーボードだけの閉鎖では親とパスポートのComment待ちが残る。 | MEDIUM | A |  |  |
-| ACNL-F0810 | P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音のマネージャ） | gohan P5（マップエディター）が symbols の名前で呼べるよう、名前の無かった関数・表・変数に一次証拠で名前を付けた。0x31DECC の vc_FACE_EXPRESSION は ItemSelectNameWindow_Build へ直した。 | MEDIUM | 未記入 |  |  |
+| ACNL-F0810 | P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音のマネージャ） | gohan P5（マップエディター）が symbols の名前で呼べるよう、名前の無かった関数・表・変数に一次証拠で名前を付けた。0x31DECC の vc_FACE_EXPRESSION は ItemSelectNameWindow_Build へ直した。 | MEDIUM | S |  |  |
