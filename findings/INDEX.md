@@ -1359,7 +1359,7 @@
 - ACNL-F0807 カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す
 - ACNL-F0808 パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す
 - ACNL-F0809 コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する
-- ACNL-F0810 P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音のマネージャ）
+- ACNL-F0810 P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音程つきの効果音）
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1401,6 +1401,7 @@
 - acnl_jpn_v15 0x001280CC: ACNL-F0134, ACNL-F0135, ACNL-F0142, ACNL-F0198, ACNL-F0199, ACNL-F0200, ACNL-F0222, ACNL-F0332, ACNL-F0695
 - acnl_jpn_v15 0x00129E70: ACNL-F0026, ACNL-F0027
 - acnl_jpn_v15 0x0012E7D8: ACNL-F0134, ACNL-F0734
+- acnl_jpn_v15 0x0012EC54: ACNL-F0152, ACNL-F0810
 - acnl_jpn_v15 0x0013149C: ACNL-F0132, ACNL-F0140
 - acnl_jpn_v15 0x001322F0: ACNL-F0325, ACNL-F0712
 - acnl_jpn_v15 0x00133B20: ACNL-F0295, ACNL-F0467
@@ -1497,6 +1498,8 @@
 - acnl_jpn_v15 0x002B9F9C: ACNL-F0480, ACNL-F0810
 - acnl_jpn_v15 0x002BA29C: ACNL-F0480, ACNL-F0810
 - acnl_jpn_v15 0x002BA8B0: ACNL-F0480, ACNL-F0481
+- acnl_jpn_v15 0x002BABAC: ACNL-F0480, ACNL-F0810
+- acnl_jpn_v15 0x002BAFC0: ACNL-F0480, ACNL-F0810
 - acnl_jpn_v15 0x002C5FA8: ACNL-F0622, ACNL-F0631
 - acnl_jpn_v15 0x002D52D4: ACNL-F0622, ACNL-F0633
 - acnl_jpn_v15 0x002D5728: ACNL-F0622, ACNL-F0633
@@ -1529,6 +1532,7 @@
 - acnl_jpn_v15 0x00317BD0: ACNL-F0122, ACNL-F0130
 - acnl_jpn_v15 0x00317CFC: ACNL-F0452, ACNL-F0453, ACNL-F0457, ACNL-F0559
 - acnl_jpn_v15 0x0031DECC: ACNL-F0483, ACNL-F0810
+- acnl_jpn_v15 0x0031E2B0: ACNL-F0483, ACNL-F0810
 - acnl_jpn_v15 0x0032248C: ACNL-F0422, ACNL-F0485, ACNL-F0486
 - acnl_jpn_v15 0x00329994: ACNL-F0502, ACNL-F0601
 - acnl_jpn_v15 0x0033E4A4: ACNL-F0473, ACNL-F0810

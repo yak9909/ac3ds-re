@@ -1,7 +1,7 @@
 address,size,name,prototype,confidence,source,refs,clone_of
 0x0030010C,88,Field_CanDropItemAt,,,legacy-idb,,0x002FEFA4
 0x00300914,12,vc_GAMEKEYBOARD_FUNC5,,,legacy-idb,,
-0x00300A84,88,Field_GetCollisionClassAtCellXZ,"int __fastcall(int x, int z, int layer)",,analysis,ACNL-F0810,
+0x00300A84,88,Field_GetCollisionClassAtCellXZ,"int __fastcall(int x, int z, int layer)",MEDIUM,analysis,ACNL-F0810,
 0x00300E05,138,Mail_SendNintendoPresent,,,legacy-idb,,
 0x00301331,62,BbsPost_Init,ACNL_BbsPost *__fastcall(ACNL_BbsPost *post),,legacy-idb,,
 0x003013B4,4,Mem_ZeroBytes,,,legacy-idb,,
@@ -77,10 +77,10 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0031DC04,108,ItemSelectNameWindow_InCalc,,,legacy-idb,,
 0x0031DC7C,128,ItemSelectNameWindow_InEnter,,,legacy-idb,,
 0x0031DEB0,28,ItemSelectNameWindow_RegisterLayout,int __fastcall(void *self),,legacy-idb,,
-0x0031DECC,420,ItemSelectNameWindow_Build,"void __fastcall(ItemSelectNameWindow *self, void *holder)",,analysis,ACNL-F0810,
+0x0031DECC,420,ItemSelectNameWindow_Build,"void __fastcall(ItemSelectNameWindow *self, void *holder)",MEDIUM,analysis,ACNL-F0810,
 0x0031E26C,36,ItemSelectNameWindow_LoadArcStep,BOOL __fastcall(ItemSelectNameWindow *self),,legacy-idb,,
 0x0031E2B0,140,ItemSelectNameWindow_Ctor,ItemSelectNameWindow *__fastcall(ItemSelectNameWindow *self),,legacy-idb,,
-0x0031E384,56,ItemSelectNameWindow_Dtor,void *__fastcall(ItemSelectNameWindow *self),,analysis,ACNL-F0810,
+0x0031E384,56,ItemSelectNameWindow_Dtor,void *__fastcall(ItemSelectNameWindow *self),MEDIUM,analysis,ACNL-F0810,
 0x0031E7B8,156,LetterDragItemWindow_Update,,,legacy-idb,,
 0x0031E8D0,248,LetterDragItemWindow_SetupOpenButton,,,legacy-idb,,
 0x0031EA74,164,LetterDragItemWindow_Ctor,,,legacy-idb,,
@@ -101,7 +101,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0032C1EC,72,HouseSave_InitTentExterior_32C1EC,,,legacy-idb,,
 0x0032C234,72,HouseSave_InitTentExterior_32C234,,,legacy-idb,,0x0032C1EC
 0x0033DEE0,672,ItemSelectWindowControl_KeyMode,int (__fastcall *__fastcall(int arg1))(),,legacy-idb,,
-0x0033E4A4,32,ButtonActionControlChoice_Ctor,void *__fastcall(ButtonActionControl *self),,analysis,ACNL-F0810,
+0x0033E4A4,32,ButtonActionControlChoice_Ctor,void *__fastcall(ButtonActionControl *self),MEDIUM,analysis,ACNL-F0810,
 0x0034A178,324,TevStage_Init,"void __fastcall(_BYTE *arg1, int arg2)",,legacy-idb,,
 0x0034F8C8,56,SystemConfig_ReadCountryId,unsigned int __fastcall(),,legacy-idb,,
 0x0034FA24,20,SystemConfig_GetCountryIsoCode,const char *__fastcall(unsigned int countryId),,legacy-idb,,

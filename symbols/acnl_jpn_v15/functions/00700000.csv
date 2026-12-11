@@ -29,7 +29,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0071BB98,140,ShopHours_Shampoodle_IsOpen,,,legacy-idb,,
 0x0071C294,84,ButtonActionNode_HitTestTouch,int __fastcall(void *self),,legacy-idb,,
 0x0071C330,8,ButtonActionNode_IsEnabled,,,legacy-idb,,
-0x0071C338,160,ButtonActionNode_PlayDecideSound,void __fastcall(ButtonActionNode *self),,analysis,ACNL-F0810,
+0x0071C338,160,ButtonActionNode_PlayDecideSound,void __fastcall(ButtonActionNode *self),MEDIUM,analysis,ACNL-F0810,
 0x0071C610,76,ItemSelectWindow_IsIdle,,,legacy-idb,,
 0x0071DD38,216,ShopHours_NooksHomes_IsOpen,,,legacy-idb,,
 0x0071F770,12,RoomData_GetWallpaper,,,legacy-idb,,

@@ -1,7 +1,7 @@
 ---
 id: ACNL-F0810
 aliases: []
-title: "P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音のマネージャ）"
+title: "P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音程つきの効果音）"
 summary: "gohan P5（マップエディター）が symbols の名前で呼べるよう、名前の無かった関数・表・変数に一次証拠で名前を付けた。0x31DECC の vc_FACE_EXPRESSION は ItemSelectNameWindow_Build へ直した。"
 date: 2026-12-11
 category: ui
@@ -22,7 +22,6 @@ addresses:
 - 3148420
 - 5175448
 - 5777360
-- 9728128
 - 7455544
 - 4806596
 - 3400868
@@ -35,6 +34,12 @@ addresses:
 - 9735836
 - 7781892
 - 3225172
+- 2860356
+- 2861996
+- 2863040
+- 2248716
+- 3269296
+- 1240148
 tags:
 - menu
 - layout
@@ -56,15 +61,17 @@ corrected_by: []
 静的解析だけで確かめた（実機での確認はしていない）。名前は IDB の作業用コピーに付けた。
 
 ### ItemSelectWindow（持ち物欄の選択の窓）の状態機械
-- **0x8736F8 `kItemSelectWindowStateTable`**: 状態表。4 項目 × 20 B。各項目は {名前, enter の ptr, enter の adj, calc の ptr, calc の adj}。
+- **0x8736F8 `kItemSelectWindowStateTable`**: 状態表。5 項目 × 20 B（ItemSelectWindow_Build 0x2BA990 が状態の数として `MOV R1,#5` を渡す）。各項目は {名前, enter の ptr, enter の adj, calc の ptr, calc の adj}。
   - [0] 「待機」: enter は 0x2B9F60 `ItemSelectWindow_Idle_Enter`、calc は 0x2B9F5C `ItemSelectWindow_Idle_Calc`（どちらも空の関数）
   - [1] "Select In": enter は 0x2BA070 SelectIn_Enter、calc は 0x2B9F9C `ItemSelectWindow_SelectIn_Calc`
   - [2] "Select Out": enter は 0x2BA564、calc は 0x2BA2A0
   - [3] 「選択待ち」: enter は 0x2BA7D4 `ItemSelectWindow_SelectWait_Enter`、calc は 0x2BA608 SelectWait_Calc
+  - [4] 「決定」（名前の文字列は 0x906F2E）: enter は 0x2BA544 `ItemSelectWindow_Decided_Enter`、calc は 0x2BA29C `ItemSelectWindow_Decided_Calc`
+- **0x2BA544 `ItemSelectWindow_Decided_Enter(self)`**: [self+0x5BC] に 8 を OR し、[self+0x4B8] が指す物の +0xB7 の bit0 を消して返る。
 - **0x818528 `ItemSelectWindow_ChangeState(self, calc_ptr, calc_adj)`**: 状態を切り替える。
   - 形は BsMenuTab_ChangeState 0x81B41C と同じ。PMF の規則（adj の bit0 が仮想、this += adj>>1）で enter を呼ぶ。
   - 呼び出し元は ItemSelectWindow の関数だけ。
-- **0x2BA29C `ItemSelectWindow_Decided_Calc`**: 空の calc。状態表には無い。
+- **0x2BA29C `ItemSelectWindow_Decided_Calc`**: 空の calc。状態表の [4] の calc。
   - SelectWait_Calc は、決定のときに ChangeState(self, 0x2BA29C, 0) を呼ぶ（2 か所。PMF の定数 0x8736A8）。
   - sub_71C51C も、これを参照して決定済みを判定する。
 - `ItemSelectWindow_IsIdle` 0x71C610 は、+12 == 0x2B9F5C かつ +16 == 0 かどうかを見る。0x2B9F5C を待機の calc とした根拠。
@@ -87,10 +94,11 @@ corrected_by: []
 - **0x2FE9FC `ItemName_MakeWordFix(buf, item, a3)`**: buf の上に script::WordFix<33> を組む。ItemName_ResolvePhrase(buf, item, a3) を呼び、buf を返す。呼び出し元は 44。
 
 ### 音
-- **0x947080 `g_SoundMgr`**: Game_PlaySound 0x58C7D4 は sub_6B40B8(g_SoundMgr, id, word_948438) で鳴らす。
-- **0x5827D0 `Game_PlaySoundChecked(id)`**: sub_6B1530(g_SoundMgr, id) を呼ぶ。
+- **0x5827D0 `Game_PlaySeSteppedPitch(sound_id, x_param)`**: sub_6B1530(*0x947080, sound_id) を呼ぶ。s0（float）は触らずに素通しし、sub_6B1530 が 0x6B1544 の `VMOV.F32 S16,S0` で受け取る。戻り値は無い（呼び元は r0 を読まない）。
+  - IDB に前からあるコメント（印は「IDA-opus-5.5-F053」。ACNL の記録番号ではない）のとおり、模様替えの移動音で使われ、その呼び元では s0 は行き先の世界 x × 0.00625（ほかの呼び元の s0 は見ていない）。音程表 0x83B3E8 を読むのは sub_6B1530 自身（0x6B1678 `LDR R2,=unk_83B3E8`、`[a1+0xCC8] % 12` で引く）。名前はこの用途に合わせた。
   - sub_6B1530 は、+0xC5C != 0・+0xC5D == 0・+0xCB8 == 2・+0xCCC != 0 の条件で鳴らすかどうかを決める。0x10003D4 と 0x10003DB は特別に扱う。
   - 呼び出し元は CommonScrollBar など 16。
+- 0x947080（Game_PlaySound 0x58C7D4 も sub_6B40B8(*0x947080, id, word_948438) で使う）は音を受け持つ物へのポインタらしいが、型を確かめていないので名前を付けなかった。試行 1 で付けた `g_SoundMgr` と `Game_PlaySoundChecked` は、根拠が足りないので外した。
 
 ### 入力・表
 - **0x84B4FC `kBsMenuMgrButtonIndexTable`**: 19 B の表。BsMenuMgr_Init 0x6D3144 が sead_ControllerWrapper_SetIndexTable(self+68, 19, 表, 0) で使う。
@@ -105,7 +113,9 @@ corrected_by: []
 | 0x948E94 | `g_FgobjLastShapeKey` | +0x38 | 種類 0 の描画 0x58F6B8 は、形状の鍵がこれと同じなら結び直しを省く |
 | 0x948E98 | `g_FgobjLastMaterialNo` | +0x3C | 0x58F6B8 で材質の番号を置く。ACNL-F0475 |
 | 0x948E9C | `g_FgobjBoundShape` | +0x40 | 0x58F6B8 で、前の形状を sub_48D318 で外してから新しい形状を置く |
-| 0x948F90 | `g_FgobjDrawFuncTable` | +0x134 | fgobj_DrawList が obj+285 の番号で引く描画関数の表 {0x58F6B8, 0x58FA78} |
+| 0x948F90 | `kFgobjDrawFuncTable` | +0x134 | fgobj_DrawList が obj+285 の番号で引く描画関数の表。型は `FgobjDrawFuncPmf[2]`（{void *fn; int adj;} の 8 B）で、中身は {0x58F6B8, 0}, {0x58FA78, 0}。書き換える命令は無い |
+
+- 0x948FA0 からは別の表として扱う（{0x592AE0, 0, 0x592488, 0} が続く）。名前は付けていない。
 
 - fgobj_DrawList は、前後で 0x948E94 = -1、0x948E98 = -1、0x948E9C = 0 に戻す。
 - **0x4EF898 `gfx_ResetDrawStateCache(mask)`**: sub_4947DC(off_94CA44, 263, mask) を呼ぶ。sub_4947DC は描画状態のキャッシュを、マスクのビットごとに消す。
@@ -113,21 +123,35 @@ corrected_by: []
   - mesh+96/+100 のコマンドと、mesh+48 の 0x30 B を GPU コマンドへ写す。
   - mesh+44 の bit0 と bit1 で、状態の +20 のビットを立てる。
 - **0x300A84 `Field_GetCollisionClassAtCellXZ(x, z, layer)`**: Field_GetAttrAtCellXZ(x, z-1, layer) か (x, z-2, layer) の属性が 3 なら 2 を返す。それ以外は FieldAttr_CollisionClass(Field_GetAttrAtCellXZ(x, z, layer)) を返す。
-  - 引数の並びは Field_GetAttrAtCellXZ 0x315688（ACNL-F013 の (x, z, layer)）にそのまま渡すことから決めた。1 つ目と 2 つ目の呼び出しでは r1 だけを 1 と 2 減らす。
+  - 引数の並びは、r0〜r2 を Field_GetAttrAtCellXZ 0x315688 にそのまま渡すことから決めた。0x315688 は座標をセルに換える 0x6A6468 を通して属性を返す。0x300A84 は `MOV R4,R1` のあと `SUB R1,R1,#1` と `SUB R1,R4,#2` で r1（z）だけを変えて呼ぶ。
   - 旧版の注記「砂浜か」は不正確。
 
 ### 名前を付けなかった物（コメントだけ）
 - **0x76BE04**: sub_767C60(item)（家具の系統で、+6 の番号が 1〜0x25F）かつ (flags & 0x3FFF) != 0 のときに真。
 - **0x313654**: 上の条件に加え、sub_76B2F0(item) == 8（flags & 0x3FF が 0x3D0 以上）のときに真。
 - 旗の意味が決まらないので、どちらも LOW とした。
+- コメントは関数の先頭ではなく、中の命令（0x76BE08 と 0x313658）に置いた。名前も型も無いので、symbols の functions と globals には行が出ない（comments にだけ出る）。
 
 ### 型と prototype
-- 構造体 6 つを宣言した: `ButtonActionNode`・`ButtonActionControl`・`BsMenuMapList`・`ItemSelectWindow`・`ItemSelectNameWindow`・`FgobjObject`。分かる欄だけを置き、残りは unk で埋めた。
-- 表 2 つに大きさの型を当てた: `kBsMenuMgrButtonIndexTable` 0x84B4FC は `unsigned __int8[19]`、`kItemSelectWindowStateTable` 0x8736F8 は `ItemSelectWindowStateEntry[4]`（{const char *name; void *enter; int enter_adj; void *calc; int calc_adj;} の 20 B）。enter と calc は void * のままにして、表から関数への参照を残した。
+- 構造体 6 つと PMF の対 1 つを宣言した: `ButtonActionNode`・`ButtonActionControl`・`BsMenuMapList`・`ItemSelectWindow`・`ItemSelectNameWindow`・`FgobjObject`・`FgobjDrawFuncPmf`。分かる欄だけを置き、残りは unk で埋めた。unk の欄名は位置の 16 進（unk_D8 など）。
+  - 部分だけの型: `ItemSelectWindow` は先頭 0x5CC まで（全体は 0xB10。+0x5D0 から 0xE0 × 6 のボタン節は含めない）。`ItemSelectNameWindow` は 0x4EE まで。`BsMenuMapList` は 0x2948 まで（Ctor が +0x292C まで書く。全体の大きさは確かめていない）。各 Ctor のコメントにも書いた。
+  - `ItemSelectWindow` +0x14 は `state_frame`: Ctor と Update が 0 にし、状態が変わらない間 Update が 1 ずつ足す。
+  - `BsMenuMapList` +0x2304 は `ButtonActionNode node`（1 つ）。
+- 表 2 つに大きさの型を当てた: `kBsMenuMgrButtonIndexTable` 0x84B4FC は `unsigned __int8[19]`、`kItemSelectWindowStateTable` 0x8736F8 は `ItemSelectWindowStateEntry[5]`（{const char *name; void *enter; int enter_adj; void *calc; int calc_adj;} の 20 B）。enter と calc は void * のままにして、表から関数への参照を残した。
 - 名前はあるが prototype の無かった関数 50 に prototype を当てた。BsMenuMapList_*・ItemSelectWindow_*・ItemSelectNameWindow_*・ButtonActionNode_StartDecide の self は、上の構造体へのポインタにした。
   - `Item_GetFieldObjDef` 0x2FD064 は r0 を sub_768B58 にそのまま渡すので (unsigned __int16 *item) とした。
   - `Field_GetMapManager` 0x6A53DC は dword_9AEA04 を返すだけなので、引数なしとした。
   - fgobj_* と nwlyt_* の第 1 引数は int のまま（構造体の型を決めていない）。
+- 引数の数と戻り値を、本体と呼び元で見直して直した:
+  - `ItemSelectWindow_Ctor` 0x2BAFC0・`BsMenuMapList_Ctor` 0x22500C・`ItemSelectNameWindow_Ctor` 0x31E2B0 は self を返す（戻り値はそれぞれの型へのポインタ）。
+  - `ItemSelectWindow_Update` 0x2BABAC は self だけを取り、値を返さない。
+  - `fgobj_Object_DrawCached` 0x58F6B8 は 3 引数（r3 を読まない）。
+  - `BsMenuMapList_BindAnim` 0x224F18 は (self, anim_index, float frame) で値を返さない。`BsMenuMapList_AddEntry` 0x224700 は 5 引数で値を返さない。
+  - 呼び元がどれも r0 を読まない（呼んだあと r0 を先に書く）11 を void にした: UpdatePageButtons 0x224334、Release 0x224DE8、OpenFixed 0x224E4C、UpdatePosition 0x31D908、TevStage_Init 0x34A178、gfx_DrawShapePrimitives 0x48D51C、gfx_RenderContext_BindMaterial 0x494B4C、gfx_BindShape 0x4957C4、nwlyt_Pane_AppendChild 0x4B60DC、nwlyt_Pane_InsertChild 0x4B6100、nwlyt_Pane_RemoveChild 0x4B6130。呼び元は全件を数えた（AppendChild 45、RemoveChild 63）。
+    - RemoveChild の本体は r0 に定数 0 を置いて返る（0x4B6144 `MOV R0,#0` は +0xC に 0 を書くため）。0x23F4C8 の呼び元は直後の 0x23F4D4 `LDM R6,{R0,R1}` で r0 を書き直す。
+    - AppendChild・InsertChild の本体は、sub_13EEE8 の戻り値（子の +4 のリストのつなぎ）を r0 に残したまま返る。0x6E580C の呼び元の次の sub_585A2C は引数を取らない。ただし末尾呼び出しで r0 を上へ渡す呼び元（0x2CE2E4・LetterDragWindowBase_AttachToPane 0x31F2B8 など 4）と、呼んだ直後に分岐する呼び元 5 の、その先は見ていない。
+  - `ItemName_MakeWordFix` 0x2FE9FC の引数名をコメントと同じ (buf, item, a3) にした。
+- `Mem_CopyBytes` 0x12EC54 の prototype は依頼の範囲外だったので、型を消して元（型なし）に戻した。
 
 ## 根拠
 - 書き出しの疑似 C と callers を読んだ: 上記の各関数、BsMenuTab_ChangeState、ItemSelectWindow_IsIdle、BsMenuMgr_Init、BsMenuMapList_SetupLayout、fgobj_DrawList、0x58F6B8。
@@ -136,7 +160,11 @@ corrected_by: []
 
 ## 反証条件・未確認点
 - どれも実機では確かめていない。
-- Game_PlaySoundChecked の条件（+0xC5C など）が何を意味するかは分かっていない。
-- 0x948F90 は 16 B（unsigned int[4]）とした。中身は {0x58F6B8, 0, 0x58FA78, 0}（codebytes で読んだ）。0x948FA0 から先にも {0x592AE0, 0, 0x592488, 0} が続くが、同じ表の続きか別の表かは確かめていない。項目が {関数, 0} の 8 B かどうかも、fgobj_DrawList の添字の掛け算までは見ていない。
-- 「名前はあるが prototype の無い関数」に当てた prototype の引数は、逆コンパイラの推定のまま（self だけ構造体へのポインタにした）。引数の意味は確かめていない。
+- sub_6B1530 の条件（+0xC5C など）が何を意味するかは分かっていない。0x947080 の正体と、`Game_PlaySeSteppedPitch` という名前（用途からの推定）も確かめていない。
+- 0x948FA0 からの {0x592AE0, 0, 0x592488, 0} を何が引くかは見ていない。
+- `fgobj_Object_DrawCached` 0x58F6B8 の戻り値 int は確かめていない（呼び元は表 0x948F90 を通した間接呼び出しだけ）。0x58FA78 の戻り値とも揃えていない。
+- AppendChild・InsertChild を void にしたのは、呼び元の大半が r0 を読まないからで、上に書いた末尾呼び出しと分岐の先の 9 か所は見ていない。
+- 「名前はあるが prototype の無い関数」に当てた prototype の引数の意味は確かめていない（数と戻り値は上のとおり見直した）。
+- SetSelected・SetupButtons・SetupRows・SetupLayout・SetRow・Hide・BuildForItem・TransformNodeHolder_SetScale・gfx_ResetDrawStateCache・nw_lyt_Picture_Ctor・KeyMode は、r0 を読む呼び元と読まない呼び元が混ざるので、戻り値の有無を決めていない。
+- `ItemSelectNameWindow` の全体の大きさと、`BsMenuMapList` の全体の大きさは確かめていない。
 - 0x76BE04 と 0x313654 の旗（0x3FFF、種類 8）の意味は分かっていない。

@@ -51,3 +51,63 @@ DONE_WITH_CONCERNS
 ## 訂正の提案
 - **0x31DECC の誤名**: `vc_FACE_EXPRESSION` を `ItemSelectNameWindow_Build` に改めました。F0483 が前から誤りとしていた件です。
 - **0x300A84**: 旧版の「砂浜か」という説明は不正確です。ACNL-F0810 に書いたので、旧版の説明に頼っている記録があれば、見直してください。
+
+---
+
+## 続きの実行の報告（2026-12-11T14:38:11+09:00）
+
+DONE_WITH_CONCERNS
+
+指摘 1〜9 は、どれも書き出しかバイトで根拠を確かめてから、IDB の作業用コピー・symbols・ACNL-F0810 を直しました。ほかの prototype も、引数の数と戻り値の有無を全部の呼び元と照らしました。ただし、戻り値の有無を確かめきれていない関数が残っています（下の未確認点）。
+
+## 未確認点
+- 実機では何も確かめていません。確度はすべて静的解析によるものです。
+- **0x5827D0 `Game_PlaySeSteppedPitch` の s0**: 「行き先の世界 x × 0.00625」は模様替えの呼び元での値です。ほかの呼び元（呼び元は全部で 16。CommonScrollBar など）が s0 に何を渡すかは見ていません。sub_6B1530 が音程表を引く条件も詳しく見ていません。
+- **0x947080**: 正体が分からないので `g_SoundMgr` は外し、`dword_947080` に戻しました。0x5827D0 の名前からも「Checked」を外しました。
+- **0x948FA0 からの表** {0x592AE0, 0, 0x592488, 0}: 何が引くかは見ていません（依頼どおり名前は付けていません）。
+- **`fgobj_Object_DrawCached` 0x58F6B8 の戻り値 int**: 確かめていません。呼び元は表 0x948F90 を通した間接呼び出しだけで、対になる 0x58FA78 の戻り値とも揃えていません。
+- **`nwlyt_Pane_AppendChild` 0x4B60DC と `InsertChild` 0x4B6100 の戻り値**: 本体は sub_13EEE8 の戻り値（子の +4）を r0 に残したまま返ります。見ていない呼び元が 9 か所あります。
+  - r0 をそのまま上へ返す末尾呼び出しの呼び元 4（0x2CE2E4、0x31F2B8 など）の、さらに上の呼び元
+  - 呼んだ直後に分岐する呼び元 5 の、分岐の先
+- **戻り値を決めていない関数**: SetSelected・KeyMode など、r0 を読む呼び元と読まない呼び元が混ざる関数は、戻り値の有無を決めていません。
+- **部分だけの構造体の全体の大きさ**: ItemSelectWindow（全体 0xB10）以外は確かめていません。
+- **引数の意味と名前**: 一部の引数の意味（arg2・arg3・unused など）と、用途から付けた名前は推定です。
+- **確かめ方の代わり**: 逆アセンブルを出すスクリプト dis.py が時間切れで止まったので、AppendChild と RemoveChild は書き出しを読んで確かめました。
+
+## 迷った判断
+- **AppendChild・InsertChild・RemoveChild を void のままにしました。**
+  - RemoveChild は、+0xC に 0 を書くための `MOV R0,#0` で r0 がたまたま 0 になるだけです。r0 を読むように見えた呼び元 0x23F4C8 も、0x23F4D4 の `LDM R6,{R0,R1}` で r0 を先に書き直していました。
+  - AppendChild は r0 に値が残りますが、呼び元の大半は読みません。void にしても、呼び出し側が値を捨てるだけで害はないと判断しました。
+- **functions の新しい analysis の行 16 件は、confidence=MEDIUM、refs=ACNL-F0810 で埋めました。** 本体の symbols の analysis の行は埋め方がまちまちなので、多い形（MEDIUM＋refs）に合わせました。
+- prototype だけを変えた legacy-idb の行と nw_lyt_Picture_Ctor（ACNL-F0705）は、confidence と refs に触れていません。
+
+## 依頼の範囲外の変更
+- 試行 1 で付けた `g_SoundMgr` と `Game_PlaySoundChecked` を外しました（指摘 3 で根拠を確かめられなかったため）。
+- 作業用の道具 argcheck.py を、全部の関数を照らせるように直しました（`_local/evidence/183/` の中だけ）。
+- Mem_CopyBytes 0x12EC54 は、依頼どおり型を消して元に戻しました（範囲外だった試行 1 の変更を戻したものです）。
+
+## 使ったゲームの事実
+どれも静的解析だけで、確度は MEDIUM です。
+
+| 番地 | 事実 | 根拠 |
+|---|---|---|
+| 0x2BA990 | `MOV R1,#5` で状態表を 5 項目として作る | ItemSelectWindow_Build |
+| 0x8736F8 | `kItemSelectWindowStateTable`、型は `ItemSelectWindowStateEntry[5]`。5 項目目は名前 0x906F2E、enter 0x2BA544、calc 0x2BA29C | 表のバイトと 0x2BA990 |
+| 0x2BA544 | `ItemSelectWindow_Decided_Enter`、`void(self)` | 本体 |
+| 0x2BABAC | ItemSelectWindow_Update、`void(ItemSelectWindow *self)` | 本体と呼び元 |
+| 0x5827D0 | `Game_PlaySeSteppedPitch`、`void(int sound_id, float x_param)`。s0 をそのまま sub_6B1530 へ渡す | 0x6B1544 `VMOV.F32 S16,S0` |
+| 0x6B1678 | sub_6B1530 自身が音程表を読む（`LDR R2,=unk_83B3E8`、`[a1+0xCC8] % 12` で引く） | sub_6B1530 |
+| 0x948F90 | `kFgobjDrawFuncTable`、型は `FgobjDrawFuncPmf[2]`、中身は {0x58F6B8,0},{0x58FA78,0} | 表のバイト |
+| 0x58F6B8 | 引数は 3 つで、r3 を読まない | 本体 |
+| 0x300A84 | 根拠を「F013」から一次証拠 0x6A6468 に置き換えた | 0x6A6468 の呼び出し |
+| 11 関数 | void にした（0x224334、0x224DE8、0x224E4C、0x31D908、0x34A178、0x48D51C、0x494B4C、0x4957C4、0x4B60DC、0x4B6100、0x4B6130） | 呼び元の全件を照らした（argcheck の ret_full.out） |
+| 0x4B6130 | RemoveChild の本体: 0x4B6144 `MOV R0,#0` → `STR R0,[R4,#0xC]`。呼び元は 63 | 書き出しの本体と呼び元 |
+| 0x4B60DC | AppendChild の本体は sub_13EEE8 の戻り値を r0 に残す。呼び元は 45（InsertChild は 2） | 書き出しの本体と呼び元 |
+
+型の直し:
+- **ItemSelectWindow**: 先頭 0x5CC までの部分型で、全体は 0xB10 です。+0x14 を `state_frame` にしました。戻り値は `ItemSelectWindow *` です。
+- **ButtonActionNode**: unk の欄を unk_D8・unk_DB・unk_DC に改名しました。
+- **BsMenuMapList**: +0x2304 を `node`（単数）にしました。大きさは 0x2948 です。
+
+## 訂正の提案
+- 0x5827D0 の既存のコメント（印は「IDA-opus-5.5-F053」で、ACNL の記録番号ではありません）は、「s0 = 行き先の世界 x × 0.00625」が模様替えの呼び元だけの値だと読めません。のちに 0x5827D0 を扱う記録で、呼び元ごとに分けて書き直すことを勧めます。
