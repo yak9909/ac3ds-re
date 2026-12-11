@@ -812,3 +812,4 @@
 | ACNL-F0807 | カタログは終了要求0x20で破棄され、取消相当の結果を親へ返す | MEDIUM | A | active |  |  |
 | ACNL-F0808 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | MEDIUM | A | active |  |  |
 | ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | MEDIUM | A | active |  |  |
+| ACNL-F0810 | P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音のマネージャ） | MEDIUM | 未記入 | active |  |  |

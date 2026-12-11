@@ -433,6 +433,7 @@ address,size,name,type,confidence,source,refs
 0x00905A38,4,_ZTVSt8messagesIcE,,,legacy-idb,
 0x00905A80,4,_ZTVSt9exception,,,legacy-idb,
 0x0093ECC8,4,kDefaultTagProcessorsInitializerOffset,const int,MEDIUM,analysis,ACNL-F0719
+0x00947080,4,g_SoundMgr,,,analysis,
 0x00947E0C,1,vc_USER_WHO_WANTS_TO_LEAVE,,,legacy-idb,
 0x00947EB8,4,g_AcPlayerMovementProbeOffsetsInitGuard,unsigned __int32,,legacy-idb,
 0x00947F34,2,vc_SP7,,,legacy-idb,
@@ -442,7 +443,12 @@ address,size,name,type,confidence,source,refs
 0x00948D84,4,vc_CHATPOINTER,,,legacy-idb,
 0x00948DE8,4,vc_POINT1,,,legacy-idb,
 0x00948DEC,4,g_BsCharRoomViewMgr,T022_RoomViewSurfacePrefix *,,legacy-idb,
+0x00948E5F,1,g_FgobjIsOutdoor,,,analysis,
 0x00948E70,4,g_FgobjProc,void *,MEDIUM,analysis,ACNL-F0762
+0x00948E94,4,g_FgobjLastShapeKey,,,analysis,
+0x00948E98,4,g_FgobjLastMaterialNo,,,analysis,
+0x00948E9C,4,g_FgobjBoundShape,,,analysis,
+0x00948F90,16,g_FgobjDrawFuncTable,unsigned int[4],,analysis,
 0x00949320,4,g_BsFtrMgr,,,legacy-idb,
 0x00949338,1,g_CatalogPreview,,,legacy-idb,
 0x00949534,4,vc_INSECT_DATA_POINTER,,,legacy-idb,
@@ -452,6 +458,7 @@ address,size,name,type,confidence,source,refs
 0x009499FC,8,vc_POINTER_FUNC,struct GohanItemActionPmf8,,legacy-idb,
 0x00949C30,1,vc_MAPBOOL,unsigned __int8,,legacy-idb,
 0x00949C4C,4,vc_MAP_DATA,,,legacy-idb,
+0x00949CBC,4,kBsMenuMapListAnimNameTable,,,analysis,
 0x00949D1E,1,g_MenuOpenState,unsigned __int8,MEDIUM,analysis,ACNL-F0757
 0x00949D24,1,g_BsMenuTabCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
 0x00949D25,1,g_BsMenuMapCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756

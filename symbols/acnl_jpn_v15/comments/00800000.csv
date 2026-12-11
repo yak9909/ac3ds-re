@@ -8,6 +8,8 @@ address,kind,text
 0x00816A04,repeatable,"Vapecord plugin ADDRESSES: RESTOREBUTTON
 他地域: USA=0081825C  EUR=00817264  KOR=008165A4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00818528,line,"[ACNL-F0810] MEDIUM: ItemSelectWindow の状態の切り替え (self, calc_ptr, calc_adj)。状態表から calc を探して enter を PMF の規則で呼ぶ。BsMenuTab_ChangeState と同じ形"
+0x00818528,repeatable,"[ACNL-F0810] MEDIUM: ItemSelectWindow の状態の切り替え (self, calc_ptr, calc_adj)。状態表から calc を探して enter を PMF の規則で呼ぶ。BsMenuTab_ChangeState と同じ形"
 0x0081A8AC,repeatable,"Vapecord plugin ADDRESSES: ACMESSAGEBOX_FUNC5
 他地域: USA=0081C104  EUR=0081B10C  KOR=0081A44C
 （プラグイン作者のラベル。検証済みの識別ではない）"

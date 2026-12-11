@@ -436,7 +436,17 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 owned pocket UI enables native
 0x002B9974,func,"IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): RTTI ItemDragIconNode dtor1: same layout/base teardown, then heap free0x2FFA58; does not call complete destructor. T012 hooks PUSH0x2B9978 and forwards preceding LDR R1. Both teardown paths release GPU cache references. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
 0x002B99CC,func,"IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): RTTI ItemDragIconNode primary vtable0x8EBCD8 dtor0; original Layout_Dtor and base DragIconNode teardown. Distinct body from deleting destructor. T012 pin release hooks PUSH0x2B99D0 after native PC-relative LDR R1; forward R1, never relocate LDR through CTRPF MITM. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
 0x002B9C70,line,IDA-opus-5.5-F060: 取消の行（+1224）のノード +196 = 8（B）。ButtonActionControl_CheckShortcuts が照合 → B は「やめる」のショートカット
+0x002B9F5C,line,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態「待機」の calc（空）。ItemSelectWindow_IsIdle がこれと比べる
+0x002B9F5C,repeatable,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態「待機」の calc（空）。ItemSelectWindow_IsIdle がこれと比べる
+0x002B9F60,line,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態「待機」の enter（空）
+0x002B9F60,repeatable,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態「待機」の enter（空）
+0x002B9F9C,line,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態 Select In の calc。アニメ +1032/+1072 が終わると「選択待ち」へ
+0x002B9F9C,repeatable,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態 Select In の calc。アニメ +1032/+1072 が終わると「選択待ち」へ
+0x002BA29C,line,"[ACNL-F0810] MEDIUM: ItemSelectWindow の決定済みの calc（空。状態表には無い）。SelectWait_Calc が決定で ChangeState(self, これ, 0)"
+0x002BA29C,repeatable,"[ACNL-F0810] MEDIUM: ItemSelectWindow の決定済みの calc（空。状態表には無い）。SelectWait_Calc が決定で ChangeState(self, これ, 0)"
 0x002BA41C,line,IDA-opus-5.5-F054: +1251（+0x400+0xE3）= 閉じ終わりに手カーソルを戻すか。真かつ +1249（開く前の BsMenuMgr+64）==1 なら BsHandCursor_Show、偽なら Hide。ctor と閉じ終わりで 1。
+0x002BA7D4,line,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態「選択待ち」の enter。+1468 の bit3 を落とし、g_BsMenuMgr+509 と +1220 を置く
+0x002BA7D4,repeatable,[ACNL-F0810] MEDIUM: ItemSelectWindow の状態「選択待ち」の enter。+1468 の bit3 を落とし、g_BsMenuMgr+509 と +1220 を置く
 0x002BABAC,func,"IDA-gpt-6-F011: ItemSelectWindow update runs its state PMF, native BAC update at+1256, then Layout calc. A private modal window needs its own complete TouchState40 press/release while background is blocked. T014 InteriorChoice snapshots/restores global ACF6E0 around this call, holding the opening finger until release, while preserving game/global keyboard inputs."
 0x002BAF48,line,IDA-opus-5.5-F053: 待機(0x2B9F5C)のときだけ +1224 = 取消の行、ChangeState(Select In 0x2B9F9C)。前に行の文字と幅（ChoiceStandardItem_SetRows）、基準（持ち物欄 sub_23FB5C）を入れる。
 0x002BAF48,repeatable,IDA-opus-5.5-F053: 待機(0x2B9F5C)のときだけ +1224 = 取消の行、ChangeState(Select In 0x2B9F9C)。前に行の文字と幅（ChoiceStandardItem_SetRows）、基準（持ち物欄 sub_23FB5C）を入れる。
@@ -681,6 +691,8 @@ IDA-gpt-6-F002 MEDIUM: actual fifth argument is float bits at caller SP+0 (FLDS 
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x002FE9E4,line,静的初期化ガード取得 (Thumbコード)。if(*g) return 0; *g = 1; return 1;
 0x002FE9E4,repeatable,静的初期化ガード取得 (Thumbコード)。if(*g) return 0; *g = 1; return 1;
+0x002FE9FC,line,"[ACNL-F0810] MEDIUM: buf に script::WordFix<33> を組み、ItemName_ResolvePhrase(buf, item, a3) を呼んで buf を返す"
+0x002FE9FC,repeatable,"[ACNL-F0810] MEDIUM: buf に script::WordFix<33> を組み、ItemName_ResolvePhrase(buf, item, a3) を呼んで buf を返す"
 0x002FEAAC,repeatable,"Vapecord plugin ADDRESSES: GET_ITEM_NAME
 他地域: USA=002FEA78  EUR=002FEA0C  KOR=002FE9E4
 （プラグイン作者のラベル。検証済みの識別ではない）"

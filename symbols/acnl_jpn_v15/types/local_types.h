@@ -44,8 +44,11 @@ struct AcnlWordFix65F011;
 struct ArcResAccReader;
 struct AttachProcessEvent;
 struct AttachThreadEvent;
+struct BsMenuMapList;
 struct BsMenuRoomLightSwitch_T022;
 struct BsShadowMapCommandEntry;
+struct ButtonActionControl;
+struct ButtonActionNode;
 struct CameraViewPrefix;
 struct CodeSetHeader;
 struct CommonScrollBar;
@@ -65,6 +68,7 @@ struct ExitThreadEvent;
 struct FS_ProgramInfo;
 struct FaderBase;
 struct FaultExceptionEvent;
+struct FgobjObject;
 struct FieldActionActive;
 struct FieldObjDef;
 struct FpuRegisters;
@@ -80,6 +84,9 @@ struct IslandRuntimeItem;
 struct ItemCategoryRangeEntry;
 struct ItemID;
 struct ItemParamRecord;
+struct ItemSelectNameWindow;
+struct ItemSelectWindow;
+struct ItemSelectWindowStateEntry;
 struct LetterDragWindowAttachmentPrefix_F014;
 struct LightEvent;
 struct LightSemaphore;
@@ -1059,6 +1066,40 @@ struct AttachThreadEvent
 // type: BOOL
 typedef int BOOL;
 
+// type: ButtonActionControl
+#pragma pack(push, 2)
+struct ButtonActionControl
+{
+  void *vtbl;
+  unsigned __int8 unk_4[180];
+  unsigned int state_fn;
+  int state_adj;
+  unsigned __int8 unk_C0[20];
+  unsigned int flags;
+  unsigned __int8 unk_tail[12];
+};
+#pragma pack(pop)
+
+// type: BsMenuMapList
+#pragma pack(push, 2)
+struct BsMenuMapList
+{
+  unsigned __int8 unk_0[4];
+  void *layout;
+  unsigned __int8 unk_8[4];
+  unsigned __int8 anims[6][40];
+  unsigned __int8 unk_FC[5736];
+  void *n_icon;
+  unsigned __int8 row_pos[228];
+  unsigned __int8 unk_184C[2516];
+  ButtonActionControl row_control;
+  unsigned __int8 nodes[224];
+  unsigned __int8 unk_23E4[1364];
+  void *select_band;
+  unsigned __int8 unk_tail[12];
+};
+#pragma pack(pop)
+
 // type: BsMenuRoomLightSwitch_T022
 struct BsMenuRoomLightSwitch_T022
 {
@@ -1075,6 +1116,31 @@ struct BsShadowMapCommandEntry
   unsigned int *commands;
   unsigned int word_count;
 };
+
+// type: ButtonActionNode
+#pragma pack(push, 2)
+struct ButtonActionNode
+{
+  unsigned __int8 unk_0[52];
+  void *vt_node;
+  unsigned __int8 unk_38[56];
+  unsigned __int8 anim_a[40];
+  unsigned __int8 anim_b[40];
+  unsigned __int8 unk_C0[4];
+  int shortcut;
+  int index;
+  unsigned int decide_se;
+  unsigned __int8 unk_D0[4];
+  __int16 next_se_param;
+  unsigned __int8 unk_D6[1];
+  unsigned __int8 selected;
+  unsigned __int8 unk_216;
+  unsigned __int8 enabled;
+  unsigned __int8 play_decide_se;
+  unsigned __int8 unk_219;
+  unsigned __int8 unk_220[4];
+};
+#pragma pack(pop)
 
 // type: CameraViewPrefix
 #pragma pack(push, 1)
@@ -1992,6 +2058,26 @@ enum FallActorKind
   FALLKIND_FallReverse = 0x5,
 };
 
+// type: FgobjObject
+#pragma pack(push, 2)
+struct FgobjObject
+{
+  unsigned __int8 unk_0[8];
+  struct FgobjObject *next;
+  unsigned __int8 unk_C[28];
+  int cell_x;
+  int cell_z;
+  unsigned __int8 unk_30[44];
+  void *node;
+  unsigned __int8 unk_60[24];
+  void *pre_draw_fn;
+  unsigned __int8 unk_7C[140];
+  void *body;
+  unsigned __int8 unk_10C[17];
+  unsigned __int8 draw_func_index;
+};
+#pragma pack(pop)
+
 // type: FieldActionActive
 #pragma pack(push, 2)
 struct FieldActionActive
@@ -2225,6 +2311,88 @@ struct ItemCategoryRangeEntry
   unsigned __int16 lastIdInclusive;
   unsigned int count;
   const char *name;
+};
+#pragma pack(pop)
+
+// type: ItemSelectNameWindow
+#pragma pack(push, 2)
+struct ItemSelectNameWindow
+{
+  void *vtbl;
+  const char *name;
+  unsigned __int8 unk_8[4];
+  unsigned int calc_fn;
+  int calc_adj;
+  unsigned __int8 unk_14[4];
+  unsigned __int8 in_enter;
+  unsigned __int8 unk_19[3];
+  void *state_table;
+  int state_count;
+  unsigned __int8 arc_reader[584];
+  void *holder;
+  unsigned __int8 layout[236];
+  void *holder2;
+  unsigned __int8 unk_360[92];
+  void *w_itm_nm_pane;
+  unsigned __int8 unk_3C0[4];
+  void *base_pane;
+  void *textbox;
+  unsigned __int8 anim_in[40];
+  unsigned __int8 anim_out[40];
+  unsigned __int8 text[196];
+  float offset[3];
+  unsigned __int8 unk_1260;
+  unsigned __int8 arc_loaded;
+};
+#pragma pack(pop)
+
+// type: ItemSelectWindow
+#pragma pack(push, 2)
+struct ItemSelectWindow
+{
+  void *vtbl;
+  unsigned __int8 unk_4[8];
+  unsigned int calc_fn;
+  int calc_adj;
+  unsigned __int8 unk_14[4];
+  unsigned __int8 in_enter;
+  unsigned __int8 unk_19[3];
+  void *state_table;
+  int state_count;
+  unsigned __int8 unk_24[588];
+  unsigned __int8 layout[332];
+  unsigned __int8 rows[6][12];
+  unsigned __int8 unk_404[4];
+  unsigned __int8 anim_in[40];
+  unsigned __int8 anim_out[40];
+  unsigned __int8 unk_458[92];
+  void *base_pane;
+  void *unk_1208;
+  int result_row;
+  int unk_1216;
+  int unk_1220;
+  int cancel_row;
+  unsigned __int8 cancelled;
+  unsigned __int8 unk_4CD[7];
+  float pos[3];
+  unsigned __int8 unk_4E0[1];
+  unsigned __int8 hand_was_shown;
+  unsigned __int8 unk_4E2[1];
+  unsigned __int8 restore_hand_on_close;
+  unsigned __int8 unk_4E4[4];
+  ButtonActionControl choice;
+};
+#pragma pack(pop)
+
+// type: ItemSelectWindowStateEntry
+#pragma pack(push, 2)
+struct ItemSelectWindowStateEntry
+{
+  const char *name;
+  void *enter;
+  int enter_adj;
+  void *calc;
+  int calc_adj;
 };
 #pragma pack(pop)
 
