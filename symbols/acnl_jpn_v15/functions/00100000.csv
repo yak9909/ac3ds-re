@@ -89,7 +89,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0012D2BC,188,ssys_ma_lyt_Layout_BaseCtor,,,legacy-idb,,
 0x0012E6B4,200,GxQueue_OnRequestCompleted,int(),MEDIUM,analysis,ACNL-F0734,
 0x0012E7D8,608,GxQueue_Dispatch,,,legacy-idb,,
-0x0012EC54,904,Mem_CopyBytes,"unsigned int __fastcall(unsigned int dst, char *src, unsigned int size)",,legacy-idb,,
+0x0012EC54,904,Mem_CopyBytes,,,legacy-idb,,
 0x001304C8,156,,,,legacy-idb,,
 0x0013149C,68,GSPGPU_WriteHWRegs,,,legacy-idb,,
 0x001314E4,64,GSPGPU_AcquireRight,,,legacy-idb,,

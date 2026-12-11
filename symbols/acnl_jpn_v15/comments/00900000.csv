@@ -38,6 +38,7 @@ address,kind,text
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00948DEC,line,"IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. Live BsCharRoomViewMgr pointer; written by Activate 0x2C55B8 and cleared by Deactivate 0x2C6350. Partial verified surface layout: floor holder +0x3834, wall part array +0x3ADC, stride0x40, each holder +0xC."
 0x00948E70,repeatable,"[ACNL-F0762] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. fgobj::Proc published by59C974, cleared59D878. FuncNode holder at+0x45B0 (create/destroy). No complete struct; void*."
+0x00948F90,line,"[ACNL-F0810] MEDIUM: 書き換えない PMF 表 2 項目 {0x58F6B8 fgobj_Object_DrawCached, 0}, {0x58FA78, 0}。0x948FA0 からは別の表（この型に含めない）"
 0x00949320,line,IDA-gpt-6.1-sol-F001 / MEDIUM: BsFtrMgr*。0x68FA90→Actor_SpawnByProfile parent。実行中の家の管理体を使い、CRO g_FtrMgr（ModuleFtr seg2+0x48）と取り違えない。
 0x00949534,repeatable,"Vapecord plugin ADDRESSES: INSECT_DATA_POINTER
 他地域: USA=00950534  EUR=0094F534  KOR=00948534

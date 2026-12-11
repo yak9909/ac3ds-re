@@ -152,7 +152,6 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00769A3C,232,Item_HasWallHangVariant,int __fastcall(const ItemID *item),,legacy-idb,,
 0x0076A390,48,Item_IsCustomDesign,int __fastcall(const ItemID *item),,legacy-idb,,
 0x0076BBFC,24,Item_IsMiiMask,,,legacy-idb,,
-0x0076BE04,44,,,,analysis,ACNL-F0810,
 0x0076D888,52,Player_GetPayableLoanBalance,unsigned int __fastcall(AcnlPlayerInventoryFinanceF010 *player),,legacy-idb,,
 0x0076E680,24,ClosetItems_GetAddress,"ItemID *__fastcall(ItemID *base, unsigned int tab, unsigned int page0, unsigned int slot)",,legacy-idb,,
 0x0076EB48,40,,,,legacy-idb,,

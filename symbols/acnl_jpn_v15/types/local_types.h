@@ -68,6 +68,7 @@ struct ExitThreadEvent;
 struct FS_ProgramInfo;
 struct FaderBase;
 struct FaultExceptionEvent;
+struct FgobjDrawFuncPmf;
 struct FgobjObject;
 struct FieldActionActive;
 struct FieldObjDef;
@@ -1080,6 +1081,31 @@ struct ButtonActionControl
 };
 #pragma pack(pop)
 
+// type: ButtonActionNode
+#pragma pack(push, 2)
+struct ButtonActionNode
+{
+  unsigned __int8 unk_0[52];
+  void *vt_node;
+  unsigned __int8 unk_38[56];
+  unsigned __int8 anim_a[40];
+  unsigned __int8 anim_b[40];
+  unsigned __int8 unk_C0[4];
+  int shortcut;
+  int index;
+  unsigned int decide_se;
+  unsigned __int8 unk_D0[4];
+  __int16 next_se_param;
+  unsigned __int8 unk_D6[1];
+  unsigned __int8 selected;
+  unsigned __int8 unk_D8;
+  unsigned __int8 enabled;
+  unsigned __int8 play_decide_se;
+  unsigned __int8 unk_DB;
+  unsigned __int8 unk_DC[4];
+};
+#pragma pack(pop)
+
 // type: BsMenuMapList
 #pragma pack(push, 2)
 struct BsMenuMapList
@@ -1093,7 +1119,7 @@ struct BsMenuMapList
   unsigned __int8 row_pos[228];
   unsigned __int8 unk_184C[2516];
   ButtonActionControl row_control;
-  unsigned __int8 nodes[224];
+  ButtonActionNode node;
   unsigned __int8 unk_23E4[1364];
   void *select_band;
   unsigned __int8 unk_tail[12];
@@ -1116,31 +1142,6 @@ struct BsShadowMapCommandEntry
   unsigned int *commands;
   unsigned int word_count;
 };
-
-// type: ButtonActionNode
-#pragma pack(push, 2)
-struct ButtonActionNode
-{
-  unsigned __int8 unk_0[52];
-  void *vt_node;
-  unsigned __int8 unk_38[56];
-  unsigned __int8 anim_a[40];
-  unsigned __int8 anim_b[40];
-  unsigned __int8 unk_C0[4];
-  int shortcut;
-  int index;
-  unsigned int decide_se;
-  unsigned __int8 unk_D0[4];
-  __int16 next_se_param;
-  unsigned __int8 unk_D6[1];
-  unsigned __int8 selected;
-  unsigned __int8 unk_216;
-  unsigned __int8 enabled;
-  unsigned __int8 play_decide_se;
-  unsigned __int8 unk_219;
-  unsigned __int8 unk_220[4];
-};
-#pragma pack(pop)
 
 // type: CameraViewPrefix
 #pragma pack(push, 1)
@@ -2058,6 +2059,15 @@ enum FallActorKind
   FALLKIND_FallReverse = 0x5,
 };
 
+// type: FgobjDrawFuncPmf
+#pragma pack(push, 2)
+struct FgobjDrawFuncPmf
+{
+  void *fn;
+  int adj;
+};
+#pragma pack(pop)
+
 // type: FgobjObject
 #pragma pack(push, 2)
 struct FgobjObject
@@ -2341,7 +2351,7 @@ struct ItemSelectNameWindow
   unsigned __int8 anim_out[40];
   unsigned __int8 text[196];
   float offset[3];
-  unsigned __int8 unk_1260;
+  unsigned __int8 unk_4EC;
   unsigned __int8 arc_loaded;
 };
 #pragma pack(pop)
@@ -2354,7 +2364,7 @@ struct ItemSelectWindow
   unsigned __int8 unk_4[8];
   unsigned int calc_fn;
   int calc_adj;
-  unsigned __int8 unk_14[4];
+  int state_frame;
   unsigned __int8 in_enter;
   unsigned __int8 unk_19[3];
   void *state_table;
@@ -2367,10 +2377,10 @@ struct ItemSelectWindow
   unsigned __int8 anim_out[40];
   unsigned __int8 unk_458[92];
   void *base_pane;
-  void *unk_1208;
+  void *unk_4B8;
   int result_row;
-  int unk_1216;
-  int unk_1220;
+  int unk_4C0;
+  int unk_4C4;
   int cancel_row;
   unsigned __int8 cancelled;
   unsigned __int8 unk_4CD[7];

@@ -39,7 +39,7 @@ address,size,name,type,confidence,source,refs
 0x0084AE9C,4,_ZTVN42_GLOBAL__N__18_dBsMenuMailbox_cpp_92f22d5213MailboxHostIOE,,,legacy-idb,
 0x0084AEA8,4,_ZTIN42_GLOBAL__N__18_dBsMenuMailbox_cpp_92f22d5213MailboxHostIOE,,,legacy-idb,
 0x0084AEB4,62,_ZTSN42_GLOBAL__N__18_dBsMenuMailbox_cpp_92f22d5213MailboxHostIOE,,,legacy-idb,
-0x0084B4FC,19,kBsMenuMgrButtonIndexTable,unsigned __int8[19],,analysis,
+0x0084B4FC,19,kBsMenuMgrButtonIndexTable,unsigned __int8[19],MEDIUM,analysis,ACNL-F0810
 0x0084F6E0,4,kBsMenuPassportStateTable,,,analysis,ACNL-F0808
 0x0084FCE8,4,_ZTVN43_GLOBAL__N__19_dBsMenuReaction_cpp_9855809d11ReactionHIOE,,,legacy-idb,
 0x0084FCF4,4,_ZTIN43_GLOBAL__N__19_dBsMenuReaction_cpp_9855809d11ReactionHIOE,,,legacy-idb,
@@ -93,7 +93,7 @@ address,size,name,type,confidence,source,refs
 0x0086274C,4,vc_INSECT_FUNCTION_TABLE,,,legacy-idb,
 0x0086BD78,23724,g_ItemModelNameTable,const char *const [5931],,legacy-idb,
 0x00871A24,1860,g_ItemCategoryRangeTable,const ItemCategoryRangeEntry[155],,legacy-idb,
-0x008736F8,80,kItemSelectWindowStateTable,ItemSelectWindowStateEntry[4],,analysis,
+0x008736F8,100,kItemSelectWindowStateTable,ItemSelectWindowStateEntry[5],MEDIUM,analysis,ACNL-F0810
 0x008752F4,4,_ZTIN35_GLOBAL__N__11_dNetCec_cpp_e2dae6a312CecAllocatorE,,,legacy-idb,
 0x00875300,54,_ZTSN35_GLOBAL__N__11_dNetCec_cpp_e2dae6a312CecAllocatorE,,,legacy-idb,
 0x00875360,4,_ZTVN35_GLOBAL__N__11_dNetCec_cpp_e2dae6a312CecAllocatorE,,,legacy-idb,
