@@ -66,6 +66,8 @@ Catalog teardown releases catalog resources and sets byte_949D23=1, but does not
 0x0022392C,repeatable,"IDA-opus-5.5-F062: (一覧, 種類, id) の項目の行を選ぶ（地図アイコンから）。同じなら 0。前の行 SetSelected(0)、ページ、ResetRowButtons、SetSelected(行,1)、ノード +215 = 1、vt+52 で touch_ok / select_ok を最後へ。s0 は自分のリテラルから。"
 0x002241E8,line,"IDA-opus-5.5-F062: (一覧, 行, on): on = N_slct_00 を N_icon_行 へ・表示、P_base_00 α 255、+10552 = 行、アイコン選択アニメ。off = 隠す、α 0、+10552 = +10560 = -1。"
 0x002241E8,repeatable,"IDA-opus-5.5-F062: (一覧, 行, on): on = N_slct_00 を N_icon_行 へ・表示、P_base_00 α 255、+10552 = 行、アイコン選択アニメ。off = 隠す、α 0、+10552 = +10560 = -1。"
+0x00224700,line,[ACNL-F0810] MEDIUM: 一覧に項目を足す。count(+0x2934)<28 なら +0x1CD8+8n に entry_id（dword）、+0x1CDC+8n に icon_index、+0x1CDD+8n に entry_kind を書き count+1。entry_kind は SelectById・FillListRows が「種類」として比べ（0/2/10）、icon_index は SetRow が sub_60D400 のアイコン番号に使う（種類 8 なら +15）。unused(r1) は読まない。r0 に count+1 が残るが、呼び元 3 か所（BsMenuMapVillage_FillListEntries）は読まない。
+0x00224700,repeatable,[ACNL-F0810] MEDIUM: 一覧に項目を足す。count(+0x2934)<28 なら +0x1CD8+8n に entry_id（dword）、+0x1CDC+8n に icon_index、+0x1CDD+8n に entry_kind を書き count+1。entry_kind は SelectById・FillListRows が「種類」として比べ（0/2/10）、icon_index は SetRow が sub_60D400 のアイコン番号に使う（種類 8 なら +15）。unused(r1) は読まない。r0 に count+1 が残るが、呼び元 3 か所（BsMenuMapVillage_FillListEntries）は読まない。
 0x00224B88,line,"IDA-opus-5.5-F062: (一覧, 行, 項目, 語, 表示): N_icon_行 の表示、T_msg に語（vt+12 文字列）、書体の大きさを保存値へ戻し sub_5E91F0（vt+12/vt+16）で測る、項目の id/種類を +6012/+6013、アイコン種。"
 0x00224B88,repeatable,"IDA-opus-5.5-F062: (一覧, 行, 項目, 語, 表示): N_icon_行 の表示、T_msg に語（vt+12 文字列）、書体の大きさを保存値へ戻し sub_5E91F0（vt+12/vt+16）で測る、項目の id/種類を +6012/+6013、アイコン種。"
 0x00224E4C,line,IDA-opus-5.5-F062: 部屋 164（Amiibo Camera）の常時オープン: in_list を最後のフレーム（frameSize − 1.0）で当て、P_list_arrow_00 を隠す。gohan のモード一覧が流用。
@@ -693,8 +695,8 @@ IDA-gpt-6-F002 MEDIUM: actual fifth argument is float bits at caller SP+0 (FLDS 
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x002FE9E4,line,静的初期化ガード取得 (Thumbコード)。if(*g) return 0; *g = 1; return 1;
 0x002FE9E4,repeatable,静的初期化ガード取得 (Thumbコード)。if(*g) return 0; *g = 1; return 1;
-0x002FE9FC,line,"[ACNL-F0810] MEDIUM: buf に script::WordFix<33> を組み、ItemName_ResolvePhrase(buf, item, a3) を呼んで buf を返す"
-0x002FE9FC,repeatable,"[ACNL-F0810] MEDIUM: buf に script::WordFix<33> を組み、ItemName_ResolvePhrase(buf, item, a3) を呼んで buf を返す"
+0x002FE9FC,line,"[ACNL-F0810] MEDIUM: buf に script::WordFix<33> を組み、ItemName_ResolvePhrase(buf, item, design_owner) を呼んで buf を返す。design_owner は自作デザインの品の名前を引く先（ResolvePhrase が sub_711B68(design_owner+0x2C, idx) = +0x2C+0x870*idx（idx<10）で引く）。0 なら sub_7694E8 の既定の名前。0 以外を渡すのは sub_23BDFC（部屋の flag 0x4000 のとき sub_6FA098 の結果）だけで、ほかの呼び元は 0。"
+0x002FE9FC,repeatable,"[ACNL-F0810] MEDIUM: buf に script::WordFix<33> を組み、ItemName_ResolvePhrase(buf, item, design_owner) を呼んで buf を返す。design_owner は自作デザインの品の名前を引く先（ResolvePhrase が sub_711B68(design_owner+0x2C, idx) = +0x2C+0x870*idx（idx<10）で引く）。0 なら sub_7694E8 の既定の名前。0 以外を渡すのは sub_23BDFC（部屋の flag 0x4000 のとき sub_6FA098 の結果）だけで、ほかの呼び元は 0。"
 0x002FEAAC,repeatable,"Vapecord plugin ADDRESSES: GET_ITEM_NAME
 他地域: USA=002FEA78  EUR=002FEA0C  KOR=002FE9E4
 （プラグイン作者のラベル。検証済みの識別ではない）"

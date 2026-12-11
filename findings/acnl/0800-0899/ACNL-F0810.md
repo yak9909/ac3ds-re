@@ -91,12 +91,21 @@ corrected_by: []
 - **0x71C338 `ButtonActionNode_PlayDecideSound`**: ButtonActionNode の vt+56。
   - +218 が真のときに働く。+212 が -1 でなければ sub_582E28(+212) を呼ぶ（word_948438 に置く）。
   - そのあと Game_PlaySound(+204) を呼ぶ。
-- **0x2FE9FC `ItemName_MakeWordFix(buf, item, a3)`**: buf の上に script::WordFix<33> を組む。ItemName_ResolvePhrase(buf, item, a3) を呼び、buf を返す。呼び出し元は 44。
+- **0x2FE9FC `ItemName_MakeWordFix(buf, item, design_owner)`**: buf の上に script::WordFix<33> を組む。ItemName_ResolvePhrase(buf, item, design_owner) を呼び、buf を返す。呼び出し元は 44。
+  - `design_owner` は、ItemName_ResolvePhrase 0x56D274 が自作デザインの品（Item_IsCustomDesign か sub_76A1FC が真）のときだけ使う。0 でなければ sub_711B68(design_owner+0x2C+0x870*idx) でデザインの名前を引く（idx = sub_76B280(item)、10 未満）。0 なら sub_7694E8 の既定の名前を使う。
+  - 呼び元 44 か所の第 3 引数を全部見た。43 か所は `MOV R2,#0` で、0 以外を渡すのは sub_23BDFC の 0x23BE50 だけ。そこでは部屋の旗 0x4000 のときに sub_6FA098 の結果（Save_GetTownBase から引いた、部屋の持ち主の記録と見られる）を渡す。
 
 ### 音
-- **0x5827D0 `Game_PlaySeSteppedPitch(sound_id, x_param)`**: sub_6B1530(*0x947080, sound_id) を呼ぶ。s0（float）は触らずに素通しし、sub_6B1530 が 0x6B1544 の `VMOV.F32 S16,S0` で受け取る。戻り値は無い（呼び元は r0 を読まない）。
-  - IDB に前からあるコメント（印は「IDA-opus-5.5-F053」。ACNL の記録番号ではない）のとおり、模様替えの移動音で使われ、その呼び元では s0 は行き先の世界 x × 0.00625（ほかの呼び元の s0 は見ていない）。音程表 0x83B3E8 を読むのは sub_6B1530 自身（0x6B1678 `LDR R2,=unk_83B3E8`、`[a1+0xCC8] % 12` で引く）。名前はこの用途に合わせた。
-  - sub_6B1530 は、+0xC5C != 0・+0xC5D == 0・+0xCB8 == 2・+0xCCC != 0 の条件で鳴らすかどうかを決める。0x10003D4 と 0x10003DB は特別に扱う。
+- **0x5827D0 `Game_PlaySePanRepeatVaried(sound_id, float pan)`**: sub_6B1530(*0x947080, sound_id) を呼ぶ。s0（float）は触らずに素通しし、sub_6B1530 が 0x6B1544 の `VMOV.F32 S16,S0` で受け取る。戻り値は無い（呼び元は r0 を読まない）。左右の位置つきで効果音を鳴らし、続けて鳴らすと音量・音程と見られる値を 12 段の周期表で揺らす。
+  - 鳴らす条件（sub_6B1530）: +0xC5C != 0・+0xC5D == 0・+0xCB8 == 2・+0xCCC != 0。0x10003D4 と 0x10003DB は sub_6B12EC を先に呼ぶ（0x10003DB はさらに sub_2E7A28）。
+  - pan の経路: sub_6B1530 は鳴らした音（sub_7CF830 の結果）について sub_6B2584 を呼ぶ。sub_6B2584 は一部の音では 0、それ以外は s16 を [-1,1] に収めて ×0.8 し、sub_53F4F8 → sub_4C3DF4 で鳴っている音の +0xCC に入る。
+  - 呼び元の一つ（IDB に前からあるコメント。印は「IDA-opus-5.5-F053」で ACNL の記録番号ではない）は模様替えの移動音で、s0 は行き先の世界 x × 0.00625。ほかの呼び元の s0 は見ていない。
+  - 連打の揺らし: +0xCCC（前回からのフレーム数）が 6 以下なら、idx = +0xCC8 % 12 で表 0x83B3B8 の値を音の +0xB8（0x6B1648）に、表 0x83B3E8 の値を +0xD0（0x6B1678）に置く。6 を超えていれば +0xCC8 を 0 に戻す。どちらの場合も最後に +0xCCC を 0 にする。+0xCC8 と +0xCCC は sub_6B3A90 が 1 ずつ足す（0x6B3B08〜0x6B3B1C）。
+    - 0x83B3B8（+0xB8、音量と見られる）= [1.0, 0.96, 0.85, 0.7, 0.55, 0.44, 0.4, 0.44, 0.55, 0.7, 0.85, 0.96]
+    - 0x83B3E8（+0xD0、音程と見られる）= [1.005, 1.0043, 1.0025, 1.0, 0.9975, 0.9957, 0.995, 0.9957, 0.9975, 1.0, 1.0025, 1.0043]
+    - どちらも 12 段で一周する。音程は ±0.5% で揺れるだけで、上がり続けはしない。
+  - **訂正**: F053 のコメントにある「連続すると音程表 0x83B3E8 で上がる」は不正確。音程と見られる値は ±0.5% の周期で揺れるだけで、+0xCC8 は連打の回数ではなく sub_6B3A90 が進める数で引く。IDB の F053 のコメントは消さずに残し、0x5827D0 のコメントの先頭（ACNL-F0810 の部分）にこの訂正を書いた。
+  - 名前の根拠（MEDIUM）: 互いに独立した静的根拠 3 つ。(1) s0 が sub_6B2584 を通って音の +0xCC（左右の位置）に入る経路、(2) 2 つの 12 段の表を +0xCCC ≤ 6 のときに引く処理、(3) sub_6B3A90 が +0xCC8・+0xCCC を 1 ずつ足すこと。
   - 呼び出し元は CommonScrollBar など 16。
 - 0x947080（Game_PlaySound 0x58C7D4 も sub_6B40B8(*0x947080, id, word_948438) で使う）は音を受け持つ物へのポインタらしいが、型を確かめていないので名前を付けなかった。試行 1 で付けた `g_SoundMgr` と `Game_PlaySoundChecked` は、根拠が足りないので外した。
 
@@ -146,11 +155,14 @@ corrected_by: []
   - `ItemSelectWindow_Ctor` 0x2BAFC0・`BsMenuMapList_Ctor` 0x22500C・`ItemSelectNameWindow_Ctor` 0x31E2B0 は self を返す（戻り値はそれぞれの型へのポインタ）。
   - `ItemSelectWindow_Update` 0x2BABAC は self だけを取り、値を返さない。
   - `fgobj_Object_DrawCached` 0x58F6B8 は 3 引数（r3 を読まない）。
-  - `BsMenuMapList_BindAnim` 0x224F18 は (self, anim_index, float frame) で値を返さない。`BsMenuMapList_AddEntry` 0x224700 は 5 引数で値を返さない。
+  - `BsMenuMapList_BindAnim` 0x224F18 は (self, anim_index, float frame) で値を返さない。`BsMenuMapList_AddEntry` 0x224700 は (self, unused, entry_id, char entry_kind, char icon_index) で値を返さない。
+    - count（+0x2934）が 28 未満のときだけ、entry_id を +0x1CD8+8n（dword）、icon_index を +0x1CDC+8n（byte）、entry_kind を +0x1CDD+8n（byte）に書く。r1（unused）は読まない。
+    - 読み手: SelectById 0x22392C は +0x1CDD を種類、+0x1CD8 を id として比べる。FillListRows 0x2B2368 は +0x1CDD が 0・10・それ以外かで分ける。SetRow 0x224B88 は +0x1CDC を sub_60D400(pane+272, +0x1CDC + (種類が 8 なら 15)) でアイコンの番号に使う。
+    - 呼び元は BsMenuMapVillage_FillListEntries 0x2B2DEC の 3 か所で、(i, 0, src+0x26C の byte)・(i, 2, +0x2D84 の byte)・(0, 10, 14) を渡す。本体は r0 に count+1 を残して返るが、3 か所とも r0 を読まない（0x2B2E70 と 0x2B2EE0 の直後は `ADD R5,R5,#1`、0x2B2F2C の直後は `MOV R0,R9`）。
   - 呼び元がどれも r0 を読まない（呼んだあと r0 を先に書く）11 を void にした: UpdatePageButtons 0x224334、Release 0x224DE8、OpenFixed 0x224E4C、UpdatePosition 0x31D908、TevStage_Init 0x34A178、gfx_DrawShapePrimitives 0x48D51C、gfx_RenderContext_BindMaterial 0x494B4C、gfx_BindShape 0x4957C4、nwlyt_Pane_AppendChild 0x4B60DC、nwlyt_Pane_InsertChild 0x4B6100、nwlyt_Pane_RemoveChild 0x4B6130。呼び元は全件を数えた（AppendChild 45、RemoveChild 63）。
     - RemoveChild の本体は r0 に定数 0 を置いて返る（0x4B6144 `MOV R0,#0` は +0xC に 0 を書くため）。0x23F4C8 の呼び元は直後の 0x23F4D4 `LDM R6,{R0,R1}` で r0 を書き直す。
     - AppendChild・InsertChild の本体は、sub_13EEE8 の戻り値（子の +4 のリストのつなぎ）を r0 に残したまま返る。0x6E580C の呼び元の次の sub_585A2C は引数を取らない。ただし末尾呼び出しで r0 を上へ渡す呼び元（0x2CE2E4・LetterDragWindowBase_AttachToPane 0x31F2B8 など 4）と、呼んだ直後に分岐する呼び元 5 の、その先は見ていない。
-  - `ItemName_MakeWordFix` 0x2FE9FC の引数名をコメントと同じ (buf, item, a3) にした。
+  - `ItemName_MakeWordFix` 0x2FE9FC の引数名を (buf, item, design_owner) にした（上の「部品・文字」を参照）。
 - `Mem_CopyBytes` 0x12EC54 の prototype は依頼の範囲外だったので、型を消して元（型なし）に戻した。
 
 ## 根拠
@@ -160,7 +172,9 @@ corrected_by: []
 
 ## 反証条件・未確認点
 - どれも実機では確かめていない。
-- sub_6B1530 の条件（+0xC5C など）が何を意味するかは分かっていない。0x947080 の正体と、`Game_PlaySeSteppedPitch` という名前（用途からの推定）も確かめていない。
+- sub_6B1530 の条件（+0xC5C など）が何を意味するかは分かっていない。0x947080 の正体も確かめていない。
+- 音の +0xB8 が音量、+0xD0 が音程というのは、表の値の形からの推定。sub_6B3A90 が毎フレーム呼ばれることも確かめていない（「フレーム」は推定）。sub_6B1A1C の呼び元と、0x5827D0 のほかの呼び元の s0 は見ていない。
+- `design_owner` の実体（sub_6FA098 の結果）がプレイヤーの記録だというのは推定。
 - 0x948FA0 からの {0x592AE0, 0, 0x592488, 0} を何が引くかは見ていない。
 - `fgobj_Object_DrawCached` 0x58F6B8 の戻り値 int は確かめていない（呼び元は表 0x948F90 を通した間接呼び出しだけ）。0x58FA78 の戻り値とも揃えていない。
 - AppendChild・InsertChild を void にしたのは、呼び元の大半が r0 を読まないからで、上に書いた末尾呼び出しと分岐の先の 9 か所は見ていない。
