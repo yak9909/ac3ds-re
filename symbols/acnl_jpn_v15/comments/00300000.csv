@@ -4,6 +4,8 @@ address,kind,text
 0x00300914,repeatable,"Vapecord plugin ADDRESSES: GAMEKEYBOARD_FUNC5
 他地域: USA=00300838  EUR=003008C0  KOR=00300AF4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00300A84,line,"[ACNL-F0810] MEDIUM: (x, z, layer)。Field_GetAttrAtCellXZ(x, z-1, layer) か (x, z-2, layer) が 3 なら 2、それ以外は FieldAttr_CollisionClass(Field_GetAttrAtCellXZ(x, z, layer))。旧版の「砂浜か」は不正確"
+0x00300A84,repeatable,"[ACNL-F0810] MEDIUM: (x, z, layer)。Field_GetAttrAtCellXZ(x, z-1, layer) か (x, z-2, layer) が 3 なら 2、それ以外は FieldAttr_CollisionClass(Field_GetAttrAtCellXZ(x, z, layer))。旧版の「砂浜か」は不正確"
 0x00301330,func,IDA-gpt-6-sol-F004: initializes 0x1AC-byte ACNL_BbsPost; +0x1AA stateFlags bit0 marks occupied.
 0x00302280,line,V2-F014 MEDIUM: 掲示板記事を組む(メッセージアーカイブ名 BBS_Pworks/BBS_Event/BBS_Kodanuki と番号)
 0x00302280,repeatable,V2-F014 MEDIUM: 掲示板記事を組む(メッセージアーカイブ名 BBS_Pworks/BBS_Event/BBS_Kodanuki と番号)
@@ -110,6 +112,7 @@ Net_IsMultiplayer() と AND を取るので問題にならない。
 0x003126F8,repeatable,"Vapecord plugin ADDRESSES: NPC_1_SETUP
 他地域: USA=00312610  EUR=003127EC  KOR=00312B3C
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00313658,line,[ACNL-F0810] LOW（名前なし）: 0x313654 は 0x76BE04 の条件に加え sub_76B2F0(item) == 8（flags&0x3FF >= 0x3D0）で真。意味は未確認
 0x00313DC8,line,max
 0x00315688,func,"IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. Converts global cell x,z via 0x6A6468 then obtains current field/tile attribute at layer. Wall placement and class5 eligibility both consume this attribute. Independent caller paths corroborate role."
 0x003159F2,repeatable,"Vapecord plugin ADDRESSES: NEVER_WILT_CALLER_5
@@ -148,13 +151,15 @@ V2-F025 訂正（HIGH）: FileRes 部分は **holder+28**（a1+7 語）。した
 0x0031DB88,line,"IDA-opus-5.5-F050: (窓, 語, 基準ペイン(+964), &ずれ[3](+1248))。語の文字列を T_itm_nm_00 へ。出ていなければ状態 1（入場）へ、出ていれば幅と位置を直す"
 0x0031DB88,repeatable,"IDA-opus-5.5-F050: (窓, 語, 基準ペイン(+964), &ずれ[3](+1248))。語の文字列を T_itm_nm_00 へ。出ていなければ状態 1（入場）へ、出ていれば幅と位置を直す"
 0x0031DEB0,func,"IDA-gpt-6-F006 (MEDIUM; original ARM/caller/RTTI/data-table corroboration; hardware unverified, 2026-10-12): Registers existing ItemSelectNameWindow base_layout624 on display1. Confirmed from LayoutMgr consumer; preserve prior ItemSelectNameWindow actual names/attribution."
-0x0031DECC,line,"IDA-opus-5.5-F050: 実体は ItemSelectNameWindow の組み立て(窓, 保持体 or 0=自前 +36)。itm_slct_win.bclyt を +624 に、in/out_itm_nm を +972/+1012、T_itm_nm_00 を +968、W_itm_nm_00 を +956。Vapecord の FACE_EXPRESSION は誤名"
-0x0031DECC,repeatable,"Vapecord plugin ADDRESSES: FACE_EXPRESSION
-他地域: USA=0031DDE4  EUR=0031D138  KOR=0031CCA4
-（プラグイン作者のラベル。検証済みの識別ではない）"
+0x0031DECC,line,"[ACNL-F0810] MEDIUM: ItemSelectNameWindow の組み立て (self, holder)。itm_slct_win.bclyt を +624、in/out の bclan を +972/+1012、状態表 +28=0x87375C・+32=3。旧名 vc_FACE_EXPRESSION（Vapecord）は誤名（ACNL-F0483） / IDA-opus-5.5-F050: 実体は ItemSelectNameWindow の組み立て(窓, 保持体 or 0=自前 +36)。itm_slct_win.bclyt を +624 に、in/out_itm_nm を +972/+1012、T_itm_nm_00 を +968、W_itm_nm_00 を +956。Vapecord の FACE_EXPRESSION は誤名"
+0x0031DECC,repeatable,"[ACNL-F0810] MEDIUM: ItemSelectNameWindow の組み立て (self, holder)。itm_slct_win.bclyt を +624、in/out の bclan を +972/+1012、状態表 +28=0x87375C・+32=3。旧名 vc_FACE_EXPRESSION（Vapecord）は誤名（ACNL-F0483） / IDA-opus-5.5-F050: 実体は ItemSelectNameWindow の組み立て(窓, 保持体 or 0=自前 +36)。itm_slct_win.bclyt を +624 に、in/out_itm_nm を +972/+1012、T_itm_nm_00 を +968、W_itm_nm_00 を +956。Vapecord の FACE_EXPRESSION は誤名"
 0x0031E028,repeatable,"Vapecord plugin ADDRESSES: FACE_EXPRESSION
 他地域: USA=0031DF40  EUR=0031D518  KOR=0031CDE0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0031E2B0,line,[ACNL-F0810] MEDIUM: self を返す（末尾で R0 を self に戻し +0x4EC/+0x4ED を書いて返る）。型 ItemSelectNameWindow は先頭 0x4EE までの部分型
+0x0031E2B0,repeatable,[ACNL-F0810] MEDIUM: self を返す（末尾で R0 を self に戻し +0x4EC/+0x4ED を書いて返る）。型 ItemSelectNameWindow は先頭 0x4EE までの部分型
+0x0031E384,line,[ACNL-F0810] MEDIUM: ItemSelectNameWindow の dtor（delete しない）。vtbl 0x8EEB2C を置き、UiAnim・Layout(+624)・ArcResAccReader(+36) を壊す
+0x0031E384,repeatable,[ACNL-F0810] MEDIUM: ItemSelectNameWindow の dtor（delete しない）。vtbl 0x8EEB2C を置き、UiAnim・Layout(+624)・ArcResAccReader(+36) を壊す
 0x0031E7B8,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). LetterDragItemWindow update delegates base control update then dispatches derived state PMF at+8520/+8524."
 0x0031E8D0,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). LetterDragItemWindow: builds native open-letters button atself+8664; B_btn pane, UI index19; attaches to DragIconGroup at+8968. Ordinary BsMenuItem owns letter window via+41768. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0031EA74,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). LetterDragItemWindow ctor: base+600 Layout, +8664 PartsDragIconNode, +8968 DragIconGroup, +9288=0. RTTI vtable0x8EEB40 primary."
@@ -189,6 +194,8 @@ V2-F025 訂正（HIGH）: FileRes 部分は **holder+28**（a1+7 語）。した
 0x00329994,repeatable,IDA-opus-5.5-F029: 頭の読み込みキー = pm+548 の髪型[0]・髪色/目の色[4..11]・[16..19] + 帽子の Item + 日焼け色。
 0x0032C1EC,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 家記録の現在外観種別+0x4=0と外観属性を初期化し、予定領域+0xDへ写す。0x1B169C→0x1BCF74の独立表示経路では0がテント資源に対応。0x32C234は同じ命令列の別入口。
 0x0032C234,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 現在外観種別+0x4=0、予定+0xDへ同じ外観を書き初期化。0x24E098から呼ばれ、部屋の壁紙/床初期化も続く。0x32C1ECの同内容の別入口と命令列照合。
+0x0033E4A4,line,[ACNL-F0810] MEDIUM: ButtonActionControl_Ctor のあとで vtbl ButtonActionControlChoice を置き [228]/[229] を 0
+0x0033E4A4,repeatable,[ACNL-F0810] MEDIUM: ButtonActionControl_Ctor のあとで vtbl ButtonActionControlChoice を置き [228]/[229] を 0
 0x0034F8C8,func,"[IDA-gpt-6-F001 MEDIUM] Reads 4 bytes of system configuration block 0xB0000 and returns its high byte as country ID. Corroboration: JOKER OnlineIsland.cpp patches return site 0x34F8F8 with JP/GB/KR/FR/US IDs; index/stride and code bytes of 0x96EBC8 map those to matching ISO strings. Caller 0x604BC4 also uses this for news URLs, so the patch is not exclusive to island selection. Original cheat build and runtime destination unverified."
 0x0034FA24,func,"[IDA-gpt-6-F001 MEDIUM] Country ID -> nullable ISO country string. CMP #0xBB bounds check; pointer table 0x96EBC8 indexed with LSL #2. Whole table compared against current input code bytes; sample IDs 1 JP, 0x31 US, 0x6E GB, 0x88 KR, 0x4D FR. Missing entries return NULL."
 0x003533D0,func,"[ACNL-F0738] MEDIUM; +0xF8/0x003534C8 LDR R0,[R4] is after whole-pad zeroing joins, before previous_held store at 0x003534CC and conditional merge. Failure returns bypass it. The loaded value may already be zeroed.

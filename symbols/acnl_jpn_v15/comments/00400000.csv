@@ -77,6 +77,8 @@ IDA-opus-5.5-F084: gohan PlayerClone はフェードの間だけこれを写し�
 0x00495624,line,"IDA-opus-5.5-F033 (MEDIUM): hemisphere light ctx+68 -> vertex uniforms c22 ground (res+184 float4), c23 sky (res+200), c24 direction (res+216, rotated by the ctx+164 camera view) w = res+228."
 0x00495624,repeatable,"IDA-opus-5.5-F033 (MEDIUM): hemisphere light ctx+68 -> vertex uniforms c22 ground (res+184 float4), c23 sky (res+200), c24 direction (res+216, rotated by the ctx+164 camera view) w = res+228."
 0x004957C4,func,"V2-F025 HIGH: **メッシュの GPU コマンド列は 2 本ある**。ここが 1 本目を流す：`Mem_CopyBytes(g_GpuCmdPtr, *(mesh+96), *(mesh+100))` で**頂点属性・バッファ束縛のコマンド列**を、続けて `mesh+48` から 48 バイトの埋め込みブロックを流す。その後 `mesh+44` のビット 0/1 で ctx の +20 の 0x80 / 0x100 を上げ下げする。2 本目（`mesh+0x68` / `+0x6C`）は sub_48D26C の末尾が流す描画コマンド。**`mesh+0x6C` だけ見て「ジオメトリは渡っている」と判断してはいけない**。なお UnitCursor.bcres には 0x0200〜0x0230 の属性バッファ系レジスタのコマンドが 1 つも無いので、**この 1 本目は実行時に組み立てられる**"
+0x004957C4,line,"[ACNL-F0810] MEDIUM: 形状を結ぶ (ctx, mesh)。mesh+96/+100 のコマンドと mesh+48 の 0x30 B を GPU コマンドへ写す"
+0x004957C4,repeatable,"[ACNL-F0810] MEDIUM: 形状を結ぶ (ctx, mesh)。mesh+96/+100 のコマンドと mesh+48 の 0x30 B を GPU コマンドへ写す"
 0x00495A10,line,"IDA-opus-5.5-F033 (HIGH: static + hardware command capture): per draw (when ctx+28 != node) sends VSH c0-c2 = node+140 world (or identity) and c3-c5 = node+444 model-view (computed by the scene update with the game camera); then ctx+28 = node. Character shaders rotate normals with c3-c5, so a model drawn with another camera must replace node+444."
 0x00495A10,repeatable,"IDA-opus-5.5-F033 (HIGH: static + hardware command capture): per draw (when ctx+28 != node) sends VSH c0-c2 = node+140 world (or identity) and c3-c5 = node+444 model-view (computed by the scene update with the game camera); then ctx+28 = node. Character shaders rotate normals with c3-c5, so a model drawn with another camera must replace node+444."
 0x0049693C,line,"IDA-opus-5-F034 HIGH（実機クラッシュダンプ）: **確保の失敗を検査しない。**
@@ -1073,6 +1075,8 @@ Render_FrameEnd(0x4F1CE4) がフレーム末に全配列を空にする。
 0x004EEEA0,line,state_mask
 0x004EEF78,line,gx_count
 0x004EF69C,func,V2-F026 HIGH: ワールド行列の計算。**局所行列は node+76(0x4C)、結果のワールド行列は node+188(0xBC)**。**node+12 が親**で、null なら sub_49F648 の単位元を使うので、**親を持たない自前ノードでも正当に計算される**。拡大縮小は node+236/240/244 へ、標識は node+248
+0x004EF898,line,"[ACNL-F0810] MEDIUM: sub_4947DC(off_94CA44, 263, mask)。描画状態のキャッシュをマスクのビットごとに消す"
+0x004EF898,repeatable,"[ACNL-F0810] MEDIUM: sub_4947DC(off_94CA44, 263, mask)。描画状態のキャッシュをマスクのビットごとに消す"
 0x004EFF58,line,"★★g3d_FuncNode_SetCallbacks(pNode, cb0, cb1, userdata) (F-107)。
 confidence MEDIUM（静的。ただし型ノードの一致で裏付け済み）。
 

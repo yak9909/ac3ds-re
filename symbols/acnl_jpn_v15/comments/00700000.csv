@@ -62,8 +62,8 @@ address,kind,text
 0x0071C294,func,"IDA-gpt-6-F011 (MEDIUM: original ARM + ButtonActionNode/PartsDragIconNode shared vt+20 + Layout_TransformTouchPixelsToLocal F005 + native hit-test fixture). Uses raw touch pixel halfwords ACF6EA/ACF6EC, transforms via node+28 Layout's viewport/inverse matrix, then tests node+12 Pane. Identity transform mocks or an uninitialized layout viewport hide the required pixel-to-local conversion. Native private trash layout must be fully built before registration."
 0x0071C330,line,"IDA-opus-5.5-F041: node vt+8 = enabled flag (+217, signed byte). Ctor sets 1."
 0x0071C330,repeatable,"IDA-opus-5.5-F041: node vt+8 = enabled flag (+217, signed byte). Ctor sets 1."
-0x0071C338,line,IDA-opus-5.5-F054: ButtonActionNode の決定音 +204 を Game_PlaySound（+218 が真のとき）。
-0x0071C338,repeatable,IDA-opus-5.5-F054: ButtonActionNode の決定音 +204 を Game_PlaySound（+218 が真のとき）。
+0x0071C338,line,[ACNL-F0810] MEDIUM: ButtonActionNode の vt+56。+218 が真なら、+212 != -1 で sub_582E28(+212)、続いて Game_PlaySound(+204) / IDA-opus-5.5-F054: ButtonActionNode の決定音 +204 を Game_PlaySound（+218 が真のとき）。
+0x0071C338,repeatable,[ACNL-F0810] MEDIUM: ButtonActionNode の vt+56。+218 が真なら、+212 != -1 で sub_582E28(+212)、続いて Game_PlaySound(+204) / IDA-opus-5.5-F054: ButtonActionNode の決定音 +204 を Game_PlaySound（+218 が真のとき）。
 0x0071C610,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). ItemSelectWindow idle predicate: state calc+12==0x2B9F5C and zero PMF adjustment+16. BsMenuItem action dispatch waits this after native choice exit. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0071C610,repeatable,"Vapecord plugin ADDRESSES: SUB_71DE5C
 他地域: USA=0071DE5C  EUR=0071CE64  KOR=0071C1B8
@@ -420,6 +420,7 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 他地域: USA=0076B880  EUR=0076A888  KOR=00769BC8
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0076A390,func,"IDA-gpt-6.1-sol-F016 MEDIUM: raw ItemParam category==0x47, independent PocketMenu wallpaper/floor + HouseRoom setter uses as custom-design alternative. Retain provenance, no device confirmation."
+0x0076BE08,line,[ACNL-F0810] LOW（名前なし）: 0x76BE04 は sub_767C60(item) かつ (flags & 0x3FFF) != 0 で真。旗の意味は未確認
 0x0076D888,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Loan eligibility checks two unknown player flags then returns decrypted loan+0x6B94. Flag semantics not named without evidence; balance identity corroborated by ATM repayment and vendor struct. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0076E460,repeatable,"Vapecord plugin ADDRESSES: TOURPATCH
 他地域: USA=0076FCC0  EUR=0076ECC8  KOR=0076E008

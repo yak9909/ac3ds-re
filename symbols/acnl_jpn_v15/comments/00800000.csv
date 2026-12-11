@@ -8,6 +8,8 @@ address,kind,text
 0x00816A04,repeatable,"Vapecord plugin ADDRESSES: RESTOREBUTTON
 他地域: USA=0081825C  EUR=00817264  KOR=008165A4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00818528,line,"[ACNL-F0810] MEDIUM: ItemSelectWindow の状態の切り替え (self, calc_ptr, calc_adj)。状態表から calc を探して enter を PMF の規則で呼ぶ。BsMenuTab_ChangeState と同じ形"
+0x00818528,repeatable,"[ACNL-F0810] MEDIUM: ItemSelectWindow の状態の切り替え (self, calc_ptr, calc_adj)。状態表から calc を探して enter を PMF の規則で呼ぶ。BsMenuTab_ChangeState と同じ形"
 0x0081A8AC,repeatable,"Vapecord plugin ADDRESSES: ACMESSAGEBOX_FUNC5
 他地域: USA=0081C104  EUR=0081B10C  KOR=0081A44C
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -108,6 +110,7 @@ Vapecord ラベルは DROPPATTERN。参照は Drop_FindTargetTile と sub_598EC4
 0x0086BD78,line,"IDA-opus-5.5-F101: item model name table, index = (id & 0x7FFF) - 0x2000 (vc_READSTACK 0x76855C, < 0x172B), read by ItemParam_GetModelName 0x535040 -> ItemModel_BuildPath 0x4E9320 'Item/Model/%s.bcres'. Same naming as HHD Item/Model/%s.bch, but item IDs differ from HHD (e.g. int_fru_apple ACNL 0x2018 / HHD 0x2012); floors are carpet_X / carpet_floor_X here vs floor_X in HHD. tools/hhd/match_items.py
 IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: const char* const[5931]。ItemParam_GetModelNameの4 B strideと元code表を照合。6/147、7/148、47/49の各同索引で全691対同一pointer/basename。"
 0x00871A24,line,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ItemCategoryRangeEntry[155]。6:[0x2495,0x2682)→147:[0x34CE,0x36BB)、7:[0x2682,0x26ED)→148:[0x36BB,0x3726)、47:[0x212B,0x2186)→49:[0x2189,0x21E4)。カテゴリ50オルゴールは[0x21E4,0x223F)で今回の壁掛け対とは別。ROM表の全bytesと全691対照合PASS。"
+0x008736F8,line,"[ACNL-F0810] MEDIUM: ItemSelectWindow の状態表 5 項目（ItemSelectWindow_Build 0x2BA990 が MOV R1,#5 で渡す）。各 20 B = 名前・enter PMF・calc PMF。[4] は enter 0x2BA544 ItemSelectWindow_Decided_Enter、calc 0x2BA29C"
 0x008753D8,line,IDA-gpt-6-sol-F002: lower 2-byte transfer handler table; [12] = 0x187030 (town chunk).
 0x00875B4C,line,IDA-gpt-6-sol-F001/F004: handler table for 6-byte Net packet type; [0x81] = 0x1844B4 (BBS post).
 0x0087A970,repeatable,"Vapecord plugin ADDRESSES: NPCCODES_DATA2

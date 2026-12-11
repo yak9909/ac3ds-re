@@ -169,7 +169,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x006A4ED0,568,Fader_CreateAll,,,legacy-idb,,
 0x006A5130,112,Fader_StartFade,,,legacy-idb,,
 0x006A52B4,196,Fader_SetKind,"bool __fastcall(int topKind, int bottomKind)",,legacy-idb,,
-0x006A53DC,12,Field_GetMapManager,,,legacy-idb,,
+0x006A53DC,12,Field_GetMapManager,int __fastcall(),,legacy-idb,,
 0x006A54B4,56,Field_TileToWorldFlat,,,legacy-idb,,
 0x006A59B0,1068,vc_FIXFURNO,,,legacy-idb,,
 0x006A5F94,328,Field_WorldToAcreTile,,,legacy-idb,,
