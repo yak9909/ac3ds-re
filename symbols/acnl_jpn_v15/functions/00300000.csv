@@ -55,6 +55,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0030F88C,24,vc_GET_HOUSE_SAVE_FROM_PLAYER_OFFSET,,,legacy-idb,,
 0x00311958,116,FurnitureItem_CopySetRotation,,,legacy-idb,,
 0x003126F8,104,vc_NPC_1_SETUP,,,legacy-idb,,0x0030822C
+0x00313654,60,FurnitureItem_IsVariantClass8,BOOL __fastcall(const ItemID *item),,analysis,ACNL-F0811,
 0x00315688,80,Field_GetAttrAtCellXZ,"unsigned int __fastcall(int x, int z, int layer)",,legacy-idb,,
 0x003159A5,84,Field_GrowUpWiltBushSapling,,,legacy-idb,,
 0x00315A11,272,Field_GrowUpWiltSapling,,,legacy-idb,,
@@ -100,7 +101,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00329994,168,PlayerHeadKey_Build,,,legacy-idb,,
 0x0032C1EC,72,HouseSave_InitTentExterior_32C1EC,,,legacy-idb,,
 0x0032C234,72,HouseSave_InitTentExterior_32C234,,,legacy-idb,,0x0032C1EC
-0x0033DEE0,672,ItemSelectWindowControl_KeyMode,int (__fastcall *__fastcall(int arg1))(),,legacy-idb,,
+0x0033DEE0,672,ItemSelectWindowControl_KeyMode,,,legacy-idb,,
 0x0033E4A4,32,ButtonActionControlChoice_Ctor,void *__fastcall(ButtonActionControl *self),MEDIUM,analysis,ACNL-F0810,
 0x0034A178,324,TevStage_Init,"void __fastcall(_BYTE *arg1, int arg2)",,legacy-idb,,
 0x0034F8C8,56,SystemConfig_ReadCountryId,unsigned int __fastcall(),,legacy-idb,,

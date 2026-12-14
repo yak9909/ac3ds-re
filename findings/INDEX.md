@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 809 | 722 |
+| acnl | 810 | 723 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -18,7 +18,7 @@
 | acnl | actor | 24 |
 | acnl | field | 64 |
 | acnl | input | 17 |
-| acnl | item | 43 |
+| acnl | item | 44 |
 | acnl | misc | 2 |
 | acnl | network | 14 |
 | acnl | render | 145 |
@@ -1360,6 +1360,7 @@
 - ACNL-F0808 パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す
 - ACNL-F0809 コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する
 - ACNL-F0810 P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音程つきの効果音）
+- ACNL-F0811 アイテムのモデルの引き方で使う判定 4 つ（家具の旗 0x3FFF、旗の区分 8、Item.bin の範囲、包み）
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1525,6 +1526,7 @@
 - acnl_jpn_v15 0x00309F18: ACNL-F0388, ACNL-F0749
 - acnl_jpn_v15 0x0030B82C: ACNL-F0099, ACNL-F0100
 - acnl_jpn_v15 0x0030C994: ACNL-F0023, ACNL-F0749
+- acnl_jpn_v15 0x00313654: ACNL-F0810, ACNL-F0811
 - acnl_jpn_v15 0x003170A4: ACNL-F0643, ACNL-F0644
 - acnl_jpn_v15 0x0031785C: ACNL-F0386, ACNL-F0444, ACNL-F0537
 - acnl_jpn_v15 0x00317920: ACNL-F0546, ACNL-F0557, ACNL-F0561, ACNL-F0613
@@ -1919,6 +1921,7 @@
 - acnl_jpn_v15 0x0074D8B0: ACNL-F0333, ACNL-F0444, ACNL-F0457, ACNL-F0632, ACNL-F0766
 - acnl_jpn_v15 0x0074DB48: ACNL-F0632, ACNL-F0713
 - acnl_jpn_v15 0x0075CAB4: ACNL-F0548, ACNL-F0552
+- acnl_jpn_v15 0x0076BE04: ACNL-F0810, ACNL-F0811
 - acnl_jpn_v15 0x0079B70C: ACNL-F0711, ACNL-F0719
 - acnl_jpn_v15 0x007B0694: ACNL-F0034, ACNL-F0282, ACNL-F0301, ACNL-F0332, ACNL-F0778
 - acnl_jpn_v15 0x007B0A28: ACNL-F0034, ACNL-F0225, ACNL-F0226, ACNL-F0301, ACNL-F0695, ACNL-F0714, ACNL-F0734
@@ -2097,7 +2100,7 @@
 - acnl/actor: 24件
 - acnl/field: 64件
 - acnl/input: 17件
-- acnl/item: 43件
+- acnl/item: 44件
 - acnl/network: 14件
 - acnl/render: 145件
 - acnl/sound: 11件
