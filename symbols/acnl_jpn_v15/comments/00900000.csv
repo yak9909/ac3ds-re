@@ -292,7 +292,15 @@ Vapecord plugin ADDRESSES: U0DATA
 0x0097F6F4,repeatable,"Vapecord plugin ADDRESSES: CAMCOORD
 他地域: USA=009866F4  EUR=009856F4  KOR=0097E6F4
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x009863E4,line,[ACNL-F0812] MenuID -> screen id u16[140] (ACNL-F0095); written by sub_787004.
+0x009863E4,line,"★MenuID -> 画面ID の変換表 u16 x 140 (0x00-0x8B) (F-57)。
+  0x00 持ち物欄     -> 544  BsMenuItem
+  0x01 マイデザイン欄 -> 546  BsMenuMyDesign
+  0x02 図鑑         -> 545
+  0x2E 日付変更     -> 557  BsMenuSetupTime  ★
+  0x2F/0x30/0x31   -> 557  （同じ画面を用途違いで使う）
+  0x8B すぐ閉まる   -> 669  ★範囲外(0-668)なので factory が NULL
+一覧は REFERENCES/IDS/MenuID.txt。
+[ACNL-F0812] MenuID -> screen id u16[140] (ACNL-F0095); written by sub_787004."
 0x009864FC,line,[ACNL-F0812] menu screen list (12 Menu_* funcs); head at +4 (0x986500).
 0x00986500,repeatable,"[ACNL-F0757] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. List head (list base9864FC +4), NOT direct menu-screen pointer. Node+0xC is screen actor; next+8. 6D1074 tests empty;6D2D40 traverses."
 0x009ADAA0,repeatable,"Vapecord plugin ADDRESSES: D_EXHIBITION

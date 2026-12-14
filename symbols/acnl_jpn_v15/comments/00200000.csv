@@ -757,4 +757,3 @@ mapmgr は Field_GetMapManager() で取得する"
 0x002FF9CC,repeatable,"Vapecord plugin ADDRESSES: CALCBITFIELD
 他地域: USA=002FF76C  EUR=002FF7F4  KOR=002FFA18
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x002FFD7E,line,item
