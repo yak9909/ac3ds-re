@@ -30,6 +30,7 @@ address,kind,text
 0x00948451,repeatable,"Vapecord plugin ADDRESSES: LOADCHECK
 他地域: USA=0094F451  EUR=0094E451  KOR=00947451
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00948486,line,"[ACNL-F0812] g_OpeningScreenId: UiScreen_OpenById 0x528C60 sets id (<0x29D) before UiScreen_OpenChild, resets to -1 after."
 0x00948D84,repeatable,"Vapecord plugin ADDRESSES: CHATPOINTER
 他地域: USA=0094FD84  EUR=0094ED84  KOR=00947D84
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -212,6 +213,7 @@ Vapecord Game::SetCurrentTime (USA 0x95D508) はここへ差分を加算する�
 Vapecord plugin ADDRESSES: DATAPOINTER
 他地域: USA=0095EEDC  EUR=0095DED4  KOR=00956ED4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x009580E0,line,"[ACNL-F0812] keyboard GUI global block base: +1 ready flag (TextInput_PublishResult), +6 g_guiButtonsBusy; sub_4FD73C returns this address. MEDIUM static."
 0x009580E1,line,[ACNL-F0809] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x00958114,repeatable,"Vapecord plugin ADDRESSES: CHATPOINT
 他地域: USA=0095F11C  EUR=0095E114  KOR=00957114
@@ -297,7 +299,9 @@ Vapecord plugin ADDRESSES: U0DATA
   0x2E 日付変更     -> 557  BsMenuSetupTime  ★
   0x2F/0x30/0x31   -> 557  （同じ画面を用途違いで使う）
   0x8B すぐ閉まる   -> 669  ★範囲外(0-668)なので factory が NULL
-一覧は REFERENCES/IDS/MenuID.txt。"
+一覧は REFERENCES/IDS/MenuID.txt。
+[ACNL-F0812] MenuID -> screen id u16[140] (ACNL-F0095); written by sub_787004."
+0x009864FC,line,[ACNL-F0812] menu screen list (12 Menu_* funcs); head at +4 (0x986500).
 0x00986500,repeatable,"[ACNL-F0757] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. List head (list base9864FC +4), NOT direct menu-screen pointer. Node+0xC is screen actor; next+8. 6D1074 tests empty;6D2D40 traverses."
 0x009ADAA0,repeatable,"Vapecord plugin ADDRESSES: D_EXHIBITION
 他地域: USA=009B4AC0  EUR=009B3AC0  KOR=009ACAC0

@@ -1,9 +1,11 @@
 address,kind,text
 0x0030010C,line,"IDA-opus-5.5-F019: マス (x,y) に物を置けるか。上 2 マスの属性 3（崖？）を先に見てから FieldAttr_CanPlaceItem。"
 0x0030010C,repeatable,"IDA-opus-5.5-F019: マス (x,y) に物を置けるか。上 2 マスの属性 3（崖？）を先に見てから FieldAttr_CanPlaceItem。"
+0x00300914,line,[ACNL-F0812] NetGameMgr_GetFlag132AD(g_NetGameMgrPtr) (old name vc_GAMEKEYBOARD_FUNC5). MEDIUM static.
 0x00300914,repeatable,"Vapecord plugin ADDRESSES: GAMEKEYBOARD_FUNC5
 他地域: USA=00300838  EUR=003008C0  KOR=00300AF4
-（プラグイン作者のラベル。検証済みの識別ではない）"
+（プラグイン作者のラベル。検証済みの識別ではない）
+[ACNL-F0812] NetGameMgr_GetFlag132AD(g_NetGameMgrPtr) (old name vc_GAMEKEYBOARD_FUNC5). MEDIUM static."
 0x00300A84,line,"[ACNL-F0810] MEDIUM: (x, z, layer)。Field_GetAttrAtCellXZ(x, z-1, layer) か (x, z-2, layer) が 3 なら 2、それ以外は FieldAttr_CollisionClass(Field_GetAttrAtCellXZ(x, z, layer))。旧版の「砂浜か」は不正確"
 0x00300A84,repeatable,"[ACNL-F0810] MEDIUM: (x, z, layer)。Field_GetAttrAtCellXZ(x, z-1, layer) か (x, z-2, layer) が 3 なら 2、それ以外は FieldAttr_CollisionClass(Field_GetAttrAtCellXZ(x, z, layer))。旧版の「砂浜か」は不正確"
 0x00301330,func,IDA-gpt-6-sol-F004: initializes 0x1AC-byte ACNL_BbsPost; +0x1AA stateFlags bit0 marks occupied.
@@ -35,9 +37,11 @@ IDA-gpt-6-F004 (MEDIUM; native ARM + independent input/source/F041 evidence; 202
 他地域: USA=00304A60  EUR=00304AEC  KOR=00304A3C
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x003055CC,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=Item*。ItemParam+23下位4bit、5以上/家具族なし/パラメータなしは0。0x4E8880→0x744BFCと原本0x94CA08表を照合。種類は0..4、0向きのX×Z寸法は1×1,2×1,2×2,3×2,3×3。"
+0x00305688,line,[ACNL-F0812] Item sell price (old name vc_GETMONEYFUNC). MEDIUM static.
 0x00305688,repeatable,"Vapecord plugin ADDRESSES: GETMONEYFUNC
 他地域: USA=003055C8  EUR=003055D4  KOR=00305640
-（プラグイン作者のラベル。検証済みの識別ではない）"
+（プラグイン作者のラベル。検証済みの識別ではない）
+[ACNL-F0812] Item sell price (old name vc_GETMONEYFUNC). MEDIUM static."
 0x00305F54,repeatable,"Vapecord plugin ADDRESSES: GAME_2_GTYPE
 他地域: USA=00305ED8  EUR=00305ED8  KOR=00305F24
 （プラグイン作者のラベル。検証済みの識別ではない）"

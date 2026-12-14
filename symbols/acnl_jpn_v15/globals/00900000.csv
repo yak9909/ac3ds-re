@@ -439,6 +439,7 @@ address,size,name,type,confidence,source,refs
 0x00947FE8,4,g_ActorSpawnPos,,,legacy-idb,
 0x00947FEC,4,g_ActorSpawnRot,,,legacy-idb,
 0x00948451,1,vc_LOADCHECK,,,legacy-idb,
+0x00948486,2,g_OpeningScreenId,unsigned __int16,,analysis,ACNL-F0812
 0x00948D84,4,vc_CHATPOINTER,,,legacy-idb,
 0x00948DE8,4,vc_POINT1,,,legacy-idb,
 0x00948DEC,4,g_BsCharRoomViewMgr,T022_RoomViewSurfacePrefix *,,legacy-idb,
@@ -508,6 +509,7 @@ address,size,name,type,confidence,source,refs
 0x00956500,8,vc_REALTIME,unsigned __int64,,legacy-idb,
 0x00957A35,255,kFieldAttrCanPlantFlowerTable,const unsigned __int8[255],MEDIUM,analysis,ACNL-F0796
 0x00957ED4,4,vc_DATAPOINTER,void *,MEDIUM,legacy-idb,ACNL-F0777
+0x009580E0,1,g_KeyboardGuiStateBase,,,analysis,ACNL-F0812
 0x009580E1,1,g_TextInputResultReady,,,analysis,ACNL-F0809
 0x009580E6,1,g_guiButtonsBusy,,,legacy-idb,
 0x00958114,4,vc_CHATPOINT,,,legacy-idb,
@@ -535,6 +537,8 @@ address,size,name,type,confidence,source,refs
 0x0097C0B4,4,g_DefaultWideTagProcessor,NwFontTagProcessor,MEDIUM,analysis,ACNL-F0711
 0x0097F660,60,g_AcPlayerMovementProbeOffsets,float[15],,legacy-idb,
 0x0097F6F4,4,vc_CAMCOORD,,,legacy-idb,
+0x009863E4,280,g_MenuScreenIdTable,unsigned __int16[140],,analysis,ACNL-F0812
+0x009864FC,4,g_MenuScreenList,unsigned int,,analysis,ACNL-F0812
 0x00986500,4,g_MenuScreenListHead,AcnlMenuScreenNodeF006 *,MEDIUM,analysis,ACNL-F0757
 0x009ADAA0,4,vc_D_EXHIBITION,,,legacy-idb,
 0x009AE15C,72,g_DropDataTable,DropData[4],,analysis,ACNL-F0744

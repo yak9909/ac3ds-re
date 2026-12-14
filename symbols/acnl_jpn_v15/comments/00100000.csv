@@ -443,6 +443,8 @@ IDA-gpt-6.1-sol-F008 / T022 fix5 / 2026-10-08。根拠 work/codex/out/t022_catal
 0x0013917C,line,F-356: tick -> ns 変換のうえ SVC 0x0A (svcSleepThread) を呼ぶ
 0x0013917C,repeatable,F-356: tick -> ns 変換のうえ SVC 0x0A (svcSleepThread) を呼ぶ
 0x00139750,func,"IDA-gpt-6-F006 / GPT-6, MEDIUM (2026-10-12): SeadList_Contains. Native ARM independently checked against original code.bin; caller/RTTI/data accesses corroborate the contract.  Hardware unverified; no LOW rename."
+0x00139FF4,line,"[ACNL-F0812] LOW: thunk (JUMPOUT) to 0x1328D8; callers use (size, heap) like (560,v1)/(16,v1)/(12,v1) -> likely allocator. Not named."
+0x00139FF4,repeatable,"[ACNL-F0812] LOW: thunk (JUMPOUT) to 0x1328D8; callers use (size, heap) like (560,v1)/(16,v1)/(12,v1) -> likely allocator. Not named."
 0x0013B6A4,line,"★GSPGPU_FlushDataCache(processHandle, addr, size) — IPC ヘッダ 0x00080082 (F-94)。
 ★**GPU に渡すバッファはこれでフラッシュしてから提出する。**
 自前でコマンド列やテクスチャを作る場合も必須。
@@ -755,8 +757,10 @@ host drop (drop.txt) は NOP にして★常に 0x19BE90 へ進める。
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0019BFB0,line,"★BEQ loc_19C014。素の値 0A000017。直前は BL Item_CanPlaceHere（DROP2）。
 host drop (drop.txt) は NOP にして ★置けないアイテムでも項目を出す (F-63)。
-IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original JPN bytes0x0A000017 identify Item_CanPlaceHere rejection branch. Checkbox bit5 applies0xE1A00000; native builder chooses ground/room/wall labels/actions for the actual context. OFF restores this exact branch. Other host-drop operations are not part of this option."
-0x0019C150,line,"IDA-gpt-6-F014 / MEDIUM: CHEATS ui.txt:L66, ACNL_ALPC item/menu Menu.txt:L16 and original JPN bytes0x0A000009 identify BEQ rejecting nonedible items. Checkbox bit4 applies0xE1A00000 to let native builder generate ROM index43='たべる'/action16 once. OFF restores this exact branch; no custom descriptor or eating behavior. Prior F013 action16 knowledge retained."
+IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original JPN bytes0x0A000017 identify Item_CanPlaceHere rejection branch. Checkbox bit5 applies0xE1A00000; native builder chooses ground/room/wall labels/actions for the actual context. OFF restores this exact branch. Other host-drop operations are not part of this option.
+[ACNL-F0813] BEQ: if Item_CanPlaceHere(icon_grid=this+0x1EC0, item, sub_7239AC(slot) = byte player+0x6C10[slot]) == 0, skip the whole placement block (wall-hang pair text 0x16/action R9 + text 0x31/action 0x2A, or one item with text 0xF/0x15/0x16/0x31). Which text id is 'drop on ground' is not confirmed. NOP => block always offered."
+0x0019C150,line,"IDA-gpt-6-F014 / MEDIUM: CHEATS ui.txt:L66, ACNL_ALPC item/menu Menu.txt:L16 and original JPN bytes0x0A000009 identify BEQ rejecting nonedible items. Checkbox bit4 applies0xE1A00000 to let native builder generate ROM index43='たべる'/action16 once. OFF restores this exact branch; no custom descriptor or eating behavior. Prior F013 action16 knowledge retained.
+[ACNL-F0813] BEQ: if sub_767798(item)==0 (room!=0x77) skip adding 'eat' (action 0x10, text 0x2B). NOP => item always offered."
 0x0019C150,repeatable,"Vapecord plugin ADDRESSES: EAT
 他地域: USA=0019C1F0  EUR=0019C210
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -775,6 +779,8 @@ IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original 
 0x0019C57C,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 通常ポケットの壁紙使用でも0x5B39B4を先に検査し、0x2C5FA8でも再検査する。したがって家+0x4=0で他条件が同じなら通常使用も拒否する。現在セーブの通常時の実測は未取得。
 0x0019C8A0,func,"IDA-gpt-6-F013 / MEDIUM: PMF action15 corresponds to SYS_2D_UI index12='にがす' or55='すてる', not eating. Handles fish/sea/bug categories36/38/39/40 release via native actor routines, clears selected slot, refreshes icon and exits."
 0x0019CB74,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Pocket control at+41392 source/target indices; original letter button click19 normally opens letters, drag action17 handles attachment. Owned trash registers a private index19 target and intercepts click/drop before native letter path, uses29B364 cleanup. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
+0x0019CB74,line,"[ACNL-F0812] BsMenuItem wait-input calc. DragIconControl@+41392 (= ItemDragWindow@+7872 +0x82F0): source->+204, target->+208; target 16/17/18 = drop to ground etc. Decide 19 = letter; else ChangeState to 0x19ED80. Ends with DragIconControl_FinishDrag. MEDIUM static."
+0x0019CB74,repeatable,"[ACNL-F0812] BsMenuItem wait-input calc. DragIconControl@+41392 (= ItemDragWindow@+7872 +0x82F0): source->+204, target->+208; target 16/17/18 = drop to ground etc. Decide 19 = letter; else ChangeState to 0x19ED80. Ends with DragIconControl_FinishDrag. MEDIUM static."
 0x0019CC90,line,self
 0x0019CDC4,repeatable,"Vapecord plugin ADDRESSES: HOVERED_ITEM_NAME
 他地域: USA=0019CE64  EUR=0019CE84
@@ -798,9 +804,11 @@ IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original 
 0x0019ED80,func,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 選択操作のdispatch前にBsMenuItem+0x1E9Cを0へ。action42だけ1へしaction0に振り替え、PMF表vc_POINTER_FUNC[0]=0x19AD30を呼ぶ。ROM文字49『カベにかける』とItemMenu_Buildのaction42、Pocket_DecorateInHouseの条件BLを照合。
 IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Owned extra action interception0x40..0x43 preserves native action42/wall flag7836 remapping and original PMF dispatch for all other rows. Capacity/native cancellation verified; no global PMF-table growth. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls.
 IDA-gpt-6-F013 / MEDIUM: Original ARM dispatch reads selectedRow+168 action, uses table 0x9499FC with stride8 (code, encoded this adjustment). action16 points to 0x199AFC eat, action0 to 0x19AD30 place, action15 to 0x19C8A0 release. Independent SYS_2D_UI ROM texts index43='たべる',15='じめんにおく',12='にがす' match builder IDs; rejected eat=action15 hypothesis."
+0x0019ED80,line,[ACNL-F0812] BsMenuItem select-window decide calc (old name vc_BUTTON_FUNCTION_FUNC). action 42 -> 0 and +7836=1 (hang on wall); dispatches via PMF table 0x9499FC. MEDIUM static.
 0x0019ED80,repeatable,"Vapecord plugin ADDRESSES: BUTTON_FUNCTION_FUNC
 他地域: USA=0019EE20  EUR=0019EE40
-（プラグイン作者のラベル。検証済みの識別ではない）"
+（プラグイン作者のラベル。検証済みの識別ではない）
+[ACNL-F0812] BsMenuItem select-window decide calc (old name vc_BUTTON_FUNCTION_FUNC). action 42 -> 0 and +7836=1 (hang on wall); dispatches via PMF table 0x9499FC. MEDIUM static."
 0x0019EF68,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 2つ目の操作dispatchにも同じ壁掛け選択flagがある。画面+0x1E9Cを0へ、action42だけ1へしてaction0に振り替える。主dispatch0x19ED80/Pocket_DecorateInHouseと一致。
 0x0019F45C,func,V2-F018 MEDIUM: 宛先選択 dword_949DA0: 0=自分(Letter_SetRecipientSelf、種別6、ヘッダは player+35146 未来の手紙用)、1..4=プレイヤー(種別1)、5..=住民(種別2)。sub_2883E0 も同じ
 0x0019F7E4,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Submits pocket background/row nodes, selection-name window, letter window and action dialogs. Standalone private trash uses a separate layout priority; do not submit a layout twice in one frame."
