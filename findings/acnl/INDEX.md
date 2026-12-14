@@ -814,3 +814,5 @@
 | ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | MEDIUM | A | active |  |  |
 | ACNL-F0810 | P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音程つきの効果音） | MEDIUM | S | active |  |  |
 | ACNL-F0811 | アイテムのモデルの引き方で使う判定 4 つ（家具の旗 0x3FFF、旗の区分 8、Item.bin の範囲、包み） | MEDIUM | S | active |  |  |
+| ACNL-F0812 | P6 の持ち物メニューと文字入力が呼ぶ番地の名前と型（BsMenuItem の状態機械・TextManager・画面の大域） | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0813 | ItemMenu_Build の「じめんにおく」「たべる」を出す分岐（0x19BFB0・0x19C150） | MEDIUM | 未記入 | active |  |  |

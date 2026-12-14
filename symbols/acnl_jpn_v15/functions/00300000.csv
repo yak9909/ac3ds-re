@@ -1,6 +1,6 @@
 address,size,name,prototype,confidence,source,refs,clone_of
 0x0030010C,88,Field_CanDropItemAt,,,legacy-idb,,0x002FEFA4
-0x00300914,12,vc_GAMEKEYBOARD_FUNC5,,,legacy-idb,,
+0x00300914,12,NetGame_GetFlag132AD,unsigned __int8(),,analysis,ACNL-F0812,
 0x00300A84,88,Field_GetCollisionClassAtCellXZ,"int __fastcall(int x, int z, int layer)",MEDIUM,analysis,ACNL-F0810,
 0x00300E05,138,Mail_SendNintendoPresent,,,legacy-idb,,
 0x00301331,62,BbsPost_Init,ACNL_BbsPost *__fastcall(ACNL_BbsPost *post),,legacy-idb,,
@@ -21,7 +21,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00304E24,4,j_Field_TileToWorldFlat,,,legacy-idb,,
 0x003054BC,4,j_vc_NPC_2_SETUP,,,legacy-idb,,
 0x003055CC,64,FurnitureItem_GetFootprintKind,,,legacy-idb,,
-0x00305688,328,vc_GETMONEYFUNC,,,legacy-idb,,
+0x00305688,328,Item_GetSellPrice,int __fastcall(const ItemID *item),,analysis,ACNL-F0812,
 0x00305F54,20,vc_GAME_2_GTYPE,,,legacy-idb,,
 0x00305F6C,12,vc_A_GETONLINEPLAYERINDEX,,,legacy-idb,,
 0x00307D00,4,j_Villager_DayChangeMoveInOut,,,legacy-idb,,

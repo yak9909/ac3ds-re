@@ -399,6 +399,8 @@ IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture;
 0x0029A22C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). True DragIconControl vt+16 touch. Source group+317 gates hold/distance drag start; +318 gates click release; candidate group+319 gates drop targeting. Group+317=0 prevents private trash from starting a drag while retaining click/drop. Node+264, if nonzero, is an alternate hit Pane pointer for drops, not a numeric drag mode."
 0x0029B364,func,"IDA-gpt-6-F008: Native WaitInput calls after writing source/target, with control inR0/1 inR1/sound inR2. Refreshes source+180/target+260 nodes and moves control to next/cancel state. Detailed widget virtual/state semantics remain uncertain; retain legacy name until other callers/RTTI and PMF transitions are audited. T011 fixture marks GPU/animation completion as endpoint.
 IDA-gpt-6-F013: Sound is gated by enabled source OR target.group->canStartDrag. Erasing the source and refreshing its icon can disable it; private nondraggable trash then fails both gates. T016 emits deletion sound once explicitly, and passes sound=0 to this canonical cleanup. Canceled/foreign slots remain silent."
+0x0029B364,line,"[ACNL-F0812] DragControl finish drag: clears +212 bit1, restores source/target nodes, plays sound, sets +184 to 0x2F5EE8/0x2F6810, +260=0. MEDIUM static."
+0x0029B364,repeatable,"[ACNL-F0812] DragControl finish drag: clears +212 bit1, restores source/target nodes, plays sound, sets +184 to 0x2F5EE8/0x2F6810, +260=0. MEDIUM static."
 0x0029B82C,line,self
 0x0029BA5C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Calculates letter layout+600 then draws node list at control+8220; the root is attached to pocket layout and does not register a separate background."
 0x0029BA7C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Iterates control nodes intrusive head+4/next+8 and invokes node vt+88 draw; PartsDragIconNode draw is null, so private trash requires its own LayoutMgr submission."
@@ -547,6 +549,8 @@ IDA-gpt-6-F009 / GPT-6 (MEDIUM): Touch repeat independently confirms control216 
 0x002F6B1C,repeatable,[ACNL-F0778] MEDIUM/static: Prototype verified against exported ARM and callers.
 0x002F6C28,func,"IDA-gpt-6-F013: Real A decision entry for BAC. Source at +180 must be selected node; calls node StartDecide, sets flags+212 bit2 and PMF+184 to StateDecideAnim 0x2F6694. Node StartDecide alone cannot publish completion. T016 queues acquisition immediately and suppresses its duplicate at animation completion.
 [ACNL-F0766] MEDIUM（静的命令列＋呼び元／vtable）。2F6C28..選択nodeのStartDecide、+D4 bit1と+B8のPMFを書込。ButtonActionControlのvirtual+2Cから呼ばれ、2F62C8の入力処理では戻りを消費しない。29B620は同じthisでの末尾呼出。 対象クラスの全欄・型の登録を確かめていないためthisはvoid *。"
+0x002F6E40,line,"[ACNL-F0812] walks linked list at (control+4), calls node vtable+12 on each. Named by behavior. MEDIUM static."
+0x002F6E40,repeatable,"[ACNL-F0812] walks linked list at (control+4), calls node vtable+12 on each. Named by behavior. MEDIUM static."
 0x002F6E78,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original ARM + actual DragIconControl vtable/callers and CPU fixture). Clears active nodes' vt+28 touch state, then source+180=0; no state/decision-bit transition itself. Resource fixture must execute native29BAB4/2F72C4 to test click cleanup: prior closet timing fixture replaced29BAB4 and left native-looking flags stale."
 0x002F6E78,repeatable,[ACNL-F0778] MEDIUM/static: Prototype verified against exported ARM and callers.
 0x002F7164,line,layout
@@ -753,3 +757,4 @@ mapmgr は Field_GetMapManager() で取得する"
 0x002FF9CC,repeatable,"Vapecord plugin ADDRESSES: CALCBITFIELD
 他地域: USA=002FF76C  EUR=002FF7F4  KOR=002FFA18
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x002FFD7E,line,item

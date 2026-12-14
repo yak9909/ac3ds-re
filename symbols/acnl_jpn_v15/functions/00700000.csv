@@ -133,6 +133,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0075D770,36,Net_PeerMaskContainsAt0x1326E,,,legacy-idb,,
 0x0075D798,12,vc_GETPLAYER2,,,legacy-idb,,
 0x0075D7A4,40,Net_GetLocalPlayerIndex,,,legacy-idb,,
+0x0075D804,16,NetGameMgr_GetFlag132AD,unsigned __int8 __fastcall(void *net_game_mgr),,analysis,ACNL-F0812,
 0x0075DF48,32,NetTransfer_GetPeerFrameCursorPtr,"unsigned __int8 *__fastcall(ACNL_NetPeerTxFrameStatePartial *state, unsigned int peer)",,legacy-idb,,
 0x0075DF68,72,NetTransfer_GetPeerUnackedFrameCount,"unsigned int __fastcall(ACNL_NetPeerTxFrameStatePartial *state, unsigned int peer)",,legacy-idb,,
 0x0075DFEC,16,vc_EXISTSFUNCTION,,,legacy-idb,,

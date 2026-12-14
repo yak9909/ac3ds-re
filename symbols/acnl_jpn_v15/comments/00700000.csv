@@ -373,6 +373,8 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075D7B0,repeatable,"Vapecord plugin ADDRESSES: PLAYSELECTOR
 他地域: USA=0075F010  EUR=0075E018  KOR=0075D358
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0075D804,line,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
+0x0075D804,repeatable,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
 0x0075DF48,line,IDA-gpt-6-sol-F007: compute peer frame write pointer from scratch base and cursor for peer 0..3; returns 0 on invalid peer. Used by lower-transfer sender before copying header and segments.
 0x0075DF48,repeatable,IDA-gpt-6-sol-F007: compute peer frame write pointer from scratch base and cursor for peer 0..3; returns 0 on invalid peer. Used by lower-transfer sender before copying header and segments.
 0x0075DF68,line,IDA-gpt-6-sol-F009: reads manager+156+peer outstanding-frame counter under manager+78464 lock. CanQueueForPeer rejects payload when nonzero. Previous F008 name IsPeerFrameBusy was imprecise; user measured persistent value 1 while idle.

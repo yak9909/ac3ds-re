@@ -1,8 +1,7 @@
 address,kind,text
 0x00814EA0,func,IDA-gpt-6-F001 MEDIUM observed cleanup: two linked lists at+0x128/+0x140 have per-record handle reset/release; three lists are unlinked; finally HeapAllocator_DestroyHeap(this). Caller uses temporary GrassBaldness resource loader. Actual class/RTTI not established; retain existing name.
-0x00815E8C,repeatable,"Vapecord plugin ADDRESSES: SUB_8176E4
-他地域: USA=008176E4  EUR=008166EC  KOR=00815A2C
-（プラグイン作者のラベル。検証済みの識別ではない）"
+0x00815E8C,line,"[ACNL-F0812] BsMenuItem state machine switch (old name vc_SUB_8176E4). Finds entry in sm+28 table (20 B each) matching calc/adj, stores to sm+12/+16, calls enter. ~40 callers, all BsMenuItem methods via this+164. MEDIUM static."
+0x00815E8C,repeatable,"[ACNL-F0812] BsMenuItem state machine switch (old name vc_SUB_8176E4). Finds entry in sm+28 table (20 B each) matching calc/adj, stores to sm+12/+16, calls enter. ~40 callers, all BsMenuItem methods via this+164. MEDIUM static."
 0x008163C0,line,"IDA-opus-5.5-F036: 状態の切替(obj, calc, 0)。obj+28/+32 の表 {名前,enter,0,calc,0} から探し obj+12/+16 に入れ enter をその場で呼ぶ"
 0x008163C0,repeatable,"IDA-opus-5.5-F036: 状態の切替(obj, calc, 0)。obj+28/+32 の表 {名前,enter,0,calc,0} から探し obj+12/+16 に入れ enter をその場で呼ぶ"
 0x00816A04,repeatable,"Vapecord plugin ADDRESSES: RESTOREBUTTON

@@ -44,6 +44,7 @@ struct AcnlWordFix65F011;
 struct ArcResAccReader;
 struct AttachProcessEvent;
 struct AttachThreadEvent;
+struct BsMenuItem;
 struct BsMenuMapList;
 struct BsMenuRoomLightSwitch_T022;
 struct BsShadowMapCommandEntry;
@@ -181,6 +182,7 @@ struct TI_C;
 struct TI_S;
 struct TI_V;
 struct TLS;
+struct TextManager;
 struct ThreadContext;
 struct TiledByteGridPrefix;
 struct UiAnim;
@@ -1066,6 +1068,46 @@ struct AttachThreadEvent
 
 // type: BOOL
 typedef int BOOL;
+
+// type: BsMenuItem
+#pragma pack(push, 2)
+struct BsMenuItem
+{
+  void *vtbl;
+  unsigned __int8 unk_4[36];
+  void *vtbl_1;
+  unsigned __int8 unk_2C[120];
+  void *state_vtbl;
+  unsigned __int8 unk_A8[8];
+  unsigned int state_calc_fn;
+  int state_calc_adj;
+  unsigned __int8 unk_B8[20];
+  int selected_slot;
+  int drag_target_index;
+  int name_target;
+  int unk_D8;
+  int unk_DC;
+  AcnlItemSelectSystemPrefixF010 select_system;
+  unsigned __int8 select_window[1484];
+  unsigned __int8 unk_788[4640];
+  unsigned __int8 name_window[1260];
+  unsigned __int8 name_shown;
+  unsigned __int8 unk_1E95[7];
+  unsigned __int8 hang_on_wall;
+  unsigned __int8 unk_1E9D[19];
+  int hole_x;
+  int hole_z;
+  unsigned __int8 unk_1EB8[8];
+  unsigned __int8 icon_grid[4];
+  unsigned __int8 unk_1EC4[33516];
+  unsigned __int8 drag_control[4];
+  unsigned __int8 unk_A1B4[372];
+  void *unk_A328;
+  unsigned __int8 unk_A32C[8];
+  unsigned __int8 unk_A334;
+  unsigned __int8 unk_A335[3];
+};
+#pragma pack(pop)
 
 // type: ButtonActionControl
 #pragma pack(push, 2)
@@ -3393,6 +3435,26 @@ enum __bitmask TextInputConstraintFlags
   TextInputConstraint_FilterNumericCharacters = 0x1,
   TextInputConstraint_CheckNumericCountOnSubmit = 0x20,
 };
+
+// type: TextManager
+#pragma pack(push, 2)
+struct TextManager
+{
+  void *vtbl;
+  unsigned __int8 unk_4[4];
+  int length;
+  int max_length;
+  unsigned __int16 *buffer;
+  int cursor;
+  int unk_18;
+  unsigned __int8 unk_1C[8];
+  int romaji_pending;
+  int extra;
+  unsigned __int8 unk_2C[88];
+  int cellphone_pending;
+  unsigned __int8 unk_88[24];
+};
+#pragma pack(pop)
 
 // type: ThreadContext
 struct ThreadContext
