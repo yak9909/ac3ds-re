@@ -758,7 +758,7 @@ host drop (drop.txt) は NOP にして★常に 0x19BE90 へ進める。
 0x0019BFB0,line,"★BEQ loc_19C014。素の値 0A000017。直前は BL Item_CanPlaceHere（DROP2）。
 host drop (drop.txt) は NOP にして ★置けないアイテムでも項目を出す (F-63)。
 IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original JPN bytes0x0A000017 identify Item_CanPlaceHere rejection branch. Checkbox bit5 applies0xE1A00000; native builder chooses ground/room/wall labels/actions for the actual context. OFF restores this exact branch. Other host-drop operations are not part of this option.
-[ACNL-F0813] BEQ: if Item_CanPlaceHere(this+0x1EC0,slot,..)==0 (room!=0x73) skip adding 'drop on ground' (text 0x16, action 0x2A). NOP => item always offered."
+[ACNL-F0813] BEQ: if Item_CanPlaceHere(icon_grid=this+0x1EC0, item, sub_7239AC(slot) = byte player+0x6C10[slot]) == 0, skip the whole placement block (wall-hang pair text 0x16/action R9 + text 0x31/action 0x2A, or one item with text 0xF/0x15/0x16/0x31). Which text id is 'drop on ground' is not confirmed. NOP => block always offered."
 0x0019C150,line,"IDA-gpt-6-F014 / MEDIUM: CHEATS ui.txt:L66, ACNL_ALPC item/menu Menu.txt:L16 and original JPN bytes0x0A000009 identify BEQ rejecting nonedible items. Checkbox bit4 applies0xE1A00000 to let native builder generate ROM index43='たべる'/action16 once. OFF restores this exact branch; no custom descriptor or eating behavior. Prior F013 action16 knowledge retained.
 [ACNL-F0813] BEQ: if sub_767798(item)==0 (room!=0x77) skip adding 'eat' (action 0x10, text 0x2B). NOP => item always offered."
 0x0019C150,repeatable,"Vapecord plugin ADDRESSES: EAT
@@ -779,8 +779,8 @@ IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original 
 0x0019C57C,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 通常ポケットの壁紙使用でも0x5B39B4を先に検査し、0x2C5FA8でも再検査する。したがって家+0x4=0で他条件が同じなら通常使用も拒否する。現在セーブの通常時の実測は未取得。
 0x0019C8A0,func,"IDA-gpt-6-F013 / MEDIUM: PMF action15 corresponds to SYS_2D_UI index12='にがす' or55='すてる', not eating. Handles fish/sea/bug categories36/38/39/40 release via native actor routines, clears selected slot, refreshes icon and exits."
 0x0019CB74,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Pocket control at+41392 source/target indices; original letter button click19 normally opens letters, drag action17 handles attachment. Owned trash registers a private index19 target and intercepts click/drop before native letter path, uses29B364 cleanup. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
-0x0019CB74,line,"[ACNL-F0812] BsMenuItem wait-input calc. DragControl@+41392: source->+204, target->+208; target 16/17/18 = drop to ground etc. Decide 19 = letter; else ChangeState to 0x19ED80. Ends with DragControl_FinishDrag. MEDIUM static."
-0x0019CB74,repeatable,"[ACNL-F0812] BsMenuItem wait-input calc. DragControl@+41392: source->+204, target->+208; target 16/17/18 = drop to ground etc. Decide 19 = letter; else ChangeState to 0x19ED80. Ends with DragControl_FinishDrag. MEDIUM static."
+0x0019CB74,line,"[ACNL-F0812] BsMenuItem wait-input calc. DragIconControl@+41392 (= ItemDragWindow@+7872 +0x82F0): source->+204, target->+208; target 16/17/18 = drop to ground etc. Decide 19 = letter; else ChangeState to 0x19ED80. Ends with DragIconControl_FinishDrag. MEDIUM static."
+0x0019CB74,repeatable,"[ACNL-F0812] BsMenuItem wait-input calc. DragIconControl@+41392 (= ItemDragWindow@+7872 +0x82F0): source->+204, target->+208; target 16/17/18 = drop to ground etc. Decide 19 = letter; else ChangeState to 0x19ED80. Ends with DragIconControl_FinishDrag. MEDIUM static."
 0x0019CC90,line,self
 0x0019CDC4,repeatable,"Vapecord plugin ADDRESSES: HOVERED_ITEM_NAME
 他地域: USA=0019CE64  EUR=0019CE84

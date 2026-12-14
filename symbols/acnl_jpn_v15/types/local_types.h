@@ -51,6 +51,7 @@ struct BsShadowMapCommandEntry;
 struct ButtonActionControl;
 struct ButtonActionNode;
 struct CameraViewPrefix;
+struct CellPhoneKeyCycle;
 struct CodeSetHeader;
 struct CommonScrollBar;
 struct CpuRegisters;
@@ -213,6 +214,7 @@ union poly16x4_t;
 union poly16x8_t;
 union poly8x16_t;
 union poly8x8_t;
+struct script_ChoiceStandardItem;
 struct svbool_t;
 struct svfloat16_t;
 struct svfloat32_t;
@@ -1069,43 +1071,35 @@ struct AttachThreadEvent
 // type: BOOL
 typedef int BOOL;
 
-// type: BsMenuItem
+// type: ItemSelectNameWindow
 #pragma pack(push, 2)
-struct BsMenuItem
+struct ItemSelectNameWindow
 {
   void *vtbl;
-  unsigned __int8 unk_4[36];
-  void *vtbl_1;
-  unsigned __int8 unk_2C[120];
-  void *state_vtbl;
-  unsigned __int8 unk_A8[8];
-  unsigned int state_calc_fn;
-  int state_calc_adj;
-  unsigned __int8 unk_B8[20];
-  int selected_slot;
-  int drag_target_index;
-  int name_target;
-  int unk_D8;
-  int unk_DC;
-  AcnlItemSelectSystemPrefixF010 select_system;
-  unsigned __int8 select_window[1484];
-  unsigned __int8 unk_788[4640];
-  unsigned __int8 name_window[1260];
-  unsigned __int8 name_shown;
-  unsigned __int8 unk_1E95[7];
-  unsigned __int8 hang_on_wall;
-  unsigned __int8 unk_1E9D[19];
-  int hole_x;
-  int hole_z;
-  unsigned __int8 unk_1EB8[8];
-  unsigned __int8 icon_grid[4];
-  unsigned __int8 unk_1EC4[33516];
-  unsigned __int8 drag_control[4];
-  unsigned __int8 unk_A1B4[372];
-  void *unk_A328;
-  unsigned __int8 unk_A32C[8];
-  unsigned __int8 unk_A334;
-  unsigned __int8 unk_A335[3];
+  const char *name;
+  unsigned __int8 unk_8[4];
+  unsigned int calc_fn;
+  int calc_adj;
+  unsigned __int8 unk_14[4];
+  unsigned __int8 in_enter;
+  unsigned __int8 unk_19[3];
+  void *state_table;
+  int state_count;
+  unsigned __int8 arc_reader[584];
+  void *holder;
+  unsigned __int8 layout[236];
+  void *holder2;
+  unsigned __int8 unk_360[92];
+  void *w_itm_nm_pane;
+  unsigned __int8 unk_3C0[4];
+  void *base_pane;
+  void *textbox;
+  unsigned __int8 anim_in[40];
+  unsigned __int8 anim_out[40];
+  unsigned __int8 text[196];
+  float offset[3];
+  unsigned __int8 unk_4EC;
+  unsigned __int8 arc_loaded;
 };
 #pragma pack(pop)
 
@@ -1122,6 +1116,87 @@ struct ButtonActionControl
   unsigned __int8 unk_tail[12];
 };
 #pragma pack(pop)
+
+// type: ItemSelectWindow
+#pragma pack(push, 2)
+struct ItemSelectWindow
+{
+  void *vtbl;
+  unsigned __int8 unk_4[8];
+  unsigned int calc_fn;
+  int calc_adj;
+  int state_frame;
+  unsigned __int8 in_enter;
+  unsigned __int8 unk_19[3];
+  void *state_table;
+  int state_count;
+  unsigned __int8 unk_24[588];
+  unsigned __int8 layout[332];
+  unsigned __int8 rows[6][12];
+  unsigned __int8 unk_404[4];
+  unsigned __int8 anim_in[40];
+  unsigned __int8 anim_out[40];
+  unsigned __int8 unk_458[92];
+  void *base_pane;
+  void *unk_4B8;
+  int result_row;
+  int unk_4C0;
+  int unk_4C4;
+  int cancel_row;
+  unsigned __int8 cancelled;
+  unsigned __int8 unk_4CD[7];
+  float pos[3];
+  unsigned __int8 unk_4E0[1];
+  unsigned __int8 hand_was_shown;
+  unsigned __int8 unk_4E2[1];
+  unsigned __int8 restore_hand_on_close;
+  unsigned __int8 unk_4E4[4];
+  ButtonActionControl choice;
+};
+#pragma pack(pop)
+
+// type: script_ChoiceStandardItem
+struct script_ChoiceStandardItem
+{
+  AcnlItemSelectSystemPrefixF010 base;
+  ItemSelectWindow select_window;
+  unsigned __int8 unk_rest[1468];
+};
+
+// type: BsMenuItem
+struct BsMenuItem
+{
+  void *vtbl;
+  unsigned __int8 unk_4[36];
+  void *vtbl_1;
+  unsigned __int8 unk_2C[120];
+  void *state_vtbl;
+  unsigned __int8 unk_A8[8];
+  unsigned int state_calc_fn;
+  int state_calc_adj;
+  unsigned __int8 unk_B8[20];
+  int selected_slot;
+  int drag_target_index;
+  int name_target;
+  int unk_D8;
+  int unk_DC;
+  script_ChoiceStandardItem choice_item;
+  script_ChoiceStandardItem choice_item_2;
+  ItemSelectNameWindow name_window;
+  unsigned __int8 unk_1E96[6];
+  unsigned __int8 hang_on_wall;
+  unsigned __int8 unk_1E9D[19];
+  int hole_x;
+  int hole_z;
+  unsigned __int8 unk_1EB8[8];
+  unsigned __int8 item_drag_window[33520];
+  AcnlDragControlPrefixF010 drag_icon_control;
+  unsigned __int8 unk_drag_icon_rest[112];
+  void *unk_A328;
+  unsigned __int8 unk_A32C[8];
+  unsigned __int8 unk_A334;
+  unsigned __int8 unk_A335[3];
+};
 
 // type: ButtonActionNode
 #pragma pack(push, 2)
@@ -1196,6 +1271,15 @@ struct CameraViewPrefix
   float view_other_pass[3][4];
 };
 #pragma pack(pop)
+
+// type: CellPhoneKeyCycle
+struct CellPhoneKeyCycle
+{
+  unsigned __int8 unk_0[4];
+  unsigned __int16 chars[16];
+  int char_count;
+  int position;
+};
 
 // type: uint16_t
 typedef unsigned __int16 uint16_t;
@@ -2366,76 +2450,6 @@ struct ItemCategoryRangeEntry
 };
 #pragma pack(pop)
 
-// type: ItemSelectNameWindow
-#pragma pack(push, 2)
-struct ItemSelectNameWindow
-{
-  void *vtbl;
-  const char *name;
-  unsigned __int8 unk_8[4];
-  unsigned int calc_fn;
-  int calc_adj;
-  unsigned __int8 unk_14[4];
-  unsigned __int8 in_enter;
-  unsigned __int8 unk_19[3];
-  void *state_table;
-  int state_count;
-  unsigned __int8 arc_reader[584];
-  void *holder;
-  unsigned __int8 layout[236];
-  void *holder2;
-  unsigned __int8 unk_360[92];
-  void *w_itm_nm_pane;
-  unsigned __int8 unk_3C0[4];
-  void *base_pane;
-  void *textbox;
-  unsigned __int8 anim_in[40];
-  unsigned __int8 anim_out[40];
-  unsigned __int8 text[196];
-  float offset[3];
-  unsigned __int8 unk_4EC;
-  unsigned __int8 arc_loaded;
-};
-#pragma pack(pop)
-
-// type: ItemSelectWindow
-#pragma pack(push, 2)
-struct ItemSelectWindow
-{
-  void *vtbl;
-  unsigned __int8 unk_4[8];
-  unsigned int calc_fn;
-  int calc_adj;
-  int state_frame;
-  unsigned __int8 in_enter;
-  unsigned __int8 unk_19[3];
-  void *state_table;
-  int state_count;
-  unsigned __int8 unk_24[588];
-  unsigned __int8 layout[332];
-  unsigned __int8 rows[6][12];
-  unsigned __int8 unk_404[4];
-  unsigned __int8 anim_in[40];
-  unsigned __int8 anim_out[40];
-  unsigned __int8 unk_458[92];
-  void *base_pane;
-  void *unk_4B8;
-  int result_row;
-  int unk_4C0;
-  int unk_4C4;
-  int cancel_row;
-  unsigned __int8 cancelled;
-  unsigned __int8 unk_4CD[7];
-  float pos[3];
-  unsigned __int8 unk_4E0[1];
-  unsigned __int8 hand_was_shown;
-  unsigned __int8 unk_4E2[1];
-  unsigned __int8 restore_hand_on_close;
-  unsigned __int8 unk_4E4[4];
-  ButtonActionControl choice;
-};
-#pragma pack(pop)
-
 // type: ItemSelectWindowStateEntry
 #pragma pack(push, 2)
 struct ItemSelectWindowStateEntry
@@ -3437,7 +3451,6 @@ enum __bitmask TextInputConstraintFlags
 };
 
 // type: TextManager
-#pragma pack(push, 2)
 struct TextManager
 {
   void *vtbl;
@@ -3449,12 +3462,11 @@ struct TextManager
   int unk_18;
   unsigned __int8 unk_1C[8];
   int romaji_pending;
-  int extra;
+  int romaji_commit_extra;
   unsigned __int8 unk_2C[88];
-  int cellphone_pending;
+  CellPhoneKeyCycle *cellphone_key;
   unsigned __int8 unk_88[24];
 };
-#pragma pack(pop)
 
 // type: ThreadContext
 struct ThreadContext

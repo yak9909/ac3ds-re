@@ -1530,6 +1530,7 @@ V2-F018 MEDIUM: 手紙テンプレート(sub_22DE54/sub_22E0A8/sub_22E22C/sub_22
 0x005E3DB0,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Clears count and row words/actions, restores cancel=-1 and option flags. Native constructor/setup and ItemMenu_Build support six rows; do not extend stack descriptors beyond six. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x005E7838,line,IDA-opus-5.5-F053: 行ごとに文字を入れ、文字箱 T_slct_cntnt と下線 P_undrLine の幅 +72 を測った文字の幅（ChoiceStandardItem_MeasureText）にし、決定音 = 表 0x88BA80[種類]。
 0x005E7838,repeatable,IDA-opus-5.5-F053: 行ごとに文字を入れ、文字箱 T_slct_cntnt と下線 P_undrLine の幅 +72 を測った文字の幅（ChoiceStandardItem_MeasureText）にし、決定音 = 表 0x88BA80[種類]。
+0x005E7CBC,repeatable,"[ACNL-F0812] script::ChoiceStandardItem ctor (vtbl 0x9036D8, RTTI N6script18ChoiceStandardItemE). Size 3172 B (BsMenuItem_Ctor places two at +224 and +3396). +0xD8=0, ItemSelectWindow (2832 B) at +0xDC, sub_81D240 at +0xC04. MEDIUM static."
 0x005E9430,line,"IDA-opus-5.5-F053: 文字箱の書体で幅を測る。TextWriter ctor、+60=box+0xE0、RecomputeScale(s0=+0xE4,s1=+0xE8)、+84=+0xEC、+80=+0xF0、+76=FLT_MAX、CalcStringWidth、dtor 0x4D5BCC。"
 0x005E9430,repeatable,"IDA-opus-5.5-F053: 文字箱の書体で幅を測る。TextWriter ctor、+60=box+0xE0、RecomputeScale(s0=+0xE4,s1=+0xE8)、+84=+0xEC、+80=+0xF0、+76=FLT_MAX、CalcStringWidth、dtor 0x4D5BCC。"
 0x005F8278,line,"★script::TalkSeq の「一気に表示」フラグ (this+202) の唯一の読み出し (F-49)。

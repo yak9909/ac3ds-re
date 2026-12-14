@@ -70,3 +70,56 @@ DONE
 
 ## 使ったゲームの事実
 - 今回は新しい事実を使っていません。コメントを元に戻し、すでにある F0812・F0813 の文を後ろに足しただけです。
+
+---
+
+## 続きの実行の報告（2026-12-15T07:39:54+09:00）
+
+DONE_WITH_CONCERNS
+
+指摘の 8 点は、IDB の作業用コピー・symbols・F0812・F0813 で直しました。`audit` と `kb.py lint` はエラーなしで通りました。コミットはしていません。ワーカーは `git` を使えない決まりなので、コミットは司令塔でお願いします。
+
+## 未確認点
+- すべて静的解析だけで、実機では確かめていません。
+- 文字 0xF・0x15・0x16・0x31 の中身を、文字の表で引いていません。このため、どれが「じめんにおく」かは確かめられていません。F0813 と 0x19BFB0 のコメントにも、そう書きました。壁掛けの組の動作 R9 の値も決めていません。
+- BsMenuItem の +216 は Player_PlantFlower の戻り値で、-1 なら失敗の段へ進みます。+220 には、+216 が -1 のとき 28 が入ります。この 28 が何の番号かは分かっていません。
+- +212 を「品名の窓に出す枠の番号」とするのは、使われ方からの推定です。
+- sub_7239AC は持ち物の旗（player+0x6C10 の 1 B）を返します。各ビットの意味は分かっていません。
+- 次の 3 つは部分型のままです。
+  - script_ChoiceStandardItem: 中の ItemSelectWindow は本当は 2832 B ですが、型は既存の 1484 B の部分型を使いました。
+  - ItemDragWindow: 型は立てず、BsMenuItem の中に先頭 33520 B をバイト配列で置きました。
+  - DragIconControl: AcnlDragControlPrefixF010（264 B）に、残り 112 B を足しました。
+- CellPhoneKeyCycle は 44 B の部分型です。確かめた欄は +4・+0x24・+0x28 だけです。
+
+## 迷った判断
+- 名前は、既にある `vtbl_script_ChoiceStandardItem` に合わせて、`script_ChoiceStandardItem` と `script_ChoiceStandardItem_Ctor` にしました。
+- DragIconControl の型として、既存の `AcnlDragControlPrefixF010` を名前を変えずに使いました。ほかの記録や関数で使われているためです。
+- 戻り値の型は IDB では変えず、記録で確度を LOW にしました。対象は SelectWindowDecide_Calc の unsigned、vc_LOADICON の int、BsSkb_Wait_Calc の int の 3 つです。どれも戻り値が尾呼び出しや直前の呼び出しの値で、決めきれません。
+- TextManager +40 の名前を `romaji_commit_extra` にしました。ローマ字の確定で増える文字数として使われているためです。
+
+## 依頼の範囲外の変更
+- 既存の legacy の関数 3 つも DragIconControl_* に改名しました。0x29BC24 AppendIconGroup、0x71A23C GetTargetIndex、0x71A288 GetSourceIndex です。依頼の 4 で求められた名前の統一に合わせたものです。
+- 新しく名前を付けた関数が 3 つあります。0x270110 ItemDragWindow_Ctor、0x29BC78 DragIconControl_Ctor、0x5E7CBC script_ChoiceStandardItem_Ctor です。
+
+## 使ったゲームの事実
+- BsMenuItem の中の物の配置（MEDIUM）。根拠は BsMenuItem_Ctor 0x1A0214 です。
+  - 0x1A0284・0x1A0290 で、script_ChoiceStandardItem_Ctor を +224 と +3396 に呼ぶ。
+  - 0x1A029C で、ItemSelectNameWindow_Ctor を +6568 に呼ぶ。
+  - 0x1A031C で、ItemDragWindow_Ctor を +7872 に呼ぶ。
+- script::ChoiceStandardItem は 3172 B（MEDIUM）。0x5E7CBC で vtable 0x9036D8（RTTI N6script18ChoiceStandardItemE）を置き、+0xDC に ItemSelectWindow を作ります。
+- ItemSelectNameWindow は 1262 B 以上（MEDIUM）。ItemSelectNameWindow_Ctor 0x31E2B0 が、0x31E330・0x31E334 で +0x4EC・+0x4ED に書きます。+7828 は別の欄ではなく、窓の +0x4EC です。
+- ItemDragWindow は 33896 B（MEDIUM）。0x270110 の 0x270214 で、DragIconControl_Ctor を +0x82F0 に呼びます。DragIconControl は vtable 0x8EABB8（RTTI 15DragIconControl）です。
+- BsMenuItem_ChangeState 0x815E8C の呼び出しは 120 件・77 関数で、全部が Rx+0xA4 を渡します（MEDIUM）。
+- Item_GetSellPrice（MEDIUM）
+  - 参照 36 件のうち 1 件は 0x305684 からの流れ込みで、呼び出しは 35 件です。35 件すべてで、戻り値を数として使っていることを確かめました。
+  - 0x6BAF10 の 1 件だけは、符号なしの比較です。
+- TextManager_SetText は int を返し、いつも 1 です（0x5226E0、MEDIUM）。
+- TextManager +0x84 は、携帯電話式のキー入力の物へのポインタです（MEDIUM）。0x5221C4・0x5224B8・0x522574 で確かめました。
+- 0x19BFB0 の BEQ は、置く系の項目の塊の全体を飛ばします（MEDIUM）。
+  - Item_CanPlaceHere の引数は (this+0x1EC0, 品物, sub_7239AC の値) です。
+  - 動作 0x2A と組なのは文字 0x31 です。
+  - 部屋が 0x73 のときは、この手前で同じ 0x19C014 へ飛びます。
+
+## 訂正の提案
+- docs/glossary.md:164 にある DragControl の行は、DragIconControl に直すのがよいと考えます。
+- 型 `AcnlDragControlPrefixF010` も、いずれ DragIconControl に改名することを提案します。
