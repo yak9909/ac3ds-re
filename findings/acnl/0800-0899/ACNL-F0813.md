@@ -12,7 +12,7 @@ addresses: [1685424, 1687472, 1687888, 1687460]
 tags: [menu, inventory]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
