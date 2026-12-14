@@ -813,3 +813,4 @@
 | ACNL-F0808 | パスポートはNeutralで0x20を受けてOutへ移り、入口で要求を消す | MEDIUM | A | active |  |  |
 | ACNL-F0809 | コメント入力の親は結果通知からキーボードを閉じ、子消滅後に終了する | MEDIUM | A | active |  |  |
 | ACNL-F0810 | P5 マップエディターが呼ぶ番地の名前と型（ItemSelectWindow の状態表、ItemSelectNameWindow の組み立て、fgobj の描画の変数、音程つきの効果音） | MEDIUM | S | active |  |  |
+| ACNL-F0811 | アイテムのモデルの引き方で使う判定 4 つ（家具の旗 0x3FFF、旗の区分 8、Item.bin の範囲、包み） | MEDIUM | 未記入 | active |  |  |

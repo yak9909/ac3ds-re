@@ -402,6 +402,10 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x007657C8,repeatable,"Vapecord plugin ADDRESSES: DEVER5
 他地域: USA=00767028  EUR=00766030  KOR=00765370
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00767930,line,[ACNL-F0811] (id & 0x6000) == 0x4000; BuildForItem picks fg_wrapping model when true.
+0x00767930,repeatable,[ACNL-F0811] (id & 0x6000) == 0x4000; BuildForItem picks fg_wrapping model when true.
+0x00767C60,line,[ACNL-F0811] LOW: 1 if ItemParam_GetRecord!=NULL && ItemParam_HasFurnitureActorFamily(rec) && rec+6 u16 in 1..0x25F (furniture family check?).
+0x00767C60,repeatable,[ACNL-F0811] LOW: 1 if ItemParam_GetRecord!=NULL && ItemParam_HasFurnitureActorFamily(rec) && rec+6 u16 in 1..0x25F (furniture family check?).
 0x007683E4,line,IDA-opus-5.5-F066: (*(u16*)item & 0x7FFF) == 0x9D (157). 0x9D = Pattern (ID list); Fg.bin[0x9D]+12 = shape 76 = fg_mydesign (the only item with that shape).
 0x007683E4,repeatable,IDA-opus-5.5-F066: (*(u16*)item & 0x7FFF) == 0x9D (157). 0x9D = Pattern (ID list); Fg.bin[0x9D]+12 = shape 76 = fg_mydesign (the only item with that shape).
 0x00768448,func,"IDA-gpt-6.1-sol-F016 MEDIUM: parameter exists, family guard, placementClass==1. Prior F050 comment retained. Confirmed class accessor 0x747B64 and chip P/tabletop placement paths; no device observation in F016."
@@ -420,6 +424,10 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 他地域: USA=0076B880  EUR=0076A888  KOR=00769BC8
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0076A390,func,"IDA-gpt-6.1-sol-F016 MEDIUM: raw ItemParam category==0x47, independent PocketMenu wallpaper/floor + HouseRoom setter uses as custom-design alternative. Retain provenance, no device confirmation."
+0x0076B2F0,line,"[ACNL-F0811] LOW: 0 if !sub_767C60; v=flags&0x3FF: 0->0, 1..7->1, 8..0x2BC->2, 0x2BD..0x3CF->4, >=0x3D0->8. Meaning unknown."
+0x0076B2F0,repeatable,"[ACNL-F0811] LOW: 0 if !sub_767C60; v=flags&0x3FF: 0->0, 1..7->1, 8..0x2BC->2, 0x2BD..0x3CF->4, >=0x3D0->8. Meaning unknown."
+0x0076BE04,line,[ACNL-F0811] sub_767C60(item) && (flags & 0x3FFF) != 0. True -> BuildItemModel uses type 8/9 (fg_leaf). Flag meaning unknown.
+0x0076BE04,repeatable,[ACNL-F0811] sub_767C60(item) && (flags & 0x3FFF) != 0. True -> BuildItemModel uses type 8/9 (fg_leaf). Flag meaning unknown.
 0x0076BE08,line,[ACNL-F0810] LOW（名前なし）: 0x76BE04 は sub_767C60(item) かつ (flags & 0x3FFF) != 0 で真。旗の意味は未確認
 0x0076D888,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Loan eligibility checks two unknown player flags then returns decrypted loan+0x6B94. Flag semantics not named without evidence; balance identity corroborated by ATM repayment and vendor struct. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0076E460,repeatable,"Vapecord plugin ADDRESSES: TOURPATCH

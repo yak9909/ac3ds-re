@@ -276,6 +276,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x002FC8F0,20,Item_CopyAndReturn,"ItemID *__fastcall(ItemID *destination, const ItemID *source)",,legacy-idb,,0x002FC878
 0x002FC950,216,Field_SetItemAtWorldXY,,,legacy-idb,,
 0x002FCB24,28,Item_IsEmpty,,,legacy-idb,,
+0x002FCB40,32,Item_IsInParamRange,BOOL __fastcall(const ItemID *item),,analysis,ACNL-F0811,
 0x002FCB64,36,Item_GetParamCategory,unsigned int __fastcall(const ItemID *item),,legacy-idb,,
 0x002FCB88,24,Item_IsId,,,legacy-idb,,
 0x002FCBA0,12,Item_IsBuriedFlag,int __fastcall(int arg1),,legacy-idb,,

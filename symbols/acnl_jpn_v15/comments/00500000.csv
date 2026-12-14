@@ -982,6 +982,7 @@ a1=そのマスのオブジェクト, a2=X, a3=Y。結果を Item_PlaceItem へ�
   既に ID158 -> ID28, g_EmptyItem に戻る (穴を埋める)
 実機で slot0 に 対象=201 / 結果=158 を確認済み。ID158 は「穴」と推定。"
 0x00598478,line,cat10 経路の末端。unk_767D80 と unk_2FE984 が両方0だと action 16(何も起きない)へ落ちる
+0x005984E8,line,item
 0x00598550,line,"掘る経路の後で unk_7237D8 が非0を返すと MOVNE R4,#26 でアクションIDを上書き。ただし実機ではここを潰しても岩は掘れず、岩は cat10 経路(0x598478)側だった。発動条件は未確認"
 0x00598780,line,wX
 0x005988E0,repeatable,"Vapecord plugin ADDRESSES: PICKUPINVFULL

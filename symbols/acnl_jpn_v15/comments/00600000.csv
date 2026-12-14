@@ -99,6 +99,7 @@ REFERENCES/TEXTS/drop_method.txt の
 0x0062A0B4,line,IDA-gpt-6-sol-F009: incoming lower-transfer header bits[1:0] decrement outstanding-frame count for source peer via NetTransfer_AdjustPeerUnackedFrameCount.
 0x0062A1A8,line,IDA-gpt-6-sol-F007: commit a composed frame through sub_626310 to the peer queue under the manager+78464 lock. Queue operations are not entirely protected by this function because scratch reset and frame composition occur before it.
 0x0062A1A8,repeatable,IDA-gpt-6-sol-F007: commit a composed frame through sub_626310 to the peer queue under the manager+78464 lock. Queue operations are not entirely protected by this function because scratch reset and frame composition occur before it.
+0x0062D500,line,item
 0x0062E60C,func,"[ACNL-F0744] MEDIUM static: Current room/date weather selector. Rain consumer 0x22A14C distinguishes 3/4. Range [0x62E60C,0x62E730); vc_WEATHER at +0x11C is normal MOV R0,R4 return; early returns bypass it."
 0x0062E728,line,"IDA-gpt-6-F001 / gpt-6 / 2026-10-11, MEDIUM static: normal weather-return path. Original MOV R0,R4; AR Cloudy E3A00002 returns 2. JOKER Misc.cpp ChangeWeather menu index 2 = cloudy; gohan.md 17.8 independently records 0..6 weather mapping. Earlier 3->5 and 4->6 seasonal remapping is overridden by a constant at this return. Special-room early returns are outside this patch. No new hardware test."
 0x0062E728,repeatable,"Vapecord plugin ADDRESSES: WEATHER

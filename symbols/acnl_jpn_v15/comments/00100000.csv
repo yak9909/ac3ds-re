@@ -10,6 +10,7 @@ address,kind,text
 0x00104B54,func,V2-F015: 段の対応は work/evidence/prepare_screen/growup.md
 0x00104B54,line,V2-F014 MEDIUM: 村の成長(GrowUpHeap 30720)。全マスを Field_GrowUpClassifyTile で分類し、木の成長・花(sub_115608)・雑草・クローバー等。雑草: 経過日数(最大30)回、条例 [garden+0x621CF] bit4(きれいな村と推定)なら 10% で 1 本、なければ 2 本を空きマス(ctx+18744)へ Field_GrowUpSpawnWeed。クローバー: 日ごと 50%
 0x00104B54,repeatable,V2-F014 MEDIUM: 村の成長(GrowUpHeap 30720)。全マスを Field_GrowUpClassifyTile で分類し、木の成長・花(sub_115608)・雑草・クローバー等。雑草: 経過日数(最大30)回、条例 [garden+0x621CF] bit4(きれいな村と推定)なら 10% で 1 本、なければ 2 本を空きマス(ctx+18744)へ Field_GrowUpSpawnWeed。クローバー: 日ごと 50%
+0x00105AE2,line,item
 0x001063FC,line,V2-F014 MEDIUM: Save_RunDayChangeから呼ばれる成長処理の入口。経過日数>0で Field_GrowUp(『GrowUpHeap』)。イベント10で earth egg(0x2118)配置 sub_1060E8
 0x001063FC,repeatable,V2-F014 MEDIUM: Save_RunDayChangeから呼ばれる成長処理の入口。経過日数>0で Field_GrowUp(『GrowUpHeap』)。イベント10で earth egg(0x2118)配置 sub_1060E8
 0x00107630,func,"IDA-gpt-6-sol-F004: remove BBS post at index [0,15), shift subsequent occupied 0x1AC-byte records, zero final slot."
@@ -774,6 +775,7 @@ IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original 
 0x0019C57C,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 通常ポケットの壁紙使用でも0x5B39B4を先に検査し、0x2C5FA8でも再検査する。したがって家+0x4=0で他条件が同じなら通常使用も拒否する。現在セーブの通常時の実測は未取得。
 0x0019C8A0,func,"IDA-gpt-6-F013 / MEDIUM: PMF action15 corresponds to SYS_2D_UI index12='にがす' or55='すてる', not eating. Handles fish/sea/bug categories36/38/39/40 release via native actor routines, clears selected slot, refreshes icon and exits."
 0x0019CB74,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Pocket control at+41392 source/target indices; original letter button click19 normally opens letters, drag action17 handles attachment. Owned trash registers a private index19 target and intercepts click/drop before native letter path, uses29B364 cleanup. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
+0x0019CC90,line,self
 0x0019CDC4,repeatable,"Vapecord plugin ADDRESSES: HOVERED_ITEM_NAME
 他地域: USA=0019CE64  EUR=0019CE84
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -886,6 +888,7 @@ IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent calle
 0x001B1720,line,"IDA-opus-5.5-F001 MEDIUM: 建物の足元テンプレート（Strc/data/<名>.bin）を返す。16x16 マス x 10 B、基点 (行7,列7) = 建物の (x,y)。byte 8 = フィールド属性コード。建設中の予定地だけ別テンプレート。"
 0x001B1720,repeatable,"[ACNL-F0803] MEDIUM static. Building_GetFootprintはR0=x、R1=y、R2=建物IDを受け、足元テンプレートの先頭または0をR0に返す。
 IDA-opus-5.5-F001 MEDIUM: 建物の足元テンプレート（Strc/data/<名>.bin）を返す。16x16 マス x 10 B、基点 (行7,列7) = 建物の (x,y)。byte 8 = フィールド属性コード。建設中の予定地だけ別テンプレート。"
+0x001B2804,line,arg1
 0x001B7090,func,V2-F024: 下画面パスは **Render_DrawScene0/1 を呼ばない**（2D レイアウトだけ）。よって Scene_SubmitNode で積んだ 3D ノードは上画面（左目 1024・右目 1040）にだけ出る
 0x001B7090,line,F-253 HIGH: ★下画面の描画パス。display=0x401、投影 320x240、レイアウトリストは mgr+0x10。関数テーブル 0x8E5854 に登録され、0x8E5858=Frame_DrawPass1024 / 0x8E585C=Frame_DrawPass1040 と並ぶ。実測の実行順は 0x400 → 0x410 → 0x401。
 0x001B7090,repeatable,F-253 HIGH: ★下画面の描画パス。display=0x401、投影 320x240、レイアウトリストは mgr+0x10。関数テーブル 0x8E5854 に登録され、0x8E5858=Frame_DrawPass1024 / 0x8E585C=Frame_DrawPass1040 と並ぶ。実測の実行順は 0x400 → 0x410 → 0x401。
@@ -920,6 +923,7 @@ IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture;
 0x001C3274,func,"IDA-gpt-6-F009 / GPT-6 additional timing/memory fix (2026-10-12, MEDIUM): BsMenuChest_LeaveEnter. Original ARM + RTTI/caller/state-table corroboration. Native child outer exit uses996; pocket exit uses active animation pointer1988 and native unbind/idle. Parent leave waits both before Actor_RequestDestroy. DragControl finish retains selection in hand mode but clears decided and returns native wait. Hand/touch repeat uses counters216/threshold220 (11 then3). Owned search accelerates only exit/page animations and completes parent page wait same Calc. Source ERROR2/STAGE1 = 5MiB engine allocation failure; free search metadata/capacity before reopening. Evidence docs/topics/closet_followup_design.md and work/evidence/gohan_closet_followup/static_timing.json; new hardware behavior unverified."
 0x001C32F4,func,"IDA-gpt-6-F006 (MEDIUM; original ARM/caller/RTTI/data-table corroboration; hardware unverified, 2026-10-12): Native monitor: slot names/actions, tab/page control dispatch, drag two-index swap/stack then SetItemAtUiIndex for both sides, context choice, close button. Indices0..15 are pocket,16..21 controls,22..31 cabinet items for normal setup. Query display should retain these native transfers; independent cheat acquisition is unnecessary.
 IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 original ARM: source index71A288, target71A23C; copies both items into local4byte values then stack/merge/swap and writes both endpoints. Immutable storage ignores writeback, preserving repeated source. Pocket-to-pocket retains native swap/stack. Own pocket->storage discards source. Original DB contains inherited NOP analysis patches; tests use original code.bin. Evidence: docs/topics/closet_direct_design.md; work/evidence/gohan_closet_direct/{static,original_assembly,layout_input}.json. New behavior hardware-unverified."
+0x001C34F8,line,this
 0x001C38A0,func,"IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): Parent waits child idle267878, completes drag-control decided action29BAB4, then returns1C32F4. Owned immediate page hook leaves child idle so no animation wait. Native foreign lists retain original. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
 0x001C39F4,func,"IDA-gpt-6-F008 LOW complete item action: Uses selected index/find-slot, derives a new item and writes selected/other endpoint then returns native WaitInput. Quantity/item-category helpers and runtime PMF action index not fully identified. Retain name/ABI, next audit949848 initialization + SYS_2D_UI messages and4DD78C/4DD7EC before semantic rename."
 0x001C3B80,func,"IDA-gpt-6-F006 (MEDIUM; original ARM/caller/RTTI/data-table corroboration; hardware unverified, 2026-10-12): Draw-register slot12 submits ItemSelectNameWindow, ItemDragWindow, Cabinet (slot7), controls/context UI. Cabinet base_layout+624 registers for display1 and contains slot_layout+2672."
