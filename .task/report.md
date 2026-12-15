@@ -45,3 +45,46 @@ DONE_WITH_CONCERNS
 
 ## 訂正の提案
 - 旧版の g_MenuOpenState の解釈「1＝失敗、2＝閉じる途中」は、F0757 の「1＝待機、2＝開く要求」と合いません。派生の移植で旧版の解釈を使っていれば、F0757 に合わせて直す方がよいです。
+
+---
+
+## 続きの実行の報告（2026-12-15T17:50:19+09:00）
+
+DONE
+
+## 未確認点
+- ChangeListBase_WaitInput を動かしている関数は見つけていません。this が棚の先頭だという点は有力ですが、まだ確定していません（記録 F0814 の未確認点に書きました）。名前の「WaitInput」が中身と合っていない可能性もあります。
+- DragIconControl の後ろ 16 B と、ItemDragWindow の unknown の欄の意味は分かっていません。
+- 実機ではまだ確かめていません。今回の直しはすべて静的解析だけによるものです。
+
+## 迷った判断
+- 戻り値を void にしたのは BsMenuChest_WaitPageOrTab 0x1C38A0 だけです。ExitUpdate は 1 を返すことに意味があるので int のままにしました。検証で void と言われていない関数も int のままです。
+- BsMenuTab_* の 3 つは、IDB では元から `void (void *self)` で揃っていたので触っていません。self と tab が混ざっているのは、この 3 つ以外の既存の BsMenuTab_* だと思われます。
+- 棚の +16208（+0x3F50）は、型では 4 個の配列のままにして、記録に注記を書くだけにしました。実際には「3 個の配列（sub_301C7C で 304 B×3）＋+0x42E0 の単体 1 個」です。
+- 0x267878 の既存のコメント（IDA-gpt-6-F009）は他人のものなので触らず、記録 F0814 にだけ書きました。
+- 記録 F0814 は今回の課題で自分が作ったものなので、新しい記録を作らずに直接直しました。
+
+## 依頼の範囲外の変更
+なし。
+
+## 使ったゲームの事実
+- **0x139FF4 Heap_AllocDefault**（確度 MEDIUM）
+  - 入口で入れる R3=0 は、R0 を 0（heap=NULL）にするための一時値です。
+  - 飛び先の loc_1328D8 で、0x132928 の `LDR R3,[R1,#0x18]; BX R3` が R3 を上書きします。そのため vtbl+0x18 は (heap, size, align) の 3 つの引数で呼ばれます。
+  - Heap_Alloc 0x2FD0CC が入れる R3=1 も、同じように使われずに捨てられます。
+  - 根拠は 0x1328D8〜0x132928 の命令列と、途中で呼ぶ sub_3046A0・sub_139AA8・sub_136468 が R3 を読まないことです。
+- **LoadStep から呼ばれる 3 か所**（MEDIUM）
+  - 0x1C3C04 と 0x1C3C28 の後は ChangeStockItem_Ctor です。
+  - 0x1C3CA4（状態 0x89）の後は ChangeStockWarehouse_Ctor 0x31C128 です。
+- **0x2FB900 Save_GetCurrentPlayer**（MEDIUM）
+  - SaveIo_DbgIsWholeIo89A60() が 0 なら [0xAA914C] を返し、そうでなければ NULL を返します。
+- **タンス AcnlBsMenuChestPrefixF006 の +0x84B8**（MEDIUM）
+  - 単体の DragIconControl なので、`drag_control` に改名しました。大きさは 38708 のままです。
+- **棚の +0x3F50**（MEDIUM）
+  - sub_301C7C(PartsDragIconNode_Ctor 0x2D0660, 304, 3) による 3 個の配列と、+0x42E0 の単体 1 個でできています。
+
+## 訂正の提案
+検証の 7 にあった既存の点のうち、依頼で「触らない」とされた 3 つは、別の課題で直すことを提案します。
+- DragIconControl_Ctor の型
+- AcnlDragControlPrefixF010 の state_calc / adjust の欄の型
+- 基底クラスの実名（ButtonActionControl）を当てること

@@ -255,7 +255,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x001C3214,88,BsMenuChest_WaitLeave,int __fastcall(AcnlBsMenuChestPrefixF006 *self),,legacy-idb,,
 0x001C3274,108,BsMenuChest_LeaveEnter,,,legacy-idb,,
 0x001C32F4,1324,BsMenuChest_WaitInput,int __fastcall(AcnlBsMenuChestPrefixF006 *self),,legacy-idb,,
-0x001C38A0,128,BsMenuChest_WaitPageOrTab,int __fastcall(AcnlBsMenuChestPrefixF006 *self),,legacy-idb,,
+0x001C38A0,128,BsMenuChest_WaitPageOrTab,void __fastcall(AcnlBsMenuChestPrefixF006 *self),,legacy-idb,,
 0x001C39F4,384,,,,legacy-idb,,
 0x001C3B80,76,BsMenuChest_RegisterLayouts,int __fastcall(AcnlBsMenuChestPrefixF006 *self),,legacy-idb,,
 0x001C3BCC,860,BsMenuChest_LoadStep,"int __fastcall(AcnlBsMenuChestPrefixF006 *self, void *allocator)",,legacy-idb,,

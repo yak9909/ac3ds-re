@@ -495,7 +495,7 @@ struct AcnlBsMenuChestPrefixF006
   unsigned int state_count;
   void *cabinet;
   ItemDragWindow item_drag_window;
-  DragIconControl drag_controls;
+  DragIconControl drag_control;
   unsigned __int8 choice_window[3172];
   unsigned __int8 item_name_window[1264];
   int hovered_index;
