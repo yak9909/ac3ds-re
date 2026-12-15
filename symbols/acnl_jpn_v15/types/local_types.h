@@ -60,6 +60,7 @@ struct DebuggerBreakExceptionEvent;
 struct DigRecord;
 struct DmaConfig;
 struct DmaDeviceConfig;
+struct DragIconControl;
 struct DropData;
 struct ERRF_ExceptionData;
 struct ERRF_ExceptionInfo;
@@ -85,6 +86,7 @@ struct IslandRuntimeBuilding;
 struct IslandRuntimeData;
 struct IslandRuntimeItem;
 struct ItemCategoryRangeEntry;
+struct ItemDragWindow;
 struct ItemID;
 struct ItemParamRecord;
 struct ItemSelectNameWindow;
@@ -306,120 +308,6 @@ enum __bitmask ACNL_TransferType
   ACNL_TRANSFER_TOWN = 0xC,
 };
 
-// type: AcnlBsMenuChestPrefixF006
-#pragma pack(push, 2)
-struct AcnlBsMenuChestPrefixF006
-{
-  void *vtable;
-  unsigned __int8 unknown_4[4];
-  unsigned int menu_id;
-  unsigned __int8 unknown_12[28];
-  void *state_vtable;
-  const char *state_name;
-  unsigned __int8 state_active;
-  unsigned __int8 unknown_49[3];
-  void *state_calc;
-  int state_adjust;
-  unsigned int state_frames;
-  unsigned __int8 state_changed;
-  unsigned __int8 unknown_65[3];
-  void *state_table;
-  unsigned int state_count;
-  void *cabinet;
-  unsigned __int8 item_drag_window[33896];
-  unsigned __int8 drag_controls[280];
-  unsigned __int8 choice_window[3172];
-  unsigned __int8 item_name_window[1264];
-  int hovered_index;
-  int named_index;
-  unsigned __int8 input_locked;
-  unsigned __int8 unknown_38701[3];
-  unsigned int build_step;
-};
-#pragma pack(pop)
-
-// type: AcnlButtonNodeSetupF011
-#pragma pack(push, 2)
-struct AcnlButtonNodeSetupF011
-{
-  void *hit_pane;
-  void *animation_group;
-  unsigned int unknown8;
-  unsigned int unknown12;
-  unsigned int shortcut;
-  unsigned int index;
-  unsigned int flags;
-};
-#pragma pack(pop)
-
-// type: AcnlCatalogSoundId_F015
-enum AcnlCatalogSoundId_F015
-{
-  ACNL_SE_SYS_BOOK_ICON_SELECTED_F015 = 0x1000413,
-  ACNL_SE_SYS_CTLG_TOP_BTN_SELECTED_F015 = 0x100046C,
-};
-
-// type: AcnlChangeStockItemPrefixF006
-#pragma pack(push, 2)
-struct AcnlChangeStockItemPrefixF006
-{
-  void *vtable;
-  unsigned __int8 unknown_4[32];
-  const char *base_layout_name;
-  unsigned __int8 arc_reader[584];
-  unsigned __int8 base_layout[332];
-  unsigned __int8 in_anim[40];
-  unsigned __int8 out_anim[40];
-  unsigned __int8 base_controls[1584];
-  unsigned int base_build_step;
-  void *state_vtable;
-  const char *state_name;
-  unsigned __int8 state_active;
-  unsigned __int8 unknown_2633[3];
-  void *state_calc;
-  int state_adjust;
-  unsigned int state_frames;
-  unsigned __int8 state_changed;
-  unsigned __int8 unknown_2649[3];
-  void *state_table;
-  unsigned int state_count;
-  const char *slot_layout_name;
-  const char **tab_groups;
-  const char *slot_position_name;
-  unsigned __int8 slot_layout[332];
-  unsigned __int8 animations[360];
-  void *active_scroll_anim;
-  unsigned __int8 unknown_3368[8];
-  void *slot_root_pane;
-  unsigned __int8 tab_and_page_nodes[1824];
-  unsigned __int8 tab_controls[320];
-  unsigned __int8 page_controls[320];
-  unsigned __int8 total_page_text[196];
-  unsigned __int8 current_page_text[196];
-  unsigned int current_tab;
-  unsigned int page_by_tab[4];
-  unsigned int page_count;
-  unsigned int controls_index_base;
-  unsigned int page_sound;
-  unsigned int chosen_control;
-  unsigned __int8 tabs_enabled;
-  unsigned __int8 unknown_6273[3];
-  unsigned int build_step;
-  unsigned __int8 item_widgets[8760];
-  unsigned __int8 item_cursor[480];
-  unsigned __int8 setup_done;
-  unsigned __int8 unknown_15521[3];
-  unsigned int item_index_base;
-};
-#pragma pack(pop)
-
-// type: AcnlClosetMenuIdF006
-enum AcnlClosetMenuIdF006
-{
-  AcnlClosetMenu_Normal_F006 = 0x3D,
-  AcnlClosetMenu_Warehouse_F006 = 0x89,
-};
-
 // type: AcnlMenuScreenNodeF006
 #pragma pack(push, 2)
 struct AcnlMenuScreenNodeF006
@@ -518,6 +406,196 @@ struct AcnlDragControlPrefixF010
   AcnlPartsDragNodeF010 *target;
 };
 #pragma pack(pop)
+
+// type: NwLytAnimTransform
+struct NwLytAnimTransform;
+
+// type: UiAnim
+#pragma pack(push, 4)
+/// [ACNL-F0767] MEDIUM: object size 40 B. Unverified fields remain unk_. Pointers to undefined object/array element types remain void *.
+struct UiAnim
+{
+  void *vptr;
+  float total_frames;
+  float cur_time;
+  float prev_time;
+  float rate;
+  unsigned __int8 flags;
+  unsigned __int8 unk_15[3];
+  NwLytAnimTransform *transform;
+  unsigned __int8 bound;
+  unsigned __int8 unk_1D[1];
+  unsigned __int16 content_count;
+  void *content_work;
+  unsigned __int8 unk_24[4];
+};
+#pragma pack(pop)
+
+// type: ItemDragWindow
+#pragma pack(push, 2)
+/// [ACNL-F0814] MEDIUM: object size 33896 B (BsMenuChest_Ctor places DragIconControl at +80+33896). Layout from ctor 0x270110. State machine at +0 (calc +12, adjust +16; ItemDragWindow_ExitUpdate switches it via sub_817478). Node arrays are byte arrays: ItemDragIconNode 876 B x16 at +2192, PartsDragIconNode 304 B x4 at +16208, sub_3279B0 node 916 B x16 at +17424; each node's +301 is the disabled byte written by ItemIconWidget_SetDisabled.
+struct ItemDragWindow
+{
+  void *vtable;
+  const char *state_name;
+  unsigned __int8 state_active;
+  unsigned __int8 unknown_9[3];
+  void *state_calc;
+  int state_adjust;
+  unsigned int state_frames;
+  unsigned __int8 state_changed;
+  unsigned __int8 unknown_25[3];
+  void *state_table;
+  unsigned int state_count;
+  unsigned __int8 layout[332];
+  unsigned __int8 layout_2[332];
+  unsigned __int8 arc_readers[1168];
+  UiAnim anims_a[3];
+  UiAnim *active_anim;
+  UiAnim anims_b[5];
+  unsigned __int8 item_nodes[14016];
+  unsigned __int8 parts_nodes[1216];
+  unsigned __int8 variant_nodes[14656];
+  unsigned __int8 unknown_32080[1440];
+  DragIconControl drag_control;
+  unsigned __int8 unknown_33800[41];
+  unsigned __int8 use_variant_nodes;
+  unsigned __int8 unknown_33842[54];
+};
+#pragma pack(pop)
+
+// type: DragIconControl
+#pragma pack(push, 2)
+/// [ACNL-F0814] MEDIUM: object size 280 B (BsMenuChest_Ctor and ItemDragWindow ctor 0x270110 place the next member 280 B after DragIconControl_Ctor 0x29BC78). First 264 B are AcnlDragControlPrefixF010; the last 16 B are unknown.
+struct DragIconControl
+{
+  AcnlDragControlPrefixF010 base;
+  unsigned __int8 unknown_264[16];
+};
+#pragma pack(pop)
+
+// type: AcnlBsMenuChestPrefixF006
+#pragma pack(push, 2)
+struct AcnlBsMenuChestPrefixF006
+{
+  void *vtable;
+  unsigned __int8 unknown_4[4];
+  unsigned int menu_id;
+  unsigned __int8 unknown_12[28];
+  void *state_vtable;
+  const char *state_name;
+  unsigned __int8 state_active;
+  unsigned __int8 unknown_49[3];
+  void *state_calc;
+  int state_adjust;
+  unsigned int state_frames;
+  unsigned __int8 state_changed;
+  unsigned __int8 unknown_65[3];
+  void *state_table;
+  unsigned int state_count;
+  void *cabinet;
+  ItemDragWindow item_drag_window;
+  DragIconControl drag_controls;
+  unsigned __int8 choice_window[3172];
+  unsigned __int8 item_name_window[1264];
+  int hovered_index;
+  int named_index;
+  unsigned __int8 input_locked;
+  unsigned __int8 unknown_38701[3];
+  unsigned int build_step;
+};
+#pragma pack(pop)
+
+// type: AcnlButtonNodeSetupF011
+#pragma pack(push, 2)
+struct AcnlButtonNodeSetupF011
+{
+  void *hit_pane;
+  void *animation_group;
+  unsigned int unknown8;
+  unsigned int unknown12;
+  unsigned int shortcut;
+  unsigned int index;
+  unsigned int flags;
+};
+#pragma pack(pop)
+
+// type: AcnlCatalogSoundId_F015
+enum AcnlCatalogSoundId_F015
+{
+  ACNL_SE_SYS_BOOK_ICON_SELECTED_F015 = 0x1000413,
+  ACNL_SE_SYS_CTLG_TOP_BTN_SELECTED_F015 = 0x100046C,
+};
+
+// type: AcnlChangeStockItemPrefixF006
+#pragma pack(push, 2)
+struct AcnlChangeStockItemPrefixF006
+{
+  void *vtable;
+  const char *base_state_name;
+  unsigned __int8 base_state_active;
+  unsigned __int8 unknown_9[3];
+  void *base_state_calc;
+  int base_state_adjust;
+  unsigned int base_state_frames;
+  unsigned __int8 base_state_changed;
+  unsigned __int8 unknown_25[3];
+  void *base_state_table;
+  unsigned int base_state_count;
+  const char *base_layout_name;
+  unsigned __int8 arc_reader[584];
+  unsigned __int8 base_layout[332];
+  unsigned __int8 in_anim[40];
+  unsigned __int8 out_anim[40];
+  unsigned __int8 base_controls[1584];
+  unsigned int base_build_step;
+  void *state_vtable;
+  const char *state_name;
+  unsigned __int8 state_active;
+  unsigned __int8 unknown_2633[3];
+  void *state_calc;
+  int state_adjust;
+  unsigned int state_frames;
+  unsigned __int8 state_changed;
+  unsigned __int8 unknown_2649[3];
+  void *state_table;
+  unsigned int state_count;
+  const char *slot_layout_name;
+  const char **tab_groups;
+  const char *slot_position_name;
+  unsigned __int8 slot_layout[332];
+  unsigned __int8 animations[360];
+  void *active_scroll_anim;
+  unsigned __int8 unknown_3368[8];
+  void *slot_root_pane;
+  unsigned __int8 tab_and_page_nodes[1824];
+  unsigned __int8 tab_controls[320];
+  unsigned __int8 page_controls[320];
+  unsigned __int8 total_page_text[196];
+  unsigned __int8 current_page_text[196];
+  unsigned int current_tab;
+  unsigned int page_by_tab[4];
+  unsigned int page_count;
+  unsigned int controls_index_base;
+  unsigned int page_sound;
+  unsigned int chosen_control;
+  unsigned __int8 tabs_enabled;
+  unsigned __int8 unknown_6273[3];
+  unsigned int build_step;
+  unsigned __int8 item_widgets[8760];
+  unsigned __int8 item_cursor[480];
+  unsigned __int8 setup_done;
+  unsigned __int8 unknown_15521[3];
+  unsigned int item_index_base;
+};
+#pragma pack(pop)
+
+// type: AcnlClosetMenuIdF006
+enum AcnlClosetMenuIdF006
+{
+  AcnlClosetMenu_Normal_F006 = 0x3D,
+  AcnlClosetMenu_Warehouse_F006 = 0x89,
+};
 
 // type: AcnlDragEndpointsF008
 #pragma pack(push, 2)
@@ -1332,9 +1410,6 @@ struct NwLytAnimationLinkList
 };
 #pragma pack(pop)
 
-// type: NwLytAnimTransform
-struct NwLytAnimTransform;
-
 // type: NwLytAnimationLink
 #pragma pack(push, 1)
 /// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Sentinel stores only the first 8 bytes; real links are 0x10 bytes.
@@ -1707,27 +1782,6 @@ struct SsysMaLayoutNode
   unsigned __int8 unk_122[18];
   unsigned int display;
   unsigned __int8 unk_138[20];
-};
-#pragma pack(pop)
-
-// type: UiAnim
-#pragma pack(push, 4)
-/// [ACNL-F0767] MEDIUM: object size 40 B. Unverified fields remain unk_. Pointers to undefined object/array element types remain void *.
-struct UiAnim
-{
-  void *vptr;
-  float total_frames;
-  float cur_time;
-  float prev_time;
-  float rate;
-  unsigned __int8 flags;
-  unsigned __int8 unk_15[3];
-  NwLytAnimTransform *transform;
-  unsigned __int8 bound;
-  unsigned __int8 unk_1D[1];
-  unsigned __int16 content_count;
-  void *content_work;
-  unsigned __int8 unk_24[4];
 };
 #pragma pack(pop)
 

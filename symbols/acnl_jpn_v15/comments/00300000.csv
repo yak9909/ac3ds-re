@@ -205,6 +205,8 @@ V2-F025 訂正（HIGH）: FileRes 部分は **holder+28**（a1+7 語）。した
 0x0032C234,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 現在外観種別+0x4=0、予定+0xDへ同じ外観を書き初期化。0x24E098から呼ばれ、部屋の壁紙/床初期化も続く。0x32C1ECの同内容の別入口と命令列照合。
 0x0033E4A4,line,[ACNL-F0810] MEDIUM: ButtonActionControl_Ctor のあとで vtbl ButtonActionControlChoice を置き [228]/[229] を 0
 0x0033E4A4,repeatable,[ACNL-F0810] MEDIUM: ButtonActionControl_Ctor のあとで vtbl ButtonActionControlChoice を置き [228]/[229] を 0
+0x0033F43C,line,item
+0x0033F514,line,item
 0x00342440,line,layout
 0x00342470,line,layout
 0x0034F8C8,func,"[IDA-gpt-6-F001 MEDIUM] Reads 4 bytes of system configuration block 0xB0000 and returns its high byte as country ID. Corroboration: JOKER OnlineIsland.cpp patches return site 0x34F8F8 with JP/GB/KR/FR/US IDs; index/stride and code bytes of 0x96EBC8 map those to matching ISO strings. Caller 0x604BC4 also uses this for news URLs, so the patch is not exclusive to island selection. Original cheat build and runtime destination unverified."

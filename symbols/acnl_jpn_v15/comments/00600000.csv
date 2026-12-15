@@ -788,6 +788,7 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T010 actual user hardware showed ch
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x006FBEB0,line,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ローカルItemを壁掛け→通常品番（147→6/148→7/49→47）に正規化するcaller。元入力を直接書き換えない。この上位処理の全用途は今回未確定のため推測renameしない。
 0x006FBFEC,line,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ローカルItemを壁掛け→通常品番（147→6/148→7/49→47）に正規化するcaller。元入力を直接書き換えない。この上位処理の全用途は今回未確定のため推測renameしない。
+0x006FE998,line,item
 0x006FEA04,line,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ローカルItemを壁掛け→通常品番（147→6/148→7/49→47）に正規化するcaller。元入力を直接書き換えない。この上位処理の全用途は今回未確定のため推測renameしない。
 0x006FEA6C,line,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ローカルItemを壁掛け→通常品番（147→6/148→7/49→47）に正規化するcaller。元入力を直接書き換えない。この上位処理の全用途は今回未確定のため推測renameしない。
 0x006FEAD4,line,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ローカルItemを壁掛け→通常品番（147→6/148→7/49→47）に正規化するcaller。元入力を直接書き換えない。この上位処理の全用途は今回未確定のため推測renameしない。

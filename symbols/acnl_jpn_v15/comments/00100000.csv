@@ -443,8 +443,8 @@ IDA-gpt-6.1-sol-F008 / T022 fix5 / 2026-10-08。根拠 work/codex/out/t022_catal
 0x0013917C,line,F-356: tick -> ns 変換のうえ SVC 0x0A (svcSleepThread) を呼ぶ
 0x0013917C,repeatable,F-356: tick -> ns 変換のうえ SVC 0x0A (svcSleepThread) を呼ぶ
 0x00139750,func,"IDA-gpt-6-F006 / GPT-6, MEDIUM (2026-10-12): SeadList_Contains. Native ARM independently checked against original code.bin; caller/RTTI/data accesses corroborate the contract.  Hardware unverified; no LOW rename."
-0x00139FF4,line,"[ACNL-F0812] LOW: thunk (JUMPOUT) to 0x1328D8; callers use (size, heap) like (560,v1)/(16,v1)/(12,v1) -> likely allocator. Not named."
-0x00139FF4,repeatable,"[ACNL-F0812] LOW: thunk (JUMPOUT) to 0x1328D8; callers use (size, heap) like (560,v1)/(16,v1)/(12,v1) -> likely allocator. Not named."
+0x00139FF4,line,"[ACNL-F0814] MEDIUM: Heap_AllocDefault. MOV R3,#0; MOV R1,R0(size); MOV R2,#4; MOV R0,R3(heap=NULL); B 0x1328D8. Allocates size bytes, alignment 4, from the current heap (heap NULL -> sub_3046A0). R3 (4th arg of heap vtbl+0x18) meaning unverified. Heap_Alloc 0x2FD0CC is the same shape with R3=1. BsMenuChest_LoadStep calls it with 0x3CA8 (=sizeof AcnlChangeStockItemPrefixF006) before ChangeStockItem_Ctor."
+0x00139FF4,repeatable,"[ACNL-F0814] MEDIUM: Heap_AllocDefault. MOV R3,#0; MOV R1,R0(size); MOV R2,#4; MOV R0,R3(heap=NULL); B 0x1328D8. Allocates size bytes, alignment 4, from the current heap (heap NULL -> sub_3046A0). R3 (4th arg of heap vtbl+0x18) meaning unverified. Heap_Alloc 0x2FD0CC is the same shape with R3=1. BsMenuChest_LoadStep calls it with 0x3CA8 (=sizeof AcnlChangeStockItemPrefixF006) before ChangeStockItem_Ctor."
 0x0013B6A4,line,"★GSPGPU_FlushDataCache(processHandle, addr, size) — IPC ヘッダ 0x00080082 (F-94)。
 ★**GPU に渡すバッファはこれでフラッシュしてから提出する。**
 自前でコマンド列やテクスチャを作る場合も必須。
@@ -592,6 +592,7 @@ a4=1(壊れる) なら効果音 0x1000639、0 なら 0x100063A。
 0x001703A8,repeatable,"踏んだ/掘ったときの音とパーティクル。Item_GetId(a1)-159 < 89 のときだけ動く。
 a4=1(壊れる) なら効果音 0x1000639、0 なら 0x100063A。
 パーティクルは g_PlantEffectTable[id-159]、壊れた時は [id-159+89]。"
+0x0017E6A0,line,item
 0x00183248,repeatable,"Vapecord plugin ADDRESSES: DROP_INVALID_CHECK
 他地域: USA=001832D8  EUR=001832F8
 （プラグイン作者のラベル。検証済みの識別ではない）"

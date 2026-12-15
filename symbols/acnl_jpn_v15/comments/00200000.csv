@@ -635,6 +635,8 @@ R0 = dst / R1 = src / R2 = size。先頭で CMP R2,#3 / ANDS R12,R0,#3 と
 0x002FB3A4,repeatable,"Vapecord plugin ADDRESSES: GETDATEDATA
 他地域: USA=002FB394  EUR=002FB41C  KOR=002FB3B0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x002FB900,line,[ACNL-F0814] MEDIUM: returns [0xAA914C] (local player save); same pointer as the local branch of Save_GetPlayerByOnlineSlot (ACNL-F0746).
+0x002FB900,repeatable,[ACNL-F0814] MEDIUM: returns [0xAA914C] (local player save); same pointer as the local branch of Save_GetPlayerByOnlineSlot (ACNL-F0746).
 0x002FB920,line,"Vapecord plugin ADDRESSES: PLAYER_1_PPOFFSET; legacy labels retained. IDA-gpt-6-F001: checked ARM branches map save IDs 0..3 through garden resident records, IDs 4..7 to g_PlayerSaveCacheById4To7[ID-4], stride 0xA480; save IO busy/invalid IDs return NULL. Original ARM ACNL_Player type independently matches stride. See work/evidence/cheat_semantics/player_save_banks_asm.json and save_layout.json."
 0x002FB920,repeatable,"Vapecord plugin ADDRESSES: PLAYER_1_PPOFFSET
 他地域: USA=002FBA60  EUR=002FBAE8  KOR=002FB8F8
@@ -759,3 +761,4 @@ mapmgr は Field_GetMapManager() で取得する"
 0x002FF9CC,repeatable,"Vapecord plugin ADDRESSES: CALCBITFIELD
 他地域: USA=002FF76C  EUR=002FF7F4  KOR=002FFA18
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x002FFD7E,line,item
