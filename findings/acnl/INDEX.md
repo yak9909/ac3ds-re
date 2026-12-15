@@ -816,3 +816,4 @@
 | ACNL-F0811 | アイテムのモデルの引き方で使う判定 4 つ（家具の旗 0x3FFF、旗の区分 8、Item.bin の範囲、包み） | MEDIUM | S | active |  |  |
 | ACNL-F0812 | P6 の持ち物メニューと文字入力が呼ぶ番地の名前と型（BsMenuItem の状態機械・TextManager・画面の大域） | MEDIUM | S | active |  |  |
 | ACNL-F0813 | ItemMenu_Build の置く系の項目と「たべる」を出す分岐（0x19BFB0・0x19C150） | MEDIUM | S | active |  |  |
+| ACNL-F0814 | タンスの収納の画面: 確保の 0x139FF4、ItemDragWindow と DragIconControl の配置、棚の状態の欄 | MEDIUM | S | active |  |  |
