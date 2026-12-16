@@ -433,11 +433,13 @@ address,size,name,type,confidence,source,refs
 0x00905A38,4,_ZTVSt8messagesIcE,,,legacy-idb,
 0x00905A80,4,_ZTVSt9exception,,,legacy-idb,
 0x0093ECC8,4,kDefaultTagProcessorsInitializerOffset,const int,MEDIUM,analysis,ACNL-F0719
+0x00947080,4,g_SoundMgr,SoundMgr *,,analysis,ACNL-F0816
 0x00947E0C,1,vc_USER_WHO_WANTS_TO_LEAVE,,,legacy-idb,
 0x00947EB8,4,g_AcPlayerMovementProbeOffsetsInitGuard,unsigned __int32,,legacy-idb,
 0x00947F34,2,vc_SP7,,,legacy-idb,
 0x00947FE8,4,g_ActorSpawnPos,,,legacy-idb,
 0x00947FEC,4,g_ActorSpawnRot,,,legacy-idb,
+0x009483D8,4,g_ErrEulaMgr,applet_ErrEulaMgrPrefix *,,analysis,ACNL-F0815
 0x00948451,1,vc_LOADCHECK,,,legacy-idb,
 0x00948486,2,g_OpeningScreenId,unsigned __int16,,analysis,ACNL-F0812
 0x00948D84,4,vc_CHATPOINTER,,,legacy-idb,

@@ -20,6 +20,7 @@ address,kind,text
 0x009049B4,line,vtable for script::TalkRuby (RTTI 実測 F-49)。TalkSeq_Create が 2 つ作る。
 0x0093ECC8,repeatable,"[ACNL-F0719] MEDIUM/static: Relative offset 0xFFE5CA44; slot+signed offset=0x79B70C. Runtime_RunStaticInitializers visits this slot.
 "
+0x00947080,line,[ACNL-F0816] MEDIUM: SoundMgr の単一体（3556 B）へのポインタ。+3165 suspended が 0 でないと新しい音を鳴らさない。
 0x00947E0C,repeatable,"Vapecord plugin ADDRESSES: USER_WHO_WANTS_TO_LEAVE
 他地域: USA=0094EE0C  EUR=0094DE0C  KOR=00946E0C
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -27,6 +28,7 @@ address,kind,text
 0x00947F34,repeatable,"Vapecord plugin ADDRESSES: SP7
 他地域: USA=0094EF34  EUR=0094DF34  KOR=00946F34
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x009483D8,line,[ACNL-F0815] MEDIUM: applet::ErrEulaMgr の単一体へのポインタ。型は部分（4016 B は読んだ欄までの大きさ）。
 0x00948451,repeatable,"Vapecord plugin ADDRESSES: LOADCHECK
 他地域: USA=0094F451  EUR=0094E451  KOR=00947451
 （プラグイン作者のラベル。検証済みの識別ではない）"

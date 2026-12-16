@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 813 | 726 |
+| acnl | 819 | 732 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -15,19 +15,19 @@
 | scope | category | 件数 |
 |---|---|---|
 | acnl | _product | 215 |
-| acnl | actor | 24 |
+| acnl | actor | 25 |
 | acnl | field | 64 |
 | acnl | input | 17 |
-| acnl | item | 45 |
+| acnl | item | 46 |
 | acnl | misc | 2 |
 | acnl | network | 14 |
 | acnl | render | 145 |
 | acnl | save | 5 |
-| acnl | sound | 11 |
-| acnl | system | 60 |
+| acnl | sound | 12 |
+| acnl | system | 61 |
 | acnl | text | 65 |
 | acnl | time | 2 |
-| acnl | ui | 57 |
+| acnl | ui | 59 |
 | hhd | input | 1 |
 | hhd | item | 4 |
 | hhd | render | 2 |
@@ -1364,6 +1364,12 @@
 - ACNL-F0812 P6 の持ち物メニューと文字入力が呼ぶ番地の名前と型（BsMenuItem の状態機械・TextManager・画面の大域）
 - ACNL-F0813 ItemMenu_Build の置く系の項目と「たべる」を出す分岐（0x19BFB0・0x19C150）
 - ACNL-F0814 タンスの収納の画面: 確保の 0x139FF4、ItemDragWindow と DragIconControl の配置、棚の状態の欄
+- ACNL-F0815 ErrEulaMgr の単一体 0x9483D8 と、ゲームの入力を止めているかの判定 0x5CDAE4
+- ACNL-F0816 SoundMgr の単一体 0x947080 と、音を全部止めている旗 +3165
+- ACNL-F0817 0x1CBBA8 は InOutWindow の Layout を描画に登録する関数
+- ACNL-F0818 持ち物の画面の手紙の窓 LetterDragItemWindow と、BsMenuItem・ドラッグの部品の欄
+- ACNL-F0819 家具・部屋・カメラ・画面の 18 関数の prototype と、Room_TryPutFurnitureAt の引数と戻り値
+- ACNL-F0820 家具のアクターの +1892 の旗・vtable+144 と、室内カメラの欄の表
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1442,15 +1448,17 @@
 - acnl_jpn_v15 0x00193C3C: ACNL-F0781, ACNL-F0787, ACNL-F0788
 - acnl_jpn_v15 0x00199F44: ACNL-F0647, ACNL-F0770, ACNL-F0782
 - acnl_jpn_v15 0x00199F9C: ACNL-F0647, ACNL-F0770, ACNL-F0782
-- acnl_jpn_v15 0x0019AAC0: ACNL-F0647, ACNL-F0654, ACNL-F0770, ACNL-F0782
+- acnl_jpn_v15 0x0019AAC0: ACNL-F0647, ACNL-F0654, ACNL-F0770, ACNL-F0782, ACNL-F0819
 - acnl_jpn_v15 0x0019AB74: ACNL-F0647, ACNL-F0770
 - acnl_jpn_v15 0x0019AD30: ACNL-F0656, ACNL-F0679
 - acnl_jpn_v15 0x0019B7B0: ACNL-F0101, ACNL-F0812, ACNL-F0813
 - acnl_jpn_v15 0x0019BFB0: ACNL-F0101, ACNL-F0813
 - acnl_jpn_v15 0x0019C57C: ACNL-F0622, ACNL-F0631
 - acnl_jpn_v15 0x0019DF78: ACNL-F0622, ACNL-F0631
+- acnl_jpn_v15 0x0019F86C: ACNL-F0081, ACNL-F0818
 - acnl_jpn_v15 0x001A0000: ACNL-F0027, ACNL-F0414
 - acnl_jpn_v15 0x001A003C: ACNL-F0620, ACNL-F0623
+- acnl_jpn_v15 0x001A15B0: ACNL-F0516, ACNL-F0819
 - acnl_jpn_v15 0x001A5124: ACNL-F0516, ACNL-F0798
 - acnl_jpn_v15 0x001A5128: ACNL-F0516, ACNL-F0798
 - acnl_jpn_v15 0x001A7C1C: ACNL-F0516, ACNL-F0799
@@ -1509,9 +1517,10 @@
 - acnl_jpn_v15 0x002BA8B0: ACNL-F0480, ACNL-F0481
 - acnl_jpn_v15 0x002BABAC: ACNL-F0480, ACNL-F0810
 - acnl_jpn_v15 0x002BAFC0: ACNL-F0480, ACNL-F0810
-- acnl_jpn_v15 0x002C5FA8: ACNL-F0622, ACNL-F0631
-- acnl_jpn_v15 0x002D52D4: ACNL-F0622, ACNL-F0633
-- acnl_jpn_v15 0x002D5728: ACNL-F0622, ACNL-F0633
+- acnl_jpn_v15 0x002C5FA8: ACNL-F0622, ACNL-F0631, ACNL-F0819
+- acnl_jpn_v15 0x002C6CCC: ACNL-F0622, ACNL-F0819
+- acnl_jpn_v15 0x002D52D4: ACNL-F0622, ACNL-F0633, ACNL-F0819
+- acnl_jpn_v15 0x002D5728: ACNL-F0622, ACNL-F0633, ACNL-F0819
 - acnl_jpn_v15 0x002F62C8: ACNL-F0473, ACNL-F0766
 - acnl_jpn_v15 0x002F6B1C: ACNL-F0473, ACNL-F0778
 - acnl_jpn_v15 0x002F6C28: ACNL-F0473, ACNL-F0766
@@ -1529,12 +1538,14 @@
 - acnl_jpn_v15 0x002FCE5C: ACNL-F0085, ACNL-F0465
 - acnl_jpn_v15 0x002FEB60: ACNL-F0106, ACNL-F0592, ACNL-F0746
 - acnl_jpn_v15 0x002FEE38: ACNL-F0060, ACNL-F0092, ACNL-F0465
+- acnl_jpn_v15 0x002FF92C: ACNL-F0388, ACNL-F0819
 - acnl_jpn_v15 0x00307D08: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00308110: ACNL-F0387, ACNL-F0388
 - acnl_jpn_v15 0x00309F18: ACNL-F0388, ACNL-F0749
 - acnl_jpn_v15 0x0030B82C: ACNL-F0099, ACNL-F0100
 - acnl_jpn_v15 0x0030C994: ACNL-F0023, ACNL-F0749
 - acnl_jpn_v15 0x00313654: ACNL-F0810, ACNL-F0811
+- acnl_jpn_v15 0x00317090: ACNL-F0623, ACNL-F0819
 - acnl_jpn_v15 0x003170A4: ACNL-F0643, ACNL-F0644
 - acnl_jpn_v15 0x0031785C: ACNL-F0386, ACNL-F0444, ACNL-F0537
 - acnl_jpn_v15 0x00317920: ACNL-F0546, ACNL-F0557, ACNL-F0561, ACNL-F0613
@@ -1792,7 +1803,7 @@
 - acnl_jpn_v15 0x005A27C8: ACNL-F0225, ACNL-F0258, ACNL-F0260
 - acnl_jpn_v15 0x005A2894: ACNL-F0225, ACNL-F0258
 - acnl_jpn_v15 0x005B0000: ACNL-F0056, ACNL-F0057
-- acnl_jpn_v15 0x005B371C: ACNL-F0623, ACNL-F0625
+- acnl_jpn_v15 0x005B371C: ACNL-F0623, ACNL-F0625, ACNL-F0819
 - acnl_jpn_v15 0x005B39B4: ACNL-F0631, ACNL-F0632, ACNL-F0633
 - acnl_jpn_v15 0x005B3AC4: ACNL-F0438, ACNL-F0638
 - acnl_jpn_v15 0x005B464C: ACNL-F0023, ACNL-F0387, ACNL-F0388, ACNL-F0749
@@ -1862,7 +1873,7 @@
 - acnl_jpn_v15 0x00690FF8: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00690FFC: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00691AD4: ACNL-F0620, ACNL-F0623, ACNL-F0638
-- acnl_jpn_v15 0x006920CC: ACNL-F0438, ACNL-F0620, ACNL-F0623, ACNL-F0630, ACNL-F0631, ACNL-F0638
+- acnl_jpn_v15 0x006920CC: ACNL-F0438, ACNL-F0620, ACNL-F0623, ACNL-F0630, ACNL-F0631, ACNL-F0638, ACNL-F0819
 - acnl_jpn_v15 0x006A3AD8: ACNL-F0483, ACNL-F0562, ACNL-F0692
 - acnl_jpn_v15 0x006A53DC: ACNL-F0060, ACNL-F0092
 - acnl_jpn_v15 0x006A6364: ACNL-F0528, ACNL-F0559
@@ -1903,6 +1914,7 @@
 - acnl_jpn_v15 0x006D7194: ACNL-F0119, ACNL-F0647, ACNL-F0654, ACNL-F0770, ACNL-F0785, ACNL-F0805
 - acnl_jpn_v15 0x006DE198: ACNL-F0508, ACNL-F0527
 - acnl_jpn_v15 0x006E3A10: ACNL-F0128, ACNL-F0129
+- acnl_jpn_v15 0x006F8F24: ACNL-F0622, ACNL-F0819
 - acnl_jpn_v15 0x006FA828: ACNL-F0482, ACNL-F0567
 - acnl_jpn_v15 0x006FA8A8: ACNL-F0429, ACNL-F0567
 - acnl_jpn_v15 0x0071C338: ACNL-F0470, ACNL-F0810
@@ -1924,11 +1936,13 @@
 - acnl_jpn_v15 0x00743888: ACNL-F0328, ACNL-F0329
 - acnl_jpn_v15 0x007438B4: ACNL-F0168, ACNL-F0169, ACNL-F0171, ACNL-F0318, ACNL-F0322, ACNL-F0329, ACNL-F0338, ACNL-F0363, ACNL-F0711, ACNL-F0717, ACNL-F0729, ACNL-F0733
 - acnl_jpn_v15 0x00743A4C: ACNL-F0168, ACNL-F0329
+- acnl_jpn_v15 0x007449D4: ACNL-F0623, ACNL-F0819
 - acnl_jpn_v15 0x00745CA0: ACNL-F0142, ACNL-F0146, ACNL-F0150
 - acnl_jpn_v15 0x007461D0: ACNL-F0488, ACNL-F0751
 - acnl_jpn_v15 0x0074D744: ACNL-F0333, ACNL-F0450, ACNL-F0524, ACNL-F0534, ACNL-F0544, ACNL-F0713, ACNL-F0766
 - acnl_jpn_v15 0x0074D8B0: ACNL-F0333, ACNL-F0444, ACNL-F0457, ACNL-F0632, ACNL-F0766
 - acnl_jpn_v15 0x0074DB48: ACNL-F0632, ACNL-F0713
+- acnl_jpn_v15 0x00751220: ACNL-F0633, ACNL-F0819
 - acnl_jpn_v15 0x0075CAB4: ACNL-F0548, ACNL-F0552
 - acnl_jpn_v15 0x0076BE04: ACNL-F0810, ACNL-F0811
 - acnl_jpn_v15 0x0079B70C: ACNL-F0711, ACNL-F0719
@@ -2106,13 +2120,13 @@
 ## 10件を超えた未消化カテゴリ
 
 - acnl/_product: 215件
-- acnl/actor: 24件
+- acnl/actor: 25件
 - acnl/field: 64件
 - acnl/input: 17件
-- acnl/item: 45件
+- acnl/item: 46件
 - acnl/network: 14件
 - acnl/render: 145件
-- acnl/sound: 11件
-- acnl/system: 60件
+- acnl/sound: 12件
+- acnl/system: 61件
 - acnl/text: 65件
-- acnl/ui: 57件
+- acnl/ui: 59件

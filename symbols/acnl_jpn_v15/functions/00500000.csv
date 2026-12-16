@@ -275,7 +275,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x005B34A8,32,Room_CommitNextId,,,legacy-idb,,
 0x005B351C,28,vc_ROOMNAME,,,legacy-idb,,
 0x005B3540,12,vc_GETNEXTROOM,,,legacy-idb,,
-0x005B371C,40,Room_GetFurnitureActorCapacity,,,legacy-idb,,
+0x005B371C,40,Room_GetFurnitureActorCapacity,unsigned int __fastcall(unsigned int room_id),,legacy-idb,,
 0x005B3848,96,Room_RequestChange_Direct,,,legacy-idb,,
 0x005B39B4,220,Room_CanChangeWallOrFloorForCurrentPlayer,int(),,legacy-idb,,
 0x005B3AC4,120,Room_IsHouseTentForWallPlacement,,,legacy-idb,,
@@ -318,13 +318,15 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x005CD370,28,FieldAttr_CanPlaceItem,,,legacy-idb,,
 0x005CD3C0,20,FieldAttr_CollisionClass,,,legacy-idb,,
 0x005CD3F0,280,FieldAttr_SplitParts,,,legacy-idb,,
-0x005CD50C,16,Field_GetWallPlacementSideAtCell,,,legacy-idb,,
+0x005CD50C,16,Field_GetWallPlacementSideAtCell,"unsigned int __fastcall(int x, int z, int layer)",,legacy-idb,,
 0x005CD51C,20,FieldAttr_GetWallPlacementSide,unsigned int __fastcall(unsigned int attribute),,legacy-idb,,0x005CD3C0
 0x005CD544,20,FieldAttr_WaterKind,,,legacy-idb,,0x005CD3C0
 0x005CD55C,20,FieldAttr_CanPlantFlower,,,legacy-idb,,0x005CD3C0
 0x005CD574,312,Field_CanLayDesignAt,,,legacy-idb,,
+0x005CD7D8,156,applet_ErrEulaMgr_ShowError,,,analysis,ACNL-F0815,
 0x005CD970,76,,,,legacy-idb,,
 0x005CD9C0,116,,,,legacy-idb,,
+0x005CDAE4,44,applet_ErrEulaMgr_IsInputBlocked,bool __fastcall(),,analysis,ACNL-F0815,
 0x005D3504,64,StatePacket_PackXZ,"void __fastcall(__int16 *packed_xz, const float *xyz)",,legacy-idb,,
 0x005D3A28,168,,,,legacy-idb,,
 0x005D4048,456,ItemSelectRow_SetDescriptor,"int __fastcall(AcnlItemSelectRowF011 *self, const AcnlItemOptionDescriptorF010 *descriptor)",,legacy-idb,,

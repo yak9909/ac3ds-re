@@ -61,6 +61,7 @@ struct DigRecord;
 struct DmaConfig;
 struct DmaDeviceConfig;
 struct DragIconControl;
+struct DragIconGroupSetupParams;
 struct DropData;
 struct ERRF_ExceptionData;
 struct ERRF_ExceptionInfo;
@@ -81,6 +82,7 @@ struct GohanItemActionPmf8;
 struct GohanNativeDate;
 struct GpuCmdListStoragePrefix;
 struct IPCStaticBuffer;
+struct InOutWindow;
 struct InstSelect8;
 struct IslandRuntimeBuilding;
 struct IslandRuntimeData;
@@ -92,6 +94,7 @@ struct ItemParamRecord;
 struct ItemSelectNameWindow;
 struct ItemSelectWindow;
 struct ItemSelectWindowStateEntry;
+struct LetterDragItemWindow;
 struct LetterDragWindowAttachmentPrefix_F014;
 struct LightEvent;
 struct LightSemaphore;
@@ -161,6 +164,7 @@ struct SeadExpHeapList;
 struct SeadExpHeapPrefix;
 struct SeadExpHeapVtable;
 struct SeadOffsetList;
+struct SoundMgr;
 struct SsysMaAllocator;
 struct SsysMaAllocatorVtable;
 struct SsysMaLayoutList;
@@ -194,6 +198,7 @@ struct WeatherParticleGroupPrefix;
 struct WeatherParticleSlot;
 union __n128;
 union __n64;
+struct applet_ErrEulaMgrPrefix;
 struct cxxabi_class_type_info;
 struct cxxabi_si_class_type_info;
 struct cxxabi_vmi_class_type_info;
@@ -407,6 +412,16 @@ struct AcnlDragControlPrefixF010
 };
 #pragma pack(pop)
 
+// type: DragIconControl
+#pragma pack(push, 2)
+/// [ACNL-F0814] MEDIUM: object size 280 B (BsMenuChest_Ctor and ItemDragWindow ctor 0x270110 place the next member 280 B after DragIconControl_Ctor 0x29BC78). First 264 B are AcnlDragControlPrefixF010; the last 16 B are unknown.
+struct DragIconControl
+{
+  AcnlDragControlPrefixF010 base;
+  unsigned __int8 unknown_264[16];
+};
+#pragma pack(pop)
+
 // type: NwLytAnimTransform
 struct NwLytAnimTransform;
 
@@ -461,16 +476,6 @@ struct ItemDragWindow
   unsigned __int8 unknown_33800[41];
   unsigned __int8 use_variant_nodes;
   unsigned __int8 unknown_33842[54];
-};
-#pragma pack(pop)
-
-// type: DragIconControl
-#pragma pack(push, 2)
-/// [ACNL-F0814] MEDIUM: object size 280 B (BsMenuChest_Ctor and ItemDragWindow ctor 0x270110 place the next member 280 B after DragIconControl_Ctor 0x29BC78). First 264 B are AcnlDragControlPrefixF010; the last 16 B are unknown.
-struct DragIconControl
-{
-  AcnlDragControlPrefixF010 base;
-  unsigned __int8 unknown_264[16];
 };
 #pragma pack(pop)
 
@@ -674,7 +679,8 @@ struct ItemParamRecord
 #pragma pack(push, 2)
 struct AcnlFurnitureLifecyclePrefix_F016
 {
-  unsigned __int8 unknown00[15];
+  void *vtable;
+  unsigned __int8 unknown04[11];
   unsigned __int8 destroyRequested;
   unsigned __int8 unknown10[86];
   unsigned __int8 createFlags;
@@ -689,7 +695,9 @@ struct AcnlFurnitureLifecyclePrefix_F016
   const ItemParamRecord *itemParam;
   void *furnitureInfo;
   unsigned __int8 state;
-  unsigned __int8 gap5F9[443];
+  unsigned __int8 gap5F9[363];
+  unsigned __int16 behavior_flags;
+  unsigned __int8 gap766[78];
   unsigned __int8 currentLayer;
 };
 #pragma pack(pop)
@@ -924,59 +932,6 @@ struct AcnlPlayerInventoryFinanceF010
 };
 #pragma pack(pop)
 
-// type: AcnlUiPoint2
-#pragma pack(push, 2)
-/// [ACNL-F0737] MEDIUM; Two float components, x/y. Used for pixel coordinates and axes; the type alone does not imply a coordinate origin.
-struct AcnlUiPoint2
-{
-  float x;
-  float y;
-};
-#pragma pack(pop)
-
-// type: AcnlUiPoint2I
-#pragma pack(push, 2)
-/// [ACNL-F0737] MEDIUM; Two signed 32-bit components, x/y; controller pixel_int is at +0x14.
-struct AcnlUiPoint2I
-{
-  int x;
-  int y;
-};
-#pragma pack(pop)
-
-// type: SeadControllerBasePrefix
-#pragma pack(push, 2)
-/// [ACNL-F0737] MEDIUM; Known base layout only, 0x134 bytes; derived objects extend beyond this type. sead::ControllerBase vtable and independent Init/UpdateEdges/SetPointerState accesses agree.
-struct SeadControllerBasePrefix
-{
-  void *vtable;
-  unsigned int pressed;
-  unsigned int released;
-  unsigned int repeat;
-  unsigned int pointer_flags;           ///< bit flags AcnlPointerFlags_*; declared as unsigned int so the 4-byte size does not depend on the compiler enum size
-  AcnlUiPoint2I pixel_int;
-  AcnlUiPoint2 pointer_min;
-  AcnlUiPoint2 pointer_max;
-  unsigned int held_frames[32];
-  unsigned __int8 repeat_delay[32];
-  unsigned __int8 repeat_interval[32];
-  float axis0_press_threshold;
-  float axis1_press_threshold;
-  float axis0_release_threshold;
-  float axis1_release_threshold;
-  int button_count;
-  int axis0_bit;
-  int axis1_bit;
-  int pointer_bit;
-  unsigned int idle_frames;
-  unsigned int held;
-  AcnlUiPoint2 pixel_float;
-  AcnlUiPoint2 axis0;
-  AcnlUiPoint2 axis1;
-  float unk_12C[2];
-};
-#pragma pack(pop)
-
 // type: AcnlPointerFlags
 /// [ACNL-F0737] MEDIUM; Controller pointer flag bits for SeadControllerBasePrefix.pointer_flags (stored as unsigned int): bit0 current valid; bit1 appeared; bit2 disappeared; bit3 requests position reset. Not used as a field type because an enum without a fixed size is 1 byte under the derived compiler.
 enum __bitmask AcnlPointerFlags
@@ -1068,6 +1023,26 @@ struct AcnlTouchState
 struct AcnlUiMtx34F005
 {
   float m[3][4];
+};
+#pragma pack(pop)
+
+// type: AcnlUiPoint2
+#pragma pack(push, 2)
+/// [ACNL-F0737] MEDIUM; Two float components, x/y. Used for pixel coordinates and axes; the type alone does not imply a coordinate origin.
+struct AcnlUiPoint2
+{
+  float x;
+  float y;
+};
+#pragma pack(pop)
+
+// type: AcnlUiPoint2I
+#pragma pack(push, 2)
+/// [ACNL-F0737] MEDIUM; Two signed 32-bit components, x/y; controller pixel_int is at +0x14.
+struct AcnlUiPoint2I
+{
+  int x;
+  int y;
 };
 #pragma pack(pop)
 
@@ -1181,6 +1156,35 @@ struct ItemSelectNameWindow
 };
 #pragma pack(pop)
 
+// type: LetterDragItemWindow
+#pragma pack(push, 2)
+struct LetterDragItemWindow
+{
+  void *vtbl;
+  const char *layout_name;
+  const char *attach_pane_name;
+  int unk_C;
+  unsigned __int8 arc_reader[584];
+  unsigned __int8 layout_head[32];
+  void *root_pane;
+  unsigned __int8 layout_rest[300];
+  UiAnim unk_anim_3A8;
+  void *parent_pane;
+  unsigned __int8 slots[6920];
+  AcnlDragIconGroupF010 slot_group;
+  unsigned __int8 unk_201C[280];
+  unsigned __int8 unk_2134[8];
+  unsigned __int8 state_machine[36];
+  UiAnim in_anim;
+  UiAnim out_anim;
+  UiAnim kind_anim;
+  AcnlPartsDragNodeF012 open_button;
+  AcnlDragIconGroupF012 button_group;
+  unsigned __int8 is_open;
+  unsigned __int8 unk_2449[3];
+};
+#pragma pack(pop)
+
 // type: ButtonActionControl
 #pragma pack(push, 2)
 struct ButtonActionControl
@@ -1242,6 +1246,7 @@ struct script_ChoiceStandardItem
 };
 
 // type: BsMenuItem
+#pragma pack(push, 2)
 struct BsMenuItem
 {
   void *vtbl;
@@ -1270,11 +1275,12 @@ struct BsMenuItem
   unsigned __int8 item_drag_window[33520];
   AcnlDragControlPrefixF010 drag_icon_control;
   unsigned __int8 unk_drag_icon_rest[112];
-  void *unk_A328;
+  LetterDragItemWindow *letter_window;
   unsigned __int8 unk_A32C[8];
-  unsigned __int8 unk_A334;
+  unsigned __int8 load_step;
   unsigned __int8 unk_A335[3];
 };
+#pragma pack(pop)
 
 // type: ButtonActionNode
 #pragma pack(push, 2)
@@ -2106,6 +2112,20 @@ struct DmaConfig
   DmaDeviceConfig dstCfg;
 };
 
+// type: DragIconGroupSetupParams
+#pragma pack(push, 2)
+struct DragIconGroupSetupParams
+{
+  ArcResAccReader *select_arc;
+  SsysMaLayoutNode *layout;
+  void *pane;
+  unsigned int unk_C;
+  const char *select_anim_name;
+  ArcResAccReader *anim_arc;
+  const char *anim_names[5];
+};
+#pragma pack(pop)
+
 // type: DropData
 #pragma pack(push, 2)
 struct DropData
@@ -2418,6 +2438,21 @@ struct IPCStaticBuffer
   u32 descriptor;
   void *p;
 };
+
+// type: InOutWindow
+#pragma pack(push, 2)
+struct InOutWindow
+{
+  void *vtbl;
+  unsigned __int8 layout[412];
+  UiAnim *current_anim;
+  void *unk_1A4;
+  void *unk_1A8;
+  unsigned __int8 unk_1AC;
+  unsigned __int8 draw_on_screen0;
+  unsigned __int8 unk_1AE[2];
+};
+#pragma pack(pop)
 
 // type: InstSelect8
 #pragma pack(push, 4)
@@ -3143,6 +3178,39 @@ struct ScriptWordFix38
 };
 #pragma pack(pop)
 
+// type: SeadControllerBasePrefix
+#pragma pack(push, 2)
+/// [ACNL-F0737] MEDIUM; Known base layout only, 0x134 bytes; derived objects extend beyond this type. sead::ControllerBase vtable and independent Init/UpdateEdges/SetPointerState accesses agree.
+struct SeadControllerBasePrefix
+{
+  void *vtable;
+  unsigned int pressed;
+  unsigned int released;
+  unsigned int repeat;
+  unsigned int pointer_flags;           ///< bit flags AcnlPointerFlags_*; declared as unsigned int so the 4-byte size does not depend on the compiler enum size
+  AcnlUiPoint2I pixel_int;
+  AcnlUiPoint2 pointer_min;
+  AcnlUiPoint2 pointer_max;
+  unsigned int held_frames[32];
+  unsigned __int8 repeat_delay[32];
+  unsigned __int8 repeat_interval[32];
+  float axis0_press_threshold;
+  float axis1_press_threshold;
+  float axis0_release_threshold;
+  float axis1_release_threshold;
+  int button_count;
+  int axis0_bit;
+  int axis1_bit;
+  int pointer_bit;
+  unsigned int idle_frames;
+  unsigned int held;
+  AcnlUiPoint2 pixel_float;
+  AcnlUiPoint2 axis0;
+  AcnlUiPoint2 axis1;
+  float unk_12C[2];
+};
+#pragma pack(pop)
+
 // type: SeadOffsetList
 #pragma pack(push, 2)
 /// [ACNL-F0737] MEDIUM; Same shape as sead::OffsetList: prev/next list node, element count, byte offset from an element address to its list node. Used at controller +0x13C (addons, offset 4) and +0x14C (wrappers, offset 0x14C); initial values at 0x0053CF3C..0x0053CF64 (empty list points to itself).
@@ -3287,6 +3355,21 @@ enum ServiceOp
   SERVICEOP_STEAL_CLIENT_SESSION = 0x0,
   SERVICEOP_GET_NAME = 0x1,
 };
+
+// type: SoundMgr
+#pragma pack(push, 2)
+struct SoundMgr
+{
+  unsigned __int8 unk_0[3092];
+  void *sound_handles[18];
+  unsigned __int8 ready;
+  unsigned __int8 suspended;
+  unsigned __int8 unk_C5E[2];
+  unsigned int mute_flags;
+  unsigned int player_mute_flags[18];
+  unsigned __int8 unk_CAC[312];
+};
+#pragma pack(pop)
 
 // type: SsysMaAllocatorVtable
 #pragma pack(push, 1)
@@ -3600,6 +3683,24 @@ union __attribute__((aligned(8))) __n64
   float n64_f32[2];
   double n64_f64[1];
 };
+
+// type: applet_ErrEulaMgrPrefix
+#pragma pack(push, 2)
+struct applet_ErrEulaMgrPrefix
+{
+  unsigned __int8 unk_0[16];
+  unsigned __int8 state;
+  unsigned __int8 unk_11[3];
+  int phase_funcs[4];
+  signed __int8 applet_result;
+  unsigned __int8 unk_25[3];
+  int applet_type;
+  int error_code;
+  unsigned __int8 unk_30[3964];
+  unsigned __int8 block_input;
+  unsigned __int8 unk_FAD[3];
+};
+#pragma pack(pop)
 
 // type: float16x4_t
 typedef __n64 float16x4_t;
