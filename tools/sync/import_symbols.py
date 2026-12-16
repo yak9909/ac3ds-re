@@ -471,6 +471,10 @@ def main(argv=None) -> int:
         rep = import_all(Path(a.symbols), Path(a.report) if a.report else None)
     rep.sections.pop("_meta", None)
     rep.print()
+    failed = ["%s: %s: %s" % (name, f["key"], f["reason"]) for name, s in rep.sections.items() for f in s["failed"]]
+    if failed:
+        print("取り込めなかった物 %d 件（ほかは保存した）\n%s" % (len(failed), "\n".join(failed[:3])), file=sys.stderr)
+        return 1
     return 0
 
 

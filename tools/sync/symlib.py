@@ -345,9 +345,12 @@ def split_type_blocks(text: str) -> list[tuple[str, str]]:
 
 
 def order_type_blocks(blocks: dict[str, str]) -> list[str]:
-    """名前順を基本に、他の型の名前を本文で使う型は、使われる型の後に並べる（循環は名前順で切る）。"""
+    """名前順を基本に、他の型の名前を本文で使う型は、使われる型の後に並べる（循環は名前順で切る）。
+    注釈に出る名前は数えない。"""
     ident = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-    deps = {n: {t for t in ident.findall(body) if t in blocks and t != n} for n, body in blocks.items()}
+    comment = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
+    deps = {n: {t for t in ident.findall(comment.sub(" ", body)) if t in blocks and t != n}
+            for n, body in blocks.items()}
     order: list[str] = []
     state: dict[str, int] = {}
 
