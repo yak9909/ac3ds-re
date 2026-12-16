@@ -12,7 +12,7 @@ addresses: [0x947080, 0x6B28A4, 0x6B3D80]
 tags: ["rtti"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

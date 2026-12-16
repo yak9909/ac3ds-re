@@ -64,4 +64,4 @@
 | ACNL-F0759 | 0x12D294 は即時 flush ではなく GPU キャッシュ範囲の登録ラッパである | 0x12D294はGPUへ見せる範囲をマネージャに登録する。実際のGSPGPU_FlushDataCacheは別の後段処理でまとめて呼ばれる。 | MEDIUM | A |  |  |
 | ACNL-F0760 | UI のレイアウトと資源は別のアロケータ変数を使い、描画命令は graphic MemoryMgr を経由する | 0x96FC3C/0x96FC40は別々のSsysMaAllocatorポインタで初期化時に同じ2D_UI_Heapを使う。0x96FC2Cはロード整列値、0x96F304は描画メモリの管理体へのポインタである。 | MEDIUM | A |  |  |
 | ACNL-F0801 | 建物用StrcHeapの実体に既存のExpHeap前半型を適用する | g_BsStrcMgrParentHeapはStrcHeapとして生成されるExpHeapへのポインタ。既存の部分型SeadExpHeapPrefix *を適用する。 | MEDIUM | A |  |  |
-| ACNL-F0815 | ErrEulaMgr の単一体 0x9483D8 と、ゲームの入力を止めているかの判定 0x5CDAE4 | g_ErrEulaMgr（0x9483D8）は applet::ErrEulaMgr の単一体。0x5CDAE4 は、エラー画面を出していて入力を止める指定があるときに真を返す。 | MEDIUM | 未記入 |  |  |
+| ACNL-F0815 | ErrEulaMgr の単一体 0x9483D8 と、ゲームの入力を止めているかの判定 0x5CDAE4 | g_ErrEulaMgr（0x9483D8）は applet::ErrEulaMgr の単一体。0x5CDAE4 は、エラー画面を出していて入力を止める指定があるときに真を返す。 | MEDIUM | S |  |  |

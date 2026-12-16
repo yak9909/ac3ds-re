@@ -12,7 +12,7 @@ addresses: [0x22C88C, 0x2C5FA8, 0x2C6CCC, 0x2D52D4, 0x2D5728, 0x2FF92C, 0x317090
 tags: ["furniture", "inventory", "camera"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

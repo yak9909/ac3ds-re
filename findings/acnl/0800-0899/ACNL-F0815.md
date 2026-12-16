@@ -12,7 +12,7 @@ addresses: [0x5CDAE4, 0x5CD7D8, 0x9483D8]
 tags: ["rtti", "button", "touch"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
