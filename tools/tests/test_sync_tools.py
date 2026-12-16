@@ -166,6 +166,19 @@ def test_import_types_cross_header_dependencies(tmp_path, monkeypatch):
     assert rep.sections['types']['ok'] == 2
 
 
+def test_import_main_reports_failure_in_exit_code(tmp_path, monkeypatch, capsys):
+    from contextlib import nullcontext
+    rep = import_symbols.Report()
+    rep.ok('types')
+    monkeypatch.setattr(import_symbols.ic, 'OpenDb', lambda path, save: nullcontext())
+    monkeypatch.setattr(import_symbols, 'import_all', lambda symdir, report: rep)
+    args = ['--idb', 'x.i64', '--symbols', str(tmp_path)]
+    assert import_symbols.main(args) == 0
+    rep.fail('types', 'Window', 'C 宣言の解釈で 2 件の誤り')
+    assert import_symbols.main(args) == 1
+    assert 'types: Window' in capsys.readouterr().err
+
+
 def test_export_unnamed_typed_global(monkeypatch):
     from types import SimpleNamespace as NS
     import export_symbols as ex

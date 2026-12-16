@@ -176,6 +176,13 @@ def test_type_blocks_and_order():
     assert order == ["A", "C", "B"]  # 名前順。ただし B は A・C の後
 
 
+def test_type_order_ignores_names_in_comments():
+    """注釈に出る型の名前は依存に数えない（数えると循環に見え、値で持つ型が後ろに回る）。"""
+    blocks = {"Control": "/// Window の欄。Window::ctor が置く\n/* Window */\nstruct Control\n{\n  int x;  // Window\n};",
+              "Window": "struct Window\n{\n  Control c;\n};"}
+    assert sl.order_type_blocks(blocks) == ["Control", "Window"]
+
+
 def test_meta():
     s = sl.dumps_meta({"build": "x", "n": 3, "ok": True, "counts": {"functions": 2}})
     assert s == 'build = "x"\nn = 3\nok = true\n\n[counts]\nfunctions = 2\n'
