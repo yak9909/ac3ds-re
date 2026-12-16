@@ -817,3 +817,9 @@
 | ACNL-F0812 | P6 の持ち物メニューと文字入力が呼ぶ番地の名前と型（BsMenuItem の状態機械・TextManager・画面の大域） | MEDIUM | S | active |  |  |
 | ACNL-F0813 | ItemMenu_Build の置く系の項目と「たべる」を出す分岐（0x19BFB0・0x19C150） | MEDIUM | S | active |  |  |
 | ACNL-F0814 | タンスの収納の画面: 確保の 0x139FF4、ItemDragWindow と DragIconControl の配置、棚の状態の欄 | MEDIUM | S | active |  |  |
+| ACNL-F0815 | ErrEulaMgr の単一体 0x9483D8 と、ゲームの入力を止めているかの判定 0x5CDAE4 | MEDIUM | S | active |  |  |
+| ACNL-F0816 | SoundMgr の単一体 0x947080 と、音を全部止めている旗 +3165 | MEDIUM | S | active |  |  |
+| ACNL-F0817 | 0x1CBBA8 は InOutWindow の Layout を描画に登録する関数 | MEDIUM | S | active |  |  |
+| ACNL-F0818 | 持ち物の画面の手紙の窓 LetterDragItemWindow と、BsMenuItem・ドラッグの部品の欄 | MEDIUM | S | active |  |  |
+| ACNL-F0819 | 家具・部屋・カメラ・画面の 18 関数の prototype と、Room_TryPutFurnitureAt の引数と戻り値 | MEDIUM | S | active |  |  |
+| ACNL-F0820 | 家具のアクターの +1892 の旗・vtable+144 と、室内カメラの欄の表 | MEDIUM | S | active |  |  |

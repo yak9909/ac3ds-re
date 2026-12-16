@@ -972,14 +972,16 @@ F-135: code_runtime.elf.i64とのraw bytes照合で0x90 bytes差分0。texture s
 他地域: USA=004E78A8  EUR=004E68F0  KOR=004E5CC4
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x004E863C,func,"IDA-gpt-6.1-sol-F002: MEDIUM: R0=参照欄,R1=actor。actor+772の家具表indexを書き、null actorなら-1。ModuleFtr0xB1CF44がrec+4へ使い、Prepare0x56E0A8の登録indexが生産元。"
-0x004E8650,func,IDA-gpt-6.1-sol-F002: MEDIUM: 家具表参照を解決し、範囲外/非null無しなら参照欄を-1にする。0x74499Cの通常Getと参照への書込の有無を区別。
+0x004E8650,func,"IDA-gpt-6.1-sol-F002: MEDIUM: 家具表参照を解決し、範囲外/非null無しなら参照欄を-1にする。0x74499Cの通常Getと参照への書込の有無を区別。
+[ACNL-F0819] MEDIUM: 番号が範囲外か空なら *index=-1 にして 0 を返す。"
 0x004E8730,func,IDA-gpt-6.1-sol-F001 / MEDIUM: R0=AcFtr*表、R1=Actor*。既存索引があれば返し、なければ現在室容量内の最初の0枠へ登録。失敗0xFFFFFFFF。0x56E0AC→actor+772と0x7449D4空きカウントで照合。
 0x004E87E8,func,"IDA-gpt-6.1-sol-F002: MEDIUM: R0=家具表,R1=actor。現在室capacity分でactorと一致するslotを0にする。DestroyFinalize0x56F448が呼ぶ。destroy要求だけではslot解放完了を保証しない。"
 0x004E8880,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=Footprint 2B*、R1=Item*、R2=向き。byte0=大きさ種類、byte1=向き。R2>=4ならItem flagsから抽出。Room_TryPutFurnitureAtの4指定と0x744BFCの添字で照合。
 IDA-gpt-6.1-sol-F016 MEDIUM: two-byte footprint (kind,rotation); class descriptors verified both original ARM count/offset and independent raw table traversal in prebuild.json (20 shapes). Unicorn is not hardware validation."
 0x004E8CF4,line,"IDA-opus-5.5-F104 (MEDIUM static): (grid=g_RoomFtrCellGrid, x, z, layer) -> furniture object g_RoomFtrObjects[sub_744C40(...)] or 0. Grid = 64x80 B (layer 0) + 16x16 B at +5120 (layer 1), 0xFF = none (sub_4E04D0 clears)."
 0x004E8CF4,repeatable,"IDA-opus-5.5-F104 (MEDIUM static): (grid=g_RoomFtrCellGrid, x, z, layer) -> furniture object g_RoomFtrObjects[sub_744C40(...)] or 0. Grid = 64x80 B (layer 0) + 16x16 B at +5120 (layer 1), 0xFF = none (sub_4E04D0 clears)."
-0x004E9314,func,IDA-gpt-6.1-sol-F001 / MEDIUM: 現在のAcFtr*表0x9C19F4を返す。0x68FAD8の空き検査と0x56E09Cの登録が共用。
+0x004E9314,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: 現在のAcFtr*表0x9C19F4を返す。0x68FAD8の空き検査と0x56E09Cの登録が共用。
+[ACNL-F0819] MEDIUM: 今の部屋の家具アクターのポインタ表を返す。"
 0x004E976C,func,"V2-F008 MEDIUM: corrects legacy 'unconditional/free scene 2'. Actual draw is gated by off_94A44C (BsShadowMapMgr); setup 0x264C08 is vtbl_BsShadowMapMgr+0xC. 0x264B70 switches target/state, Scene_DrawLayers uses g_SceneContext_2, 0x264B40 restores. This is a shadow-map path, not a generic screen-fixed model preview slot."
 0x004E9BB8,line,Global renderer initialization creates three parallel render-layer objects. Catalog furniture uses layer index 2; the pass itself is not indoor-only.
 0x004EA01C,func,"V2-F022 MEDIUM: byte_94CA2C==1 かつ sub_5CD770()==0 のときだけ Render_DrawSceneIndexed(target, 1)。通常描画（index 0）と排他"

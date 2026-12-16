@@ -31,3 +31,4 @@
 | ACNL-F0658 | shared page書込み可否とActor_SetState hook到達を分離診断 | **確度: HIGH（既存風船経路＋診断hook静的検証）。** | HIGH | B |  |  |
 | ACNL-F0660 | AcBalloon terminal dropがPlayer state 0xA4 reactionを明示要求し、desired=0x06へ戻る | **確度: HIGH（実機trace＋ModuleVillage.cro＋main static call chainが一致）。** | HIGH | B |  |  |
 | ACNL-F0662 | Actor_SetState無条件hit + state 0x16 first-departure trace | Ghidra-gpt-sol-5.6-F023実機結果: |  | B |  |  |
+| ACNL-F0820 | 家具のアクターの +1892 の旗・vtable+144 と、室内カメラの欄の表 | 家具のアクターの +1892 の 0x800 は ChangeState(6) の後回しの予約。vtable+144 は準備済み（+1528==2）かを返す。室内カメラの欄の表。 | MEDIUM | S |  |  |

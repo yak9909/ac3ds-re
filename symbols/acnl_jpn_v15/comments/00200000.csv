@@ -92,7 +92,8 @@ Catalog teardown releases catalog resources and sets byte_949D23=1, but does not
 0x0022C53C,repeatable,"IDA-opus-5.5-F042: btn_pos.bclyt, buttons L, C, R."
 0x0022C7B8,func,"IDA-gpt-6-F010 / GPT-6, MEDIUM: group source pane+28 relocated to node vt+96 attachment pane; optional selection animation32 then layout290 dirty. Confirmed by original ARM and node virtual18/19 callers+RTTI. Private trash uses no group pane; renders its separate HHD layout."
 0x0022C824,line,layout
-0x0022C88C,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Group setup params assign layout fromparams[1], optional group pane fromparams[2] (hide initially), six animation resource names optional. Null resources safe; native BindAnim checks resource/layout before touching them. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
+0x0022C88C,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Group setup params assign layout fromparams[1], optional group pane fromparams[2] (hide initially), six animation resource names optional. Null resources safe; native BindAnim checks resource/layout before touching them. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls.
+[ACNL-F0819] MEDIUM: params は 11 語（select の arc・layout・pane・不明・select の名前・anim の arc・anim の名前 5 個）。params+12 は group+72 へ写すだけで意味は未確認。"
 0x0022C988,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Clones five animation resources into node, assigns node+292 group, sets mode via vt+92 and enabled via vt+68, appends node. Owned trash uses its own group/node and native cleanup, leaving letters/items intact. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0022CA38,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). RTTI-vtable DragIconGroup; main list0/registry node12/layout24/pane28, select anim32 and six40B anims76..315, flags316..319. Total320B confirmed by caller allocation and constructor. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0023390C,repeatable,"Vapecord plugin ADDRESSES: INVALIDGIVEITEMADDRESS
@@ -489,7 +490,8 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 owned pocket UI enables native
 0x002C5E9C,func,IDA-gpt-6.1-sol-F001 / MEDIUM: R0=RoomView*、R1=minWorldX*、R2=minWorldZ*、R3=endWorldX*、入口SP+0x00=endWorldZ*。positionモデルのpos_wallN/E/W/Sの骨並進を0x4F077Cで読む。原本room_bounds.jsonと0x1A241Cのカメラ境界の別経路で照合。家サイズ・部屋方向で原点が変わる。
 0x002C5FA8,func,"IDA-gpt-6.1-sol-F005 / T022修正2追補: 親の実機BPでItem{0x2385,0},R1=1から入口許可0x5B39B4が偽で中止と確定。家+0x4=0は表示経路でテント外観。通常操作0x19C57Cも同じ許可を通るため、判定を根拠なく省略しない。模様替え前/中/後の同じ家記録の実測が次。
 IDA-gpt-6.1-sol-F007 / 2026-10-08利用者指定の例外: 外観をテントへ改造した家の内装張替えを希望。gohanの既定は通常判定を維持、明示設定ONかつ自分の家/外観0/通信相手なし時だけRoomData_SetWallpaperとvariant=0/通常音を使う。外観の記録やゲーム命令をpatchしない。元から通常テントでも例外は有効になる。改造の種類と画面反映は未実測。
-IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013 current catalog policy: functional wallpaper check requires owned save data and live room wall model with m_wall. Native setter tried first; refusal falls back to RoomData_SetWallpaper/variant0 under offline guards, irrespective of exterior. F007 explicit-setting/exterior0-only policy is historical."
+IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013 current catalog policy: functional wallpaper check requires owned save data and live room wall model with m_wall. Native setter tried first; refusal falls back to RoomData_SetWallpaper/variant0 under offline guards, irrespective of exterior. F007 explicit-setting/exterior0-only policy is historical.
+[ACNL-F0819] MEDIUM: 戻り 1=受け付けた、0=不可。play_sound が 0 でなければ効果音。"
 0x002C5FA8,line,"IDA-opus-5.5-F106: HouseRoom_SetWallpaper(item*, playSound). cat 3 check -> (online) Net_SendPacket 0x78 -> SE_ACT_WALLPAPER_CHANGE 0x100094E if playSound -> house room (flag 0x80): Room_GetSaveRoomData(cur)+754 = item, +32 = 0. Display follows by BsCharRoomViewMgr_Calc/ApplyAndSubmit every frame. MEDIUM (static)."
 0x002C5FA8,repeatable,"IDA-opus-5.5-F106: HouseRoom_SetWallpaper(item*, playSound). cat 3 check -> (online) Net_SendPacket 0x78 -> SE_ACT_WALLPAPER_CHANGE 0x100094E if playSound -> house room (flag 0x80): Room_GetSaveRoomData(cur)+754 = item, +32 = 0. Display follows by BsCharRoomViewMgr_Calc/ApplyAndSubmit every frame. MEDIUM (static).
 IDA-gpt-6.1-sol-F004 / T022追補: カタログの品決定はrelease時のHitTestを通らないとここへ届かない。CTRPFは最後の有効な接触座標を保持してTouchEndedを出す。F106の更新/読直し経路は再確認したが、今回の実機症状だけで呼出し済みとは結論できない。"
@@ -501,7 +503,8 @@ IDA-gpt-6.1-sol-F004 / T022追補: カタログの品決定はrelease時のHitTe
 0x002C6978,repeatable,"IDA-opus-5.5-F106: vtable slot 9 (per-frame calc, counter +48 to 1800). Re-reads Room_GetCurrentWallpaper/Flooring into this+34 / this+40 every frame."
 0x002C6CCC,func,"IDA-gpt-6.1-sol-F005 / T022修正2追補: 壁と共通の0x5B39B4を通る。家+0x4=0/8で拒否する本来条件を維持。実機で床setterへの到達/戻りと同部屋データ+0x2F6を測る必要がある。
 IDA-gpt-6.1-sol-F007 / テント例外は利用者指定、明示設定ONの自宅/外観0/通信相手なしだけ。下位RoomData_SetFlooring+variant0と通常音を使う（未実機）。通常setterとゲーム判定は変更しない。
-IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013 current catalog policy: functional flooring check requires owned save data and live floor model with m_carpet. Native setter tried first; refusal falls back to RoomData_SetFlooring/variant0 under offline guards, irrespective of exterior."
+IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013 current catalog policy: functional flooring check requires owned save data and live floor model with m_carpet. Native setter tried first; refusal falls back to RoomData_SetFlooring/variant0 under offline guards, irrespective of exterior.
+[ACNL-F0819] MEDIUM: 戻り 1=受け付けた、0=不可。play_sound が 0 でなければ効果音。"
 0x002C6CCC,line,"IDA-opus-5.5-F106: HouseRoom_SetFlooring(item*, playSound). cat 4; packet 0x79; SE_ACT_CARPET_CHANGE 0x100094F; room+758 = item, +33 = 0. MEDIUM."
 0x002C6CCC,repeatable,"IDA-opus-5.5-F106: HouseRoom_SetFlooring(item*, playSound). cat 4; packet 0x79; SE_ACT_CARPET_CHANGE 0x100094F; room+758 = item, +33 = 0. MEDIUM.
 IDA-gpt-6.1-sol-F004 / T022追補: 壁と同じくカタログCell決定の共通release経路を確認する。更新関数/毎フレームの読直し経路自体は再確認。今回の実機到達/戻り/部屋データの実値は未測定。"
@@ -512,8 +515,10 @@ IDA-gpt-6.1-sol-F004 / T022追補: 壁と同じくカタログCell決定の共�
 0x002D05C4,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Stores supplied node mode at+264; constructor/virtual setter mapping confirm field, interpretation of all mode values remains uncertain (no invented enum). Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls.
 IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). F012 refines F010 generic mode: value atnode+264 is an optional alternate drop-hit Pane pointer, read/dereferenced by DragIconControl_UpdateTouch; null uses virtual node touch-hit test. No numeric drag-mode enum."
 0x002D0660,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). RTTI-vtable PartsDragIconNode at0x8ECE1C. Base DragIconNode includes ButtonActionNode224B plus40B drag animation; mode264, group292, enabled301. Total304B from constructor/end and sibling-array allocation. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
-0x002D52D4,func,IDA-gpt-6.1-sol-F007 / MEDIUM: R0=保存部屋データ、R1=Item*。0x200+0xF2へItem_Copyする末尾分岐。HouseRoom setterの書き側とRoom_GetCurrentWallpaper0x52851Cの別読取りが一致。許可/音/Net送信/variant初期化はこの下位関数にはない。明示設定のテント例外では自宅/外観0/相手なしを確認して+0x20=0も書く（未実機）。
-0x002D5728,func,IDA-gpt-6.1-sol-F007 / MEDIUM: R0=保存部屋データ、R1=Item*。0x200+0xF6へItem_Copyする末尾分岐。HouseRoom setterとRoom_GetCurrentFlooring0x528314が同じ欄を使用。下位関数に許可/音/Net/variant処理なし。テント例外は明示設定で+0x21=0も書く（未実機）。
+0x002D52D4,func,"IDA-gpt-6.1-sol-F007 / MEDIUM: R0=保存部屋データ、R1=Item*。0x200+0xF2へItem_Copyする末尾分岐。HouseRoom setterの書き側とRoom_GetCurrentWallpaper0x52851Cの別読取りが一致。許可/音/Net送信/variant初期化はこの下位関数にはない。明示設定のテント例外では自宅/外観0/相手なしを確認して+0x20=0も書く（未実機）。
+[ACNL-F0819] MEDIUM: room_data+754 へ Item_Copy。"
+0x002D5728,func,"IDA-gpt-6.1-sol-F007 / MEDIUM: R0=保存部屋データ、R1=Item*。0x200+0xF6へItem_Copyする末尾分岐。HouseRoom setterとRoom_GetCurrentFlooring0x528314が同じ欄を使用。下位関数に許可/音/Net/variant処理なし。テント例外は明示設定で+0x21=0も書く（未実機）。
+[ACNL-F0819] MEDIUM: room_data+758 へ Item_Copy。"
 0x002D69EC,line,tex_map
 0x002DA198,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
 0x002DA304,func,[ACNL-F0809] MEDIUM; Role verified from native state table and ARM producer/consumer instructions; see finding for limits.
@@ -755,6 +760,7 @@ mapmgr は Field_GetMapManager() で取得する"
 0x002FEFA4,line,"IDA-opus-5.5-F019: マス (x,y) に花を植えられるか。上 2 マスの属性 3 を先に見てから FieldAttr_CanPlantFlower。"
 0x002FEFA4,repeatable,"IDA-opus-5.5-F019: マス (x,y) に花を植えられるか。上 2 マスの属性 3 を先に見てから FieldAttr_CanPlantFlower。"
 0x002FF184,func,V2-F015 MEDIUM: 手紙を届ける。第2引数でルート（sub_1BB1F8 / sub_1BB484 / プレイヤーの保存箱 等、詳細LOW）。呼び出し元42
+0x002FF92C,func,[ACNL-F0819] MEDIUM: 戻りはポインタではなくセーブの番号 0..7（8=無効）。online_slot が 4 以上なら自分の番号。ポインタを返すのは 0x2FEB60。
 0x002FF92C,repeatable,"Vapecord plugin ADDRESSES: PLAYER_2_PPOFFSET
 他地域: USA=002FF6CC  EUR=002FF754  KOR=002FF978
 （プラグイン作者のラベル。検証済みの識別ではない）"

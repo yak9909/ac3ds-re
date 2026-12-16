@@ -298,7 +298,8 @@ F-139 live: tid=219, R0=0x3302ABE0 (ResFont 17x24), R1=0x904A (U+904A). 0x74385C
 0x00744958,func,IDA-gpt-6.1-sol-F002: MEDIUM: R0=u32索引へのpointer。負値、現在室capacity、48の最大範囲を検査し0x9C19F4[index]非nullならtrue。生成完了bit/actor state/破棄要求は検査しない。ModuleFtr IsAliveと登録が使う。
 0x0074499C,func,IDA-gpt-6.1-sol-F002: MEDIUM: R0=u32索引へのpointer。IsAliveと同じ範囲で0x9C19F4[index]を返す。ModuleFtrのactor同一性/親記録索引の消費経路と照合。
 0x007449D4,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=AcFtr*表。Room_GetFurnitureActorCapacity枠の非0を数え、capacity-countを返す。0x68FADCと0x691B00の空き判定、0x4E8730の登録と照合。
-IDA-gpt-6.1-sol-F002: MEDIUM追補: 室別capacityのnull slot数を返す。通常Spawnは結果0でPrepare前に拒否。ModuleFtr112枠/Chip112枠の空き数とは別々に確認。"
+IDA-gpt-6.1-sol-F002: MEDIUM追補: 室別capacityのnull slot数を返す。通常Spawnは結果0でPrepare前に拒否。ModuleFtr112枠/Chip112枠の空き数とは別々に確認。
+[ACNL-F0819] MEDIUM: 表の空きの数（上限 − 使用中）。"
 0x00744AB0,func,IDA-gpt-6.1-sol-F001 / MEDIUM: R0=Footprint*、R1=XYZ出力*、R2=基準マスX、R3=基準マスZ。全占有セルの32*cell+16を平均し家具中心にする。0x691EC0の細長家具向き判定と原本の相対セル表で照合。
 0x00744BDC,func,IDA-gpt-6.1-sol-F001 / MEDIUM: R0=Footprint*。種類<5ならg_FurnitureFootprintDescriptors[kind]+16のu8個数、他0。原本表から1/2/4/6/9を照合。
 0x00744BFC,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=Footprint*、R1=セル索引。表[kind]の4方向ポインタ[(rot&3)] + 8*i、戻りはsigned int32(dx,dz)*。範囲外は0x85F8D4の(0,0)。0x6921F0..0x692210と原本表で照合。"
@@ -328,11 +329,13 @@ IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture;
 0x0074F58C,repeatable,IDA-opus-5.5-F108: 順再生(+0x14==1)は frame(+8) >= frameSize(+4) − 1 で終わり、逆再生(==3)は frame <= 0。ループは終わらない
 0x00750814,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: AcFtr+0x5E4の配置ItemIDへのポインタを返す。CreatePrepareの記録コピー先、Room検索の生品番コピー、AcFtr_CopyItemForPocketのコピー元と一致。
 0x00750A38,func,"IDA-gpt-6.1-sol-F016 MEDIUM: current anchor from cache actor+1884/+1888 else footprint scan in live FieldMap. R0=actor,R1=x*,R2=z*,R3=override position (0 stock), stack arg=rotation pointer. Stock caller 0x4E7F64 uses R3=0 and u16 rotation[4]={0}; longpress clone copies matching map Item, not stale CreatePrepare x/z."
-0x00750BB8,func,IDA-gpt-6.1-sol-F002: MEDIUM: actor+1528==2だけ。AcFtr vtable+144とゲーム家具操作の呼び手で照合。+102 bit1の生成最終化完了判定とは別。
+0x00750BB8,func,"IDA-gpt-6.1-sol-F002: MEDIUM: actor+1528==2だけ。AcFtr vtable+144とゲーム家具操作の呼び手で照合。+102 bit1の生成最終化完了判定とは別。
+[ACNL-F0820] MEDIUM: vtable+144。偽のとき呼び手は状態の変更を behavior_flags(+1892) の 0x800 で後回しにする。"
 0x00750BCC,func,IDA-gpt-6.1-sol-F002: MEDIUM: 通常はactor+1352のmatrix translation(+1364/+1380/+1396)を出力。壁家具は0x750204から組み立て、mode2では別補正。ModuleFtr0xB0F86C→位置投影→Chip_SyncPositionの入力。actor+20の生座標だけでは同等にならない。
 0x00751220,func,"IDA-gpt-6.1-sol-F002: MEDIUM: R0=actor,R1=matrix,R2=追加XYZまたはnull,R3=yaw差pointer,SP+0=描画補正flag。親+1548があれば親matrixへ相対XYZ+1552/相対yaw+1550を合成。0x56FD70がflag0でactor+1352へ、Chip位置取得0x750BCCがtranslationを消費。
 IDA-gpt-6.1-sol-F007 / MEDIUM: 下層(1972=0)・親索引1548=-1・create+0x66 bit1後なら、R0=actor,R1=actor+1352,R2=null,R3=&u16(0),SP+0=0でanchorを初回計算できる静的根拠。actorの状態+0x5F8=2をこの関数は要求しない。Setup/Chip_SyncPositionが読む0x750BCC側と合致。生成資源未完成のactorへの適用や上載せには一般化しない。配置演出中のチップ追加は未実機。
-IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後なら同じflag0のanchor計算。壁の座標取得/Setupの入口自体が壁家具を除外しない（Indoor CreateChips/Chip_BuildのW分岐）。親または層1を持つ上載せへ一般化しない。実機で壁chipの位置/向き/ドラッグ/ゴミ箱を確認する。"
+IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後なら同じflag0のanchor計算。壁の座標取得/Setupの入口自体が壁家具を除外しない（Indoor CreateChips/Chip_BuildのW分岐）。親または層1を持つ上載せへ一般化しない。実機で壁chipの位置/向き/ドラッグ/ゴミ箱を確認する。
+[ACNL-F0819] MEDIUM: out は 3x4 の行列。offset_xyz は NULL 可。"
 0x007514F0,func,IDA-gpt-6.1-sol-F016 MEDIUM: actor+1520 parameter pointer -> unsigned placement class (not ItemParamRecord* return); TryPutFurnitureAt 0x692800 uses class result.
 0x0075725C,func,"IDA-gpt-6-F001 MEDIUM: wraps tile columns/rows using unsigned division remainder by dimensions>>3, then tileIndex*64 + table[y&7][x&7]. Entire 8x8 u32 table matches input and independent Morton bit interleaving. Descriptor prefix data/width/height at0/4/8; unknown later fields excluded."
 0x007577C4,repeatable,"Vapecord plugin ADDRESSES: BYP4

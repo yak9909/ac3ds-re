@@ -51,3 +51,4 @@
 | ACNL-F0691 | low field-object display fallback | User hardware observation: Item IDs 0x0000..0x00FA appear with one shared furniture/default icon and name `???`. |  | B |  |  |
 | ACNL-F0811 | アイテムのモデルの引き方で使う判定 4 つ（家具の旗 0x3FFF、旗の区分 8、Item.bin の範囲、包み） | fgobj_Object_BuildForItem / BuildItemModel が使う 4 つの判定関数に、振る舞いどおりの名前と const ItemID * の型を付けた。家具の旗が立つと葉のモデル fg_leaf_R（区分 8 なら fg_leaf_M）を引く。旗の意味そのものは未確定。 | MEDIUM | S |  |  |
 | ACNL-F0813 | ItemMenu_Build の置く系の項目と「たべる」を出す分岐（0x19BFB0・0x19C150） | ItemMenu_Build 0x19B7B0 の 0x19BFB0 BEQ は Item_CanPlaceHere が 0 のとき置く系の項目の塊の全体（壁掛けの 2 項目か、文字 0xF/0x15/0x16/0x31 の 1 項目）を、0x19C150 BEQ は食べられない品で「たべる」を出さないための分岐。どちらも NOP にすると条件なしで項目が出る。どの文字が「じめんにおく」かは確かめていない。 | MEDIUM | S |  |  |
+| ACNL-F0819 | 家具・部屋・カメラ・画面の 18 関数の prototype と、Room_TryPutFurnitureAt の引数と戻り値 | 家具・部屋・カメラ・画面の 18 関数の prototype。Room_TryPutFurnitureAt は置けるかを調べて記録を書くだけで、0=可、3・4・5=不可。vc_PLAYER_2_PPOFFSET は番号を返す。 | MEDIUM | S |  |  |

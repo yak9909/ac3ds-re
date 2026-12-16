@@ -1380,7 +1380,8 @@ IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. Ow
 0x005B3540,repeatable,"Vapecord plugin ADDRESSES: GETNEXTROOM
 他地域: USA=005B4C08  EUR=005B3C50  KOR=005B3214
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x005B371C,func,IDA-gpt-6.1-sol-F001 / MEDIUM: R0=roomId。g_RoomFurnitureCapacity 0x8835BCのu32[roomId]を48にclamp、roomId>=165は0。家のActor枠は48。0x7449D4空き検査と0x4E8730実登録が同じ上限を使う。112チップ数と区別。
+0x005B371C,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=roomId。g_RoomFurnitureCapacity 0x8835BCのu32[roomId]を48にclamp、roomId>=165は0。家のActor枠は48。0x7449D4空き検査と0x4E8730実登録が同じ上限を使う。112チップ数と区別。
+[ACNL-F0819] MEDIUM: room_id ごとの家具アクターの上限（最大 48）。0xA5 以上は 0。"
 0x005B39B4,func,"IDA-gpt-6.1-sol-F005 / MEDIUM: 壁紙/床/マイデザインの共通許可判定。部屋0x95133A・現在プレイヤー・部屋所有表0x883F34・家の現在外観種別+0x4を読む。自分の家でも種別0/8なら偽。エディター状態は読まない。親実測（2026-10-08）は部屋3/プレイヤー0/家0/種別0で偽（原因HIGH）。通常時に同じ入力なら同じ結果だが、同じ入力が保持されるかは未測定。根拠work/codex/out/t022_catalog_fix2/report.md。
 IDA-gpt-6.1-sol-F005 / MEDIUM: 家記録+0x4=currentExteriorKind。0x32C1EC/0x32C234で0に初期化、日替り0x10BA08で予定+0xDからコピー。表示0x1B169Cは0ならtent資源を取得。0/8の拒否を模様替え専用の一時状態とは扱わない。8の意味は未確定。
 IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013: vanilla permission includes exterior0/8 rejection and is unsuitable as the catalog capability predicate. Catalog now checks owner/save data plus live m_wall/m_carpet models. Normal setter still tried first; native failure may use local lower setter only under the previously validated offline guards. Online modified exterior fallback remains unavailable."
@@ -1469,7 +1470,8 @@ V2-F018 MEDIUM: 手紙テンプレート(sub_22DE54/sub_22E0A8/sub_22E22C/sub_22
 0x005CD3C0,repeatable,IDA-opus-5.5-F017 MEDIUM(静的): 属性コード(>=0xFF は 0) -> byte_957B34 の分類。0 = 歩ける（柵・橋・交番の外周 0x31/0x32/0x33/0xA0）、2/3 = 歩けない（建物本体 0x02、ベンチ等の外周 0x05、橋板 0x17 など）。gohan 建物エディターの衝突判定マスはこの値が 0 でない足元マス。利用者の説明（ベンチ 4x3、一部は論理サイズと同じ）と一致。実機の歩行では未確認。
 0x005CD3F0,line,IDA-opus-5.5-F026: 属性コード -> unk_956748 + 8*code の 8 バイトを 2 語で返す（マスを 4 部分に分けた属性）。code >= 0xFF は全部 0xFF。
 0x005CD3F0,repeatable,IDA-opus-5.5-F026: 属性コード -> unk_956748 + 8*code の 8 バイトを 2 語で返す（マスを 4 部分に分けた属性）。code >= 0xFF は全部 0xFF。
-0x005CD50C,func,"IDA-gpt-6.1-sol-F012 / MEDIUM。R0=x,R1=z,R2=layer→0x315688のセル属性→0x5CD51C/byte_957C33。TryPut壁分岐はside1→rot2、2→rot3、3→rot0、4→rot1を要求。side0不可3、5以上不可4。配置class5では0x6C63D4の追加制約も要求。床範囲の1マス外をHHD探索で試し、ゲーム本来の全footprint判定に委ねる。"
+0x005CD50C,func,"IDA-gpt-6.1-sol-F012 / MEDIUM。R0=x,R1=z,R2=layer→0x315688のセル属性→0x5CD51C/byte_957C33。TryPut壁分岐はside1→rot2、2→rot3、3→rot0、4→rot1を要求。side0不可3、5以上不可4。配置class5では0x6C63D4の追加制約も要求。床範囲の1マス外をHHD探索で試し、ゲーム本来の全footprint判定に委ねる。
+[ACNL-F0819] MEDIUM: 0=壁でない、1..4=壁の辺（置く向きは 1→2、2→3、3→0、4→1）。"
 0x005CD51C,func,"IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. Attribute-to-wall-side mapping via byte table0x957C33; attr>=0xFF maps to attr0. TryPut requires side1..4 with rotations2/3/0/1; side0 rejects as3, >=5 as4."
 0x005CD544,line,IDA-opus-5.5-F026 HIGH(静的+実機の地形): 属性コード(>=0xFF は 0) -> byte_957936。値 0..3。陸(0x14/0x31)=0、川の属性(0x1B-0x22/0x96/0x9A)=1。2 は sub_6C4B0C が見る別種（海？未確認）。
 0x005CD544,repeatable,IDA-opus-5.5-F026 HIGH(静的+実機の地形): 属性コード(>=0xFF は 0) -> byte_957936。値 0..3。陸(0x14/0x31)=0、川の属性(0x1B-0x22/0x96/0x9A)=1。2 は sub_6C4B0C が見る別種（海？未確認）。
@@ -1477,8 +1479,10 @@ V2-F018 MEDIUM: 手紙テンプレート(sub_22DE54/sub_22E0A8/sub_22E22C/sub_22
 0x005CD55C,repeatable,IDA-opus-5.5-F019 MEDIUM(静的): 属性コード -> byte_957A35[code]。花を植えられるマスか。モード 1（Player_PlantFlower 0x595FEC、種別 0x0C）が使う。Structure_StampFootprint はこれが 1 のマスで大物を消す。
 0x005CD574,line,IDA-opus-5.5-F019 LOW: モード 2（sub_5976F8 の種別 0x0D、アイテム 157）。byte_957D32 & 4 と地形の検査。マイデザインを敷く判定と推定。
 0x005CD574,repeatable,IDA-opus-5.5-F019 LOW: モード 2（sub_5976F8 の種別 0x0D、アイテム 157）。byte_957D32 & 4 と地形の検査。マイデザインを敷く判定と推定。
+0x005CD7D8,func,[ACNL-F0815] MEDIUM: エラー表示の開始。第1引数=エラー番号（+44）、第2引数=入力を止めるか（+4012）。state を 0 にする。戻り 1=開始、0=既に表示中（何も書かない）。
 0x005CD970,func,F-372 MEDIUM/static: ErrEulaMgr member-function-pointer dispatcher at [0x9483D8]+28/+32; called from 0x5CE29C in sub_5CE28C. Existing error callback sub_5CD9C0 uses a recursive try-lock before library-applet lifecycle. Candidate execution context for independent SWKBD study; NOT permission to replace error callbacks or a proven safe arbitrary-thread API.
 0x005CD9C0,func,"F-372: Original ARM offline tests confirm lock-failure returns without launch; lock-success calls 58C79C(0), 489554, conditional 5CDFEC for mapped wake 4/6, 58C7B0, then 138D30(ADF848). Lock/OS/app callback mocked. No hardware access in this phase."
+0x005CDAE4,func,[ACNL-F0815] MEDIUM: ErrEulaMgr が画面を出していて（state +16 が 0）、入力を止める指定（block_input +4012）なら真。入力の読み取り側は真のとき入力なしとして扱う。
 0x005D34FC,repeatable,"Vapecord plugin ADDRESSES: SP4
 他地域: USA=005D4C80  EUR=005D3CC8  KOR=005D31D0
 （プラグイン作者のラベル。検証済みの識別ではない）"

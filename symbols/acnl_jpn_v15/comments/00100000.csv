@@ -674,6 +674,7 @@ IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsMenuChat_LoadStep; normal BsMenuChat/BsSk
 0x00193C3C,func,"IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsMenuChat_Release; normal BsMenuChat/BsSkb native cancel/destruction/tab-return or tab-entry chain. RTTI vtable/state-table roles independently checked against original ARM stores/call sites. Evidence: work/evidence/gohan_closet_exit_fix/static_close_path.json, original_assembly.json; docs/topics/closet_exit_fix_design.md. Successful hardware startup unverified."
 0x00193C90,func,"IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsMenuChat_Ctor; normal BsMenuChat/BsSkb native cancel/destruction/tab-return or tab-entry chain. RTTI vtable/state-table roles independently checked against original ARM stores/call sites. Evidence: work/evidence/gohan_closet_exit_fix/static_close_path.json, original_assembly.json; docs/topics/closet_exit_fix_design.md. Successful hardware startup unverified."
 0x00199AFC,func,"IDA-gpt-6-F013 / MEDIUM: PMF action16 from ItemMenu_Build label SYS_2D_UI index43='たべる'. Retrieves selected pocket item, requests Player_RequestEatItem; if accepted replaces slot with resulting ItemToPlace and refreshes icon. Returns native menu exit state. T016 exposes this native action without global eligibility patches."
+0x0019AAC0,func,[ACNL-F0819] MEDIUM: ItemDragWindow の動きが終わったら閉じる処理を進める。
 0x0019AD30,func,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ポケットの選択Itemを取得し、家のゲート後Pocket_DecorateInHouseへ。action0とaction42はこの同じ入口だが画面+0x1E9Cで床/壁を区別する。
 IDA-gpt-6-F013 / MEDIUM: PMF action0 (builder SYS_2D_UI index15='じめんにおく', room variants21/22/49). Original wall action42 remaps to0 with wall flag. T016 additional ground-place row uses action0 and leaves native placement availability/transition behavior."
 0x0019B2E0,repeatable,"Vapecord plugin ADDRESSES: RESTOREITEMWINDOW
@@ -814,7 +815,8 @@ IDA-gpt-6-F013 / MEDIUM: Original ARM dispatch reads selectedRow+168 action, use
 0x0019F45C,func,V2-F018 MEDIUM: 宛先選択 dword_949DA0: 0=自分(Letter_SetRecipientSelf、種別6、ヘッダは player+35146 未来の手紙用)、1..4=プレイヤー(種別1)、5..=住民(種別2)。sub_2883E0 も同じ
 0x0019F7E4,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Submits pocket background/row nodes, selection-name window, letter window and action dialogs. Standalone private trash uses a separate layout priority; do not submit a layout twice in one frame."
 0x0019F86C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Native load creates letter window only in ordinary pocket modes, builds/attaches it then drains both groups into actor+41392; +41780=5 marks full setup.
-IDA-gpt-6-F013 / MEDIUM: LoadStep publishes this into g_ActiveBsMenuItem at 0x9499EC (original ARM STR at 0x19FBF8); Dispose clears it. Screen list head 0x986500 is not necessarily this actor. T016 prefers the singleton, with bounded full-list fallback and vtable/dispose checks; previous single-head fixture missed the hardware reopening symptom."
+IDA-gpt-6-F013 / MEDIUM: LoadStep publishes this into g_ActiveBsMenuItem at 0x9499EC (original ARM STR at 0x19FBF8); Dispose clears it. Screen list head 0x986500 is not necessarily this actor. T016 prefers the singleton, with bounded full-list fallback and vtable/dispose checks; previous single-head fixture missed the hardware reopening symptom.
+[ACNL-F0818] MEDIUM: load_step(+41780) を進め、手紙の窓(+41768)を作る。"
 0x0019FF4C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Dispose destroys ItemDragWindow, finalizes/deletes letter+41768, then clears pointer. Private drag nodes must be detached before this entry destroys letter/control; manager registration/+36 may already have changed.
 IDA-gpt-6-F013: Clears g_ActiveBsMenuItem 0x9499EC during native disposal. Hook must detach while letter/control still exist; same heap address may later be reused. Previous head-only actor lookup is insufficient."
 0x001A003C,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 入力ポケットItemのローカルコピーを作り、画面+0x1E9C==1（action42『カベにかける』）でのみ0x6B9948を呼ぶ。通常action0『へやにかざる』は6/7/47を保持。147/148/49は壁掛け用。ローカルItem→Room_FindPutSpotForPlayer→Search/TryPut→Spawnで品番を再変換しない。元ポケットItemを変換せず、成功後に消す。
@@ -823,7 +825,8 @@ IDA-gpt-6-F013: Clears g_ActiveBsMenuItem 0x9499EC during native disposal. Hook 
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x001A15B0,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: カメラ+28が極角、+30がXZの向き。0x1A5124は目標+302を+30へ写す。HHD探索方向の対応は固定カメラでの四分円番号を再確認すること。
 IDA-gpt-6.1-sol-F002: MEDIUM追補: ARM/VFPのeye式はtarget+(cos(polar)*distance*sin(yaw),distance*sin(polar),cos(polar)*distance*cos(yaw))。原本sin/cos表とmode25のpolar0/yaw0でeyeはtargetの+Z側。ただしHHD探索の旧Camera_GetFacingQuadrantは家具の押し引き方向でありカメラとは無関係。
-IDA-gpt-6.1-sol-F015 (MEDIUM; original ARM + independent linked controls): target+36=base+4+offset+16; eye+48=target+distance*(cos(polar)*sin(yaw),sin(polar),cos(polar)*cos(yaw)). Horizontal forward=(-sin(yaw),-cos(yaw)), right=(cos(yaw),-sin(yaw)). New pan only mode25 with actual editor live; Y unchanged. Evidence work/evidence/catalog_camera_controls/{eye,asm0,controls_prebuild,controls_linked_runtime}.json. New controls not hardware verified."
+IDA-gpt-6.1-sol-F015 (MEDIUM; original ARM + independent linked controls): target+36=base+4+offset+16; eye+48=target+distance*(cos(polar)*sin(yaw),sin(polar),cos(polar)*cos(yaw)). Horizontal forward=(-sin(yaw),-cos(yaw)), right=(cos(yaw),-sin(yaw)). New pan only mode25 with actual editor live; Y unchanged. Evidence work/evidence/catalog_camera_controls/{eye,asm0,controls_prebuild,controls_linked_runtime}.json. New controls not hardware verified.
+[ACNL-F0819] MEDIUM: 引数はカメラだけ。欄の表は [ACNL-F0820]。"
 0x001A15B0,line,IDA-opus-5.5-F015 MEDIUM(静的): 注視点 +36 = 基準 +4 + ずれ +16、視点 +48.. = 注視点 + 距離 +32 × 角 +28/+30 の方向（sin/cos 0x47D28C/0x47D2C4）。
 0x001A15B0,repeatable,IDA-opus-5.5-F015 MEDIUM(静的): 注視点 +36 = 基準 +4 + ずれ +16、視点 +48.. = 注視点 + 距離 +32 × 角 +28/+30 の方向（sin/cos 0x47D28C/0x47D2C4）。
 0x001A1FB8,repeatable,"Vapecord plugin ADDRESSES: CAMERAPAN
@@ -961,7 +964,9 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 shared setter hook only owned 
 0x001C5A58,repeatable,[ACNL-F0778] MEDIUM/static: Prototype verified against exported ARM and callers.
 0x001C86E8,line,FaderMoment::Update — 待ちゼロで即完了 (F-51)。これが「瞬間」フェーダの実体。
 0x001C86E8,repeatable,FaderMoment::Update — 待ちゼロで即完了 (F-51)。これが「瞬間」フェーダの実体。
-0x001CBBA8,func,"IDA-gpt-6.1-sol-F015 MEDIUM: submits wrapper's embedded outer Layout at this+4 to LayoutMgr, screen selected by byte+429. Editor_SubmitLayouts invokes this at editor+660 so outer Layout editor+664. Owner class identity unresolved; preserve sub_ name until RTTI/vtable identity found."
+0x001CBBA8,func,"IDA-gpt-6.1-sol-F015 MEDIUM: submits wrapper's embedded outer Layout at this+4 to LayoutMgr, screen selected by byte+429. Editor_SubmitLayouts invokes this at editor+660 so outer Layout editor+664.
+[ACNL-F0817] MEDIUM: InOutWindow の Layout(+4) を描画に登録する。+429 が 0 でなければ画面 0、0 なら画面 1。"
+0x001CBD9C,func,[ACNL-F0817] MEDIUM: vtbl_InOutWindow を書く基底の ctor。
 0x001CF090,line,"IDA-opus-5.5-F028: PlayerModel_CreateFromProfile(pm, profile, a3, maskbit, a5, a6) = CreateStep(pm, profile+4, !(profile+21946&1), ...)。人形 AcNpcDemoDollPlayer 0x2ECB30 は (pm, profile, 0, (profile+22286>>6)&1, 0, 4)。"
 0x001CF090,repeatable,"IDA-opus-5.5-F028: PlayerModel_CreateFromProfile(pm, profile, a3, maskbit, a5, a6) = CreateStep(pm, profile+4, !(profile+21946&1), ...)。人形 AcNpcDemoDollPlayer 0x2ECB30 は (pm, profile, 0, (profile+22286>>6)&1, 0, 4)。"
 0x001CF0D8,line,IDA-opus-5.5-F028: PlayerModel_CreateStep。毎フレーム呼ぶ。初回 pm+456|=2 で PlayerModel_Setup、顔の読み込み待ち、済むと pm+456|=4 で vt[4] を呼び 1。読み込み中は 0。
