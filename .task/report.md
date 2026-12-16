@@ -72,3 +72,69 @@ BLOCKED
 新しく決めた事実はありません。入れた型の根拠は、既存の記録と main の定義の注釈のままです。
 - `ItemDragWindow` は 33896 B。根拠は ctor 0x270110 と `BsMenuChest_Ctor`（ACNL-F0814、MEDIUM）。
 - `DragIconControl` は 280 B。根拠は `DragIconControl_Ctor` 0x29BC78 と上の 2 つの ctor（ACNL-F0814、MEDIUM）。
+
+---
+
+## 続きの実行の報告（2026-12-16T16:42:50+09:00）
+
+「直すべき点」の 1〜12 は全部直しました。結論は変えていません。
+
+## 1〜12 の結果
+
+| # | 結果 |
+|---|---|
+| 1 | 直した。F0818 の根拠を、1 を書くのは 0x31E438 と 0x31E9DC、0 を書くのは閉じ始めの 0x31E500 と Ctor に改めた。閉じ終わりの 0x31E4AC は +9288 を書かない事と、読む側の 0x19CB74 も書いた。 |
+| 2 | 直した。F0818 の本文と 0x31EA74 のコメントで 9292 B を確定とし、根拠に 0x19F86C の 0x244C の確保を書いた。 |
+| 3 | 直した。`B_btn` を使う関数を 0x31E8D0 にした。 |
+| 4 | 直した。0x1CBBA8 の古いコメントから「Owner class identity unresolved; …」の文だけを除いた。残りの事実と ACNL-F0817 の行は残っている。 |
+| 5 | 直した。新しい型 5 つに大きさのコメントを付けた。5 つとも大きさは全体と一致する。`SoundMgr` と `applet_ErrEulaMgrPrefix` には、欄が一部だけ判明している事も書いた。 |
+| 6 | 直した。`LetterDragItemWindow` の +932 を `background_layout` にし、`layout_rest` を 296 B にした。F0818 の表にも足した。 |
+| 7 | 直した。`applet_ErrEulaMgrPrefix` を 4020 B にし、F0815 に 0xFB4 の確保と 0x5CD7D8 の戻り値（1=開始、0=既に表示中）を書いた。分からない欄は `unk_` のまま。 |
+| 8 | 直した。F0816 と 0x6B28A4 のコメントを「0 でないとき」にした。 |
+| 9 | 直した。`InOutWindow` の `layout[412]` を、Layout 332 B（+4）と UiAnim 40 B × 2（+336・+376）に分けた。F0817 の欄にも書いた。 |
+| 10 | 直した。F0819 と 0x6920CC のコメントに、座標が負のときに省く検査と、3・5 が含む場合を足した。 |
+| 11 | 直した。F0820 に 0x4E5144 と 0x4E53B4（どちらも 0x4E4FD0 の中）を書いた。 |
+| 12 | 直した。下の「名前・前提の訂正」の節で、その書き方にした。 |
+
+## 確認の結果
+
+- **型の大きさ**: 変更の前後で IDB の全部の型を比べた。変わったのは `applet_ErrEulaMgrPrefix` の 4016→4020 B だけ。
+- **欄の位置**: 新しい型 5 つで、分けた欄と末尾の `unk_FAD`（3→7 B）のほかに動いた欄は無い。
+- **IDB**: 保存して閉じた。展開ファイルは残っていない。
+- **書き出しと検査**: `export_symbols.py` と `kb.py index` は成功。`lint` は 839 件でエラーなし、`audit.py` は 1104 ファイルで問題 0 件。
+- **main の型との比較**: 違う型は指定の 7 つだけで、消えた型は無い。
+  - 新しい型: `DragIconGroupSetupParams`・`InOutWindow`・`LetterDragItemWindow`・`SoundMgr`・`applet_ErrEulaMgrPrefix`
+  - 中身が変わった型: `AcnlFurnitureLifecyclePrefix_F016`・`BsMenuItem`
+
+## 未確認点
+
+- 実機では何も確かめていない。
+- `InOutWindow` の +336・+376 のアニメの役目は分からないので、`unk_anim_150`・`unk_anim_178` とした。
+- `applet_ErrEulaMgrPrefix` と `SoundMgr` の `unk_` の欄の中身。
+
+## 迷った判断
+
+- `applet_ErrEulaMgrPrefix` は全体の大きさが決まったが、名前の Prefix は残した。依頼の 7 つの型名に入っているため。
+
+## 依頼の範囲外の変更
+
+- 0x5CD7D8・0x6B28A4・0x6920CC の関数コメントを、記録の直しに合わせて直した。報告が求めていたのは記録の本文だけ。
+
+## 使ったゲームの事実
+
+どれも静的解析だけで、確度は MEDIUM。
+
+- `LetterDragItemWindow` の +9288: 0x31E438・0x31E9DC が 1、0x31E500・0x31EA74 が 0 を書く。
+- `LetterDragItemWindow` は 9292 B で、+932 は背景の Layout へのポインタ: 0x19F86C。
+- `applet::ErrEulaMgr` は 4020 B: 0x5CDE58 の中の 0x5CDE78。戻り値は 0x5CD7D8。
+- `SoundMgr` は 3556 B: 0x121548。+3165 に 1 を書くのは 0x6B28A4。
+- `InOutWindow` は 432 B で、+4 Layout、+336・+376 UiAnim: 0x1CBD9C。
+- 家具を置けるかの判定: 0x6920CC。
+- 状態を変える呼び出し: 0x4E5144・0x4E53B4。
+
+## 名前・前提の訂正
+
+既存の記録の誤りではありません。
+
+- `LetterDragItemWindow` の +9288 は「開いている」旗（1=開、0=閉）。
+- 0x2FF92C はセーブの番号 0〜7 を返し、8 は無効。紛らわしいのはラベル名 `vc_PLAYER_2_PPOFFSET`（F0388 の 70 行目と symbols）だけ。

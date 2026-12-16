@@ -1479,7 +1479,7 @@ V2-F018 MEDIUM: 手紙テンプレート(sub_22DE54/sub_22E0A8/sub_22E22C/sub_22
 0x005CD55C,repeatable,IDA-opus-5.5-F019 MEDIUM(静的): 属性コード -> byte_957A35[code]。花を植えられるマスか。モード 1（Player_PlantFlower 0x595FEC、種別 0x0C）が使う。Structure_StampFootprint はこれが 1 のマスで大物を消す。
 0x005CD574,line,IDA-opus-5.5-F019 LOW: モード 2（sub_5976F8 の種別 0x0D、アイテム 157）。byte_957D32 & 4 と地形の検査。マイデザインを敷く判定と推定。
 0x005CD574,repeatable,IDA-opus-5.5-F019 LOW: モード 2（sub_5976F8 の種別 0x0D、アイテム 157）。byte_957D32 & 4 と地形の検査。マイデザインを敷く判定と推定。
-0x005CD7D8,func,[ACNL-F0815] MEDIUM: エラー表示の開始。第1引数=エラー番号（+44）、第2引数=入力を止めるか（+4012）。state を 0 にする。
+0x005CD7D8,func,[ACNL-F0815] MEDIUM: エラー表示の開始。第1引数=エラー番号（+44）、第2引数=入力を止めるか（+4012）。state を 0 にする。戻り 1=開始、0=既に表示中（何も書かない）。
 0x005CD970,func,F-372 MEDIUM/static: ErrEulaMgr member-function-pointer dispatcher at [0x9483D8]+28/+32; called from 0x5CE29C in sub_5CE28C. Existing error callback sub_5CD9C0 uses a recursive try-lock before library-applet lifecycle. Candidate execution context for independent SWKBD study; NOT permission to replace error callbacks or a proven safe arbitrary-thread API.
 0x005CD9C0,func,"F-372: Original ARM offline tests confirm lock-failure returns without launch; lock-success calls 58C79C(0), 489554, conditional 5CDFEC for mapped wake 4/6, 58C7B0, then 138D30(ADF848). Lock/OS/app callback mocked. No hardware access in this phase."
 0x005CDAE4,func,[ACNL-F0815] MEDIUM: ErrEulaMgr が画面を出していて（state +16 が 0）、入力を止める指定（block_input +4012）なら真。入力の読み取り側は真のとき入力なしとして扱う。

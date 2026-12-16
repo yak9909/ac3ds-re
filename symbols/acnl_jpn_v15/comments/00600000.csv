@@ -511,7 +511,7 @@ IDA-gpt-6.1-sol-F002: MEDIUM追補: 0x691B94の丸めは((yaw+0x2000)&0xFFFF)>>1
 IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 入力品番を配置記録へそのまま保存（0x6928C0/0x6928D8）、クリアするのはflagsの向きbit。147/148/49を直渡しすると壁class5分岐を使う: 0x692230壁判定、0x6922A4/class5、0x692468適格セル、0x6924A8向き検査。任意床位置へは置けない。6/7/47は通常『へやにかざる』と同じ品番。
 IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁class4/5も入力層0のままrecord+7に保存し、品番変換なし。HHD壁探索のrot3/1/0/2をACNLの各壁へ対応。表には147/148/49等の壁用品番が必要。画面操作中のplayerX/Z=-1は既存非占有経路で、同じcallback引数（pattern0）を使う。全空き・隣接・壁側制約は維持。
 IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013 removes only catalog's exterior-based pre-gate0x5B3AC4. Actual wall capability uses this function's current map side/occupancy/rotation/footprint/class5 checks, with no house-exterior lookup. TryPut still returns record only, Spawn only after0.
-[ACNL-F0819] MEDIUM: 戻り 0=可、3=壁側の制約、4=置けない、5=壁家具の占有・向き。後ろの引数は プレイヤーのセル x・z、体の向きの四分円、探索の型 0..4。x か z が負ならプレイヤーの検査を省く。"
+[ACNL-F0819] MEDIUM: 戻り 0=可、3=壁側の制約（壁でない場合も）、4=置けない、5=壁家具の占有・向き・プレイヤーのセルとの重なり。後ろの引数は プレイヤーのセル x・z、体の向きの四分円、探索の型 0..4。x か z が負ならプレイヤーの検査（重なり・壁の向き・手前側・0x17C5A8）を全部省く。"
 0x006920CC,line,"IDA-opus-5.5-F103/F104 (HIGH: static + hardware test 3): one-cell try for the decorate put: (record, x, z, rot, item, layer, px, pz, prot, pattern) -> 0 = ok, fills the 12 B record (item / +4 x / +5 z / +6 rot / +7 layer / +8 flag). Writes no data."
 0x006920CC,repeatable,"IDA-opus-5.5-F103/F104 (HIGH: static + hardware test 3): one-cell try for the decorate put: (record, x, z, rot, item, layer, px, pz, prot, pattern) -> 0 = ok, fills the 12 B record (item / +4 x / +5 z / +6 rot / +7 layer / +8 flag). Writes no data.
 IDA-gpt-6.1-sol-F004 / MEDIUM追補: 探索起点とは別の引数playerX/playerZは、一方が負なら占有/距離制約用v18を0にする。プレイヤー実体が無い場合は負の番兵を渡せる。探索は同じ部屋/sceneで観測した実起点から行い、未観測の中心を仮定しない。"
@@ -565,7 +565,7 @@ IDA-gpt-6-F006 / GPT-6 MEDIUM correction: 6D102C attaches (old inherited Unregis
 0x006B02E8,repeatable,"Vapecord plugin ADDRESSES: SCARE_WHEN_TOO_CLOSE_OR_MISSING_WITH_NET
 他地域: USA=006B19B8  EUR=006B09F0  KOR=006AFE90
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x006B28A4,func,[ACNL-F0816] MEDIUM: 音を全部止める。第2引数が 1 なら SoundMgr +3165=1 と理由のビット 8、0 ならビット 4 だけ。
+0x006B28A4,func,[ACNL-F0816] MEDIUM: 音を全部止める。第2引数が 0 でなければ SoundMgr +3165=1 と理由のビット 8、0 ならビット 4 だけ。
 0x006B3D80,func,[ACNL-F0816] MEDIUM: 18 本の再生口を初期化し、SoundMgr +3165 を 0 に戻す。
 0x006B8CD8,func,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: R0=ItemID*, R1=元カテゴリ, R2=先カテゴリ。同じ相対索引へ変換: index=(id&0x7FFF)-表[元].firstId; id'=(id&0x8000)|(表[先].firstId+index)。先count以内のみ、範囲外は0x7FFE。flags半語は不変。カテゴリ不一致0、書換1。0x6B8D28..0x6B8D6CのARMとROMカテゴリ表/全691対往復計算を照合。"
 0x006B8EB4,line,"IDA-opus-5.5-F048 (MEDIUM static): ids <= 0xFD are remapped: some categories (11-17,20,27,28, id 0xC9) to (id-159)+table base, out of range -> 0x7FFE; others -> ItemToPlace (empty). Caller Item_NormalizeForPocket then accepts empty, so Inventory_AddItem 'succeeds' without adding. gohan PocketItem writes the raw id instead."

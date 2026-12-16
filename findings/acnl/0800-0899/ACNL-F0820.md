@@ -52,7 +52,7 @@ corrected_by: []
 
 ## 根拠
 
-- 状態を変える 2 か所は、vtable+144 が真なら AcFtr_ChangeState(actor, 6)、偽なら +1892 に 0x800 を立てる。0x570BD4 が準備の終わりに 0x800 を見て、ChangeState(6) か準備済みにする。
+- 状態を変える 2 か所（どちらも 0x4E4FD0 の中。0x4E5144 と 0x4E53B4 の呼び出し）は、vtable+144 が真なら AcFtr_ChangeState(actor, 6)、偽なら +1892 に 0x800 を立てる。0x570BD4 が準備の終わりに 0x800 を見て、ChangeState(6) か準備済みにする。
 - +102 は 0x5C3154・0x5C5200 がプレイヤーのアクターでも読む。
 - カメラの欄は 0x1A15B0 の計算と、既存の型・ACNL-F0437 が合う。
 

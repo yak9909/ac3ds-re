@@ -32,12 +32,13 @@ BsMenuItem の欄:
 | +41768 | LetterDragItemWindow へのポインタ |
 | +41780 | 組み立ての段（5=完了） |
 
-LetterDragItemWindow の欄:
+LetterDragItemWindow（9292 B）の欄:
 
 | 欄 | 意味 |
 |---|---|
 | +600 | Layout |
 | +632 | 根のペイン |
+| +932 | 背景の Layout へのポインタ（BsMenuItem の +7908） |
 | +976 | 付ける先の親のペイン |
 | +980 | 枠 692 B × 10 |
 | +7900 | 枠のグループ |
@@ -53,11 +54,12 @@ node: +12 当たりのペイン、+217 有効。**+221 の意味は LOW**（掴�
 ## 根拠
 
 - BsMenuItem_LoadStep 0x19F86C が +41780 を進め、0x19F950 で Ctor 0x31EA74、0x19FAE8 で AttachToPane 0x31F2B8 を呼ぶ。
-- Ctor が名前 `item_scrn_ltr`・`P_ltr`・`B_btn` を使う。
-- 開く処理は in のアニメを始めて +9288=1、閉じ終わりは受け取りを 0 にして +9288=0 を書く（0x31E4AC・0x31E590 の直前の関数）。
+- 0x19F86C が Heap_Alloc に 0x244C（9292 B）を渡し、確保した所を Ctor に渡す。+932 も 0x19F86C が書く。
+- Ctor が名前 `item_scrn_ltr`・`P_ltr` を使う。`B_btn` は 0x31E8D0（LetterDragItemWindow_SetupOpenButton）が使う。
+- +9288 に 1 を書くのは、in のアニメを始める 0x31E438 と、すぐに開いた状態にする 0x31E9DC。
+- +9288 に 0 を書くのは、out のアニメを始めて受け取りを 0 にする 0x31E500（閉じ始め）と Ctor。閉じ終わりの処理 0x31E4AC は +9288 を書かない。0x19CB74 などが読む。
 - node の +217 と +221 の初期値は ctor 0x2B72A0 で 1 と 0。当たりのペインは 0x2B6EC0 が書く。
 
 ## 反証条件・未確認点
 
-- LetterDragItemWindow の大きさ 9292 B は推定。
 - 実機では確かめていない。手紙の欄を開いた状態で +9288 が 0 なら誤り。

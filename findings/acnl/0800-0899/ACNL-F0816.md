@@ -37,7 +37,7 @@ corrected_by: []
 ## 根拠
 
 - `vtbl_SoundMgr_SingletonDisposer`。生成 0x121548、ctor 0x126738。
-- +3165 に 1 を書くのは 0x6B28A4 の第 2 引数が 1 のときだけ（経路 0x58C79C、呼び手 0x758EA0）。0 に戻すのは 0x6B3D80 と ctor。
+- +3165 に 1 を書くのは 0x6B28A4 の第 2 引数が 0 でないときだけ（経路 0x58C79C、呼び手 0x758EA0）。0 に戻すのは 0x6B3D80 と ctor。
 - 読み手 0x6B40B8・0x582518・0x5825C0・0x582658・0x582998・0x6B1AE4・0x6B1D78 は、0 でないと鳴らさずに戻る。
 - Game_PlaySound 0x58C7D4 は 0x6B40B8 に g_SoundMgr を渡す。
 

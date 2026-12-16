@@ -25,7 +25,7 @@ corrected_by: []
 
 - `InOutWindow_AddLayout` 0x1CBBA8 は `void (InOutWindow *self)`。+429 が 0 でなければ画面番号 0、0 なら 1 で LayoutMgr_AddLayout を呼ぶ。
 - `InOutWindow_Ctor` 0x1CBD9C は基底の ctor。大きさは 432 B。
-- 欄: +4 Layout、+416 今のアニメ、+428 初期化 0x1CBBE8 が 1 にする（意味は未確認）、+429 画面の選択。
+- 欄: +4 Layout（332 B）、+336・+376 アニメ（UiAnim 40 B × 2。役目は未確認）、+416 今のアニメ、+428 初期化 0x1CBBE8 が 1 にする（意味は未確認）、+429 画面の選択。
 
 ## 根拠
 

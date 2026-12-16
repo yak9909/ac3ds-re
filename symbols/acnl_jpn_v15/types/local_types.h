@@ -1156,282 +1156,6 @@ struct ItemSelectNameWindow
 };
 #pragma pack(pop)
 
-// type: LetterDragItemWindow
-#pragma pack(push, 2)
-struct LetterDragItemWindow
-{
-  void *vtbl;
-  const char *layout_name;
-  const char *attach_pane_name;
-  int unk_C;
-  unsigned __int8 arc_reader[584];
-  unsigned __int8 layout_head[32];
-  void *root_pane;
-  unsigned __int8 layout_rest[300];
-  UiAnim unk_anim_3A8;
-  void *parent_pane;
-  unsigned __int8 slots[6920];
-  AcnlDragIconGroupF010 slot_group;
-  unsigned __int8 unk_201C[280];
-  unsigned __int8 unk_2134[8];
-  unsigned __int8 state_machine[36];
-  UiAnim in_anim;
-  UiAnim out_anim;
-  UiAnim kind_anim;
-  AcnlPartsDragNodeF012 open_button;
-  AcnlDragIconGroupF012 button_group;
-  unsigned __int8 is_open;
-  unsigned __int8 unk_2449[3];
-};
-#pragma pack(pop)
-
-// type: ButtonActionControl
-#pragma pack(push, 2)
-struct ButtonActionControl
-{
-  void *vtbl;
-  unsigned __int8 unk_4[180];
-  unsigned int state_fn;
-  int state_adj;
-  unsigned __int8 unk_C0[20];
-  unsigned int flags;
-  unsigned __int8 unk_tail[12];
-};
-#pragma pack(pop)
-
-// type: ItemSelectWindow
-#pragma pack(push, 2)
-struct ItemSelectWindow
-{
-  void *vtbl;
-  unsigned __int8 unk_4[8];
-  unsigned int calc_fn;
-  int calc_adj;
-  int state_frame;
-  unsigned __int8 in_enter;
-  unsigned __int8 unk_19[3];
-  void *state_table;
-  int state_count;
-  unsigned __int8 unk_24[588];
-  unsigned __int8 layout[332];
-  unsigned __int8 rows[6][12];
-  unsigned __int8 unk_404[4];
-  unsigned __int8 anim_in[40];
-  unsigned __int8 anim_out[40];
-  unsigned __int8 unk_458[92];
-  void *base_pane;
-  void *unk_4B8;
-  int result_row;
-  int unk_4C0;
-  int unk_4C4;
-  int cancel_row;
-  unsigned __int8 cancelled;
-  unsigned __int8 unk_4CD[7];
-  float pos[3];
-  unsigned __int8 unk_4E0[1];
-  unsigned __int8 hand_was_shown;
-  unsigned __int8 unk_4E2[1];
-  unsigned __int8 restore_hand_on_close;
-  unsigned __int8 unk_4E4[4];
-  ButtonActionControl choice;
-};
-#pragma pack(pop)
-
-// type: script_ChoiceStandardItem
-struct script_ChoiceStandardItem
-{
-  AcnlItemSelectSystemPrefixF010 base;
-  ItemSelectWindow select_window;
-  unsigned __int8 unk_rest[1468];
-};
-
-// type: BsMenuItem
-#pragma pack(push, 2)
-struct BsMenuItem
-{
-  void *vtbl;
-  unsigned __int8 unk_4[36];
-  void *vtbl_1;
-  unsigned __int8 unk_2C[120];
-  void *state_vtbl;
-  unsigned __int8 unk_A8[8];
-  unsigned int state_calc_fn;
-  int state_calc_adj;
-  unsigned __int8 unk_B8[20];
-  int selected_slot;
-  int drag_target_index;
-  int name_target;
-  int unk_D8;
-  int unk_DC;
-  script_ChoiceStandardItem choice_item;
-  script_ChoiceStandardItem choice_item_2;
-  ItemSelectNameWindow name_window;
-  unsigned __int8 unk_1E96[6];
-  unsigned __int8 hang_on_wall;
-  unsigned __int8 unk_1E9D[19];
-  int hole_x;
-  int hole_z;
-  unsigned __int8 unk_1EB8[8];
-  unsigned __int8 item_drag_window[33520];
-  AcnlDragControlPrefixF010 drag_icon_control;
-  unsigned __int8 unk_drag_icon_rest[112];
-  LetterDragItemWindow *letter_window;
-  unsigned __int8 unk_A32C[8];
-  unsigned __int8 load_step;
-  unsigned __int8 unk_A335[3];
-};
-#pragma pack(pop)
-
-// type: ButtonActionNode
-#pragma pack(push, 2)
-struct ButtonActionNode
-{
-  unsigned __int8 unk_0[52];
-  void *vt_node;
-  unsigned __int8 unk_38[56];
-  unsigned __int8 anim_a[40];
-  unsigned __int8 anim_b[40];
-  unsigned __int8 unk_C0[4];
-  int shortcut;
-  int index;
-  unsigned int decide_se;
-  unsigned __int8 unk_D0[4];
-  __int16 next_se_param;
-  unsigned __int8 unk_D6[1];
-  unsigned __int8 selected;
-  unsigned __int8 unk_D8;
-  unsigned __int8 enabled;
-  unsigned __int8 play_decide_se;
-  unsigned __int8 unk_DB;
-  unsigned __int8 unk_DC[4];
-};
-#pragma pack(pop)
-
-// type: BsMenuMapList
-#pragma pack(push, 2)
-struct BsMenuMapList
-{
-  unsigned __int8 unk_0[4];
-  void *layout;
-  unsigned __int8 unk_8[4];
-  unsigned __int8 anims[6][40];
-  unsigned __int8 unk_FC[5736];
-  void *n_icon;
-  unsigned __int8 row_pos[228];
-  unsigned __int8 unk_184C[2516];
-  ButtonActionControl row_control;
-  ButtonActionNode node;
-  unsigned __int8 unk_23E4[1364];
-  void *select_band;
-  unsigned __int8 unk_tail[12];
-};
-#pragma pack(pop)
-
-// type: BsMenuRoomLightSwitch_T022
-struct BsMenuRoomLightSwitch_T022
-{
-  void *vtable;
-  unsigned __int8 unknown_004[52];
-  unsigned __int8 roomLightLayout[332]; ///< IDA-gpt-6.1-sol-F004 / 0x32592CのBuild/FindPaneとrom_lgt資源で照合。MEDIUM。
-  unsigned __int8 unknown_184[752];
-  void *angleGuidePane;                 ///< IDA-gpt-6.1-sol-F004 / 0x32592CのBuild/FindPaneとrom_lgt資源で照合。MEDIUM。
-};
-
-// type: BsShadowMapCommandEntry
-struct BsShadowMapCommandEntry
-{
-  unsigned int *commands;
-  unsigned int word_count;
-};
-
-// type: CameraViewPrefix
-#pragma pack(push, 1)
-/// [ACNL-F0762] MEDIUM; static producer/consumer evidence, no hardware. Partial prefix only; size is not complete class size.
-struct CameraViewPrefix
-{
-  unsigned __int8 unk_0[164];
-  float view_pass1024[3][4];
-  unsigned __int8 unk_D4[112];
-  float view_other_pass[3][4];
-};
-#pragma pack(pop)
-
-// type: CellPhoneKeyCycle
-struct CellPhoneKeyCycle
-{
-  unsigned __int8 unk_0[4];
-  unsigned __int16 chars[16];
-  int char_count;
-  int position;
-};
-
-// type: uint16_t
-typedef unsigned __int16 uint16_t;
-
-// type: u16
-typedef uint16_t u16;
-
-// type: uint8_t
-typedef unsigned __int8 uint8_t;
-
-// type: u8
-typedef uint8_t u8;
-
-// type: CodeSetHeader
-struct CodeSetHeader
-{
-  u8 name[8];
-  u16 version;
-  u16 padding[3];
-  u32 text_addr;
-  u32 text_size;
-  u32 ro_addr;
-  u32 ro_size;
-  u32 rw_addr;
-  u32 rw_size;
-  u32 text_size_total;
-  u32 ro_size_total;
-  u32 rw_size_total;
-  u32 padding2;
-  u64 program_id;
-};
-
-// type: NwLytPaneLink
-#pragma pack(push, 1)
-/// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
-struct NwLytPaneLink
-{
-  NwLytPaneLink *next;                  ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence.
-  NwLytPaneLink *prev;
-};
-#pragma pack(pop)
-
-// type: NwLytAnimationLinkList
-#pragma pack(push, 1)
-/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Empty sentinel points to its own address, not the count word.
-struct NwLytAnimationLinkList
-{
-  unsigned int count;
-  NwLytPaneLink sentinel;
-};
-#pragma pack(pop)
-
-// type: NwLytAnimationLink
-#pragma pack(push, 1)
-/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Sentinel stores only the first 8 bytes; real links are 0x10 bytes.
-struct NwLytAnimationLink
-{
-  NwLytPaneLink link;
-  NwLytAnimTransform *transform;
-  unsigned __int16 target_index;
-  unsigned __int8 disabled;
-  unsigned __int8 unk_F;
-};
-#pragma pack(pop)
-
-// type: NwLytDrawContext
-struct NwLytDrawContext;
-
 // type: NwLytDrawInfoVtable
 #pragma pack(push, 1)
 /// [ACNL-F0712] MEDIUM, static producer/consumer evidence.
@@ -1674,6 +1398,42 @@ struct NwLytDrawInfo
 };
 #pragma pack(pop)
 
+// type: NwLytPaneLink
+#pragma pack(push, 1)
+/// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
+struct NwLytPaneLink
+{
+  NwLytPaneLink *next;                  ///< [ACNL-F0710] MEDIUM, static producer/consumer evidence.
+  NwLytPaneLink *prev;
+};
+#pragma pack(pop)
+
+// type: NwLytAnimationLinkList
+#pragma pack(push, 1)
+/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Empty sentinel points to its own address, not the count word.
+struct NwLytAnimationLinkList
+{
+  unsigned int count;
+  NwLytPaneLink sentinel;
+};
+#pragma pack(pop)
+
+// type: NwLytAnimationLink
+#pragma pack(push, 1)
+/// [ACNL-F0716] MEDIUM: static producer/consumer evidence. Sentinel stores only the first 8 bytes; real links are 0x10 bytes.
+struct NwLytAnimationLink
+{
+  NwLytPaneLink link;
+  NwLytAnimTransform *transform;
+  unsigned __int16 target_index;
+  unsigned __int8 disabled;
+  unsigned __int8 unk_F;
+};
+#pragma pack(pop)
+
+// type: NwLytDrawContext
+struct NwLytDrawContext;
+
 // type: NwLytPaneVtable
 #pragma pack(push, 1)
 /// [ACNL-F0710] MEDIUM, static producer/consumer evidence.
@@ -1790,6 +1550,248 @@ struct SsysMaLayoutNode
   unsigned __int8 unk_138[20];
 };
 #pragma pack(pop)
+
+// type: LetterDragItemWindow
+#pragma pack(push, 2)
+/// [ACNL-F0818] MEDIUM: object size 9292 B (0x19F86C allocates 0x244C)。全体の型。中身の分からない欄は unk_。
+struct LetterDragItemWindow
+{
+  void *vtbl;
+  const char *layout_name;
+  const char *attach_pane_name;
+  int unk_C;
+  unsigned __int8 arc_reader[584];
+  unsigned __int8 layout_head[32];
+  void *root_pane;
+  unsigned __int8 layout_rest[296];
+  SsysMaLayoutNode *background_layout;
+  UiAnim unk_anim_3A8;
+  void *parent_pane;
+  unsigned __int8 slots[6920];
+  AcnlDragIconGroupF010 slot_group;
+  unsigned __int8 unk_201C[280];
+  unsigned __int8 unk_2134[8];
+  unsigned __int8 state_machine[36];
+  UiAnim in_anim;
+  UiAnim out_anim;
+  UiAnim kind_anim;
+  AcnlPartsDragNodeF012 open_button;
+  AcnlDragIconGroupF012 button_group;
+  unsigned __int8 is_open;
+  unsigned __int8 unk_2449[3];
+};
+#pragma pack(pop)
+
+// type: ButtonActionControl
+#pragma pack(push, 2)
+struct ButtonActionControl
+{
+  void *vtbl;
+  unsigned __int8 unk_4[180];
+  unsigned int state_fn;
+  int state_adj;
+  unsigned __int8 unk_C0[20];
+  unsigned int flags;
+  unsigned __int8 unk_tail[12];
+};
+#pragma pack(pop)
+
+// type: ItemSelectWindow
+#pragma pack(push, 2)
+struct ItemSelectWindow
+{
+  void *vtbl;
+  unsigned __int8 unk_4[8];
+  unsigned int calc_fn;
+  int calc_adj;
+  int state_frame;
+  unsigned __int8 in_enter;
+  unsigned __int8 unk_19[3];
+  void *state_table;
+  int state_count;
+  unsigned __int8 unk_24[588];
+  unsigned __int8 layout[332];
+  unsigned __int8 rows[6][12];
+  unsigned __int8 unk_404[4];
+  unsigned __int8 anim_in[40];
+  unsigned __int8 anim_out[40];
+  unsigned __int8 unk_458[92];
+  void *base_pane;
+  void *unk_4B8;
+  int result_row;
+  int unk_4C0;
+  int unk_4C4;
+  int cancel_row;
+  unsigned __int8 cancelled;
+  unsigned __int8 unk_4CD[7];
+  float pos[3];
+  unsigned __int8 unk_4E0[1];
+  unsigned __int8 hand_was_shown;
+  unsigned __int8 unk_4E2[1];
+  unsigned __int8 restore_hand_on_close;
+  unsigned __int8 unk_4E4[4];
+  ButtonActionControl choice;
+};
+#pragma pack(pop)
+
+// type: script_ChoiceStandardItem
+struct script_ChoiceStandardItem
+{
+  AcnlItemSelectSystemPrefixF010 base;
+  ItemSelectWindow select_window;
+  unsigned __int8 unk_rest[1468];
+};
+
+// type: BsMenuItem
+#pragma pack(push, 2)
+struct BsMenuItem
+{
+  void *vtbl;
+  unsigned __int8 unk_4[36];
+  void *vtbl_1;
+  unsigned __int8 unk_2C[120];
+  void *state_vtbl;
+  unsigned __int8 unk_A8[8];
+  unsigned int state_calc_fn;
+  int state_calc_adj;
+  unsigned __int8 unk_B8[20];
+  int selected_slot;
+  int drag_target_index;
+  int name_target;
+  int unk_D8;
+  int unk_DC;
+  script_ChoiceStandardItem choice_item;
+  script_ChoiceStandardItem choice_item_2;
+  ItemSelectNameWindow name_window;
+  unsigned __int8 unk_1E96[6];
+  unsigned __int8 hang_on_wall;
+  unsigned __int8 unk_1E9D[19];
+  int hole_x;
+  int hole_z;
+  unsigned __int8 unk_1EB8[8];
+  unsigned __int8 item_drag_window[33520];
+  AcnlDragControlPrefixF010 drag_icon_control;
+  unsigned __int8 unk_drag_icon_rest[112];
+  LetterDragItemWindow *letter_window;
+  unsigned __int8 unk_A32C[8];
+  unsigned __int8 load_step;
+  unsigned __int8 unk_A335[3];
+};
+#pragma pack(pop)
+
+// type: ButtonActionNode
+#pragma pack(push, 2)
+struct ButtonActionNode
+{
+  unsigned __int8 unk_0[52];
+  void *vt_node;
+  unsigned __int8 unk_38[56];
+  unsigned __int8 anim_a[40];
+  unsigned __int8 anim_b[40];
+  unsigned __int8 unk_C0[4];
+  int shortcut;
+  int index;
+  unsigned int decide_se;
+  unsigned __int8 unk_D0[4];
+  __int16 next_se_param;
+  unsigned __int8 unk_D6[1];
+  unsigned __int8 selected;
+  unsigned __int8 unk_D8;
+  unsigned __int8 enabled;
+  unsigned __int8 play_decide_se;
+  unsigned __int8 unk_DB;
+  unsigned __int8 unk_DC[4];
+};
+#pragma pack(pop)
+
+// type: BsMenuMapList
+#pragma pack(push, 2)
+struct BsMenuMapList
+{
+  unsigned __int8 unk_0[4];
+  void *layout;
+  unsigned __int8 unk_8[4];
+  unsigned __int8 anims[6][40];
+  unsigned __int8 unk_FC[5736];
+  void *n_icon;
+  unsigned __int8 row_pos[228];
+  unsigned __int8 unk_184C[2516];
+  ButtonActionControl row_control;
+  ButtonActionNode node;
+  unsigned __int8 unk_23E4[1364];
+  void *select_band;
+  unsigned __int8 unk_tail[12];
+};
+#pragma pack(pop)
+
+// type: BsMenuRoomLightSwitch_T022
+struct BsMenuRoomLightSwitch_T022
+{
+  void *vtable;
+  unsigned __int8 unknown_004[52];
+  unsigned __int8 roomLightLayout[332]; ///< IDA-gpt-6.1-sol-F004 / 0x32592CのBuild/FindPaneとrom_lgt資源で照合。MEDIUM。
+  unsigned __int8 unknown_184[752];
+  void *angleGuidePane;                 ///< IDA-gpt-6.1-sol-F004 / 0x32592CのBuild/FindPaneとrom_lgt資源で照合。MEDIUM。
+};
+
+// type: BsShadowMapCommandEntry
+struct BsShadowMapCommandEntry
+{
+  unsigned int *commands;
+  unsigned int word_count;
+};
+
+// type: CameraViewPrefix
+#pragma pack(push, 1)
+/// [ACNL-F0762] MEDIUM; static producer/consumer evidence, no hardware. Partial prefix only; size is not complete class size.
+struct CameraViewPrefix
+{
+  unsigned __int8 unk_0[164];
+  float view_pass1024[3][4];
+  unsigned __int8 unk_D4[112];
+  float view_other_pass[3][4];
+};
+#pragma pack(pop)
+
+// type: CellPhoneKeyCycle
+struct CellPhoneKeyCycle
+{
+  unsigned __int8 unk_0[4];
+  unsigned __int16 chars[16];
+  int char_count;
+  int position;
+};
+
+// type: uint16_t
+typedef unsigned __int16 uint16_t;
+
+// type: u16
+typedef uint16_t u16;
+
+// type: uint8_t
+typedef unsigned __int8 uint8_t;
+
+// type: u8
+typedef uint8_t u8;
+
+// type: CodeSetHeader
+struct CodeSetHeader
+{
+  u8 name[8];
+  u16 version;
+  u16 padding[3];
+  u32 text_addr;
+  u32 text_size;
+  u32 ro_addr;
+  u32 ro_size;
+  u32 rw_addr;
+  u32 rw_size;
+  u32 text_size_total;
+  u32 ro_size_total;
+  u32 rw_size_total;
+  u32 padding2;
+  u64 program_id;
+};
 
 // type: CommonScrollBar
 #pragma pack(push, 4)
@@ -2114,6 +2116,7 @@ struct DmaConfig
 
 // type: DragIconGroupSetupParams
 #pragma pack(push, 2)
+/// [ACNL-F0819] MEDIUM: object size 44 B (11 words). 0x22C88C の引数の全体。
 struct DragIconGroupSetupParams
 {
   ArcResAccReader *select_arc;
@@ -2441,10 +2444,13 @@ struct IPCStaticBuffer
 
 // type: InOutWindow
 #pragma pack(push, 2)
+/// [ACNL-F0817] MEDIUM: object size 432 B (ctor 0x1CBD9C)。全体の型。
 struct InOutWindow
 {
   void *vtbl;
-  unsigned __int8 layout[412];
+  SsysMaLayoutNode layout;
+  UiAnim unk_anim_150;
+  UiAnim unk_anim_178;
   UiAnim *current_anim;
   void *unk_1A4;
   void *unk_1A8;
@@ -3358,6 +3364,7 @@ enum ServiceOp
 
 // type: SoundMgr
 #pragma pack(push, 2)
+/// [ACNL-F0816] MEDIUM: object size 3556 B (0x121548 allocates 0xDE4)。全体の型だが、欄は一部だけ判明（残りは unk_）。
 struct SoundMgr
 {
   unsigned __int8 unk_0[3092];
@@ -3686,6 +3693,7 @@ union __attribute__((aligned(8))) __n64
 
 // type: applet_ErrEulaMgrPrefix
 #pragma pack(push, 2)
+/// [ACNL-F0815] MEDIUM: object size 4020 B (0x5CDE78 allocates 0xFB4)。全体の大きさだが、欄は一部だけ判明（残りは unk_）。
 struct applet_ErrEulaMgrPrefix
 {
   unsigned __int8 unk_0[16];
@@ -3698,7 +3706,7 @@ struct applet_ErrEulaMgrPrefix
   int error_code;
   unsigned __int8 unk_30[3964];
   unsigned __int8 block_input;
-  unsigned __int8 unk_FAD[3];
+  unsigned __int8 unk_FAD[7];
 };
 #pragma pack(pop)
 

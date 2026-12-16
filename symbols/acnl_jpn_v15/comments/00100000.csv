@@ -964,7 +964,7 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 shared setter hook only owned 
 0x001C5A58,repeatable,[ACNL-F0778] MEDIUM/static: Prototype verified against exported ARM and callers.
 0x001C86E8,line,FaderMoment::Update — 待ちゼロで即完了 (F-51)。これが「瞬間」フェーダの実体。
 0x001C86E8,repeatable,FaderMoment::Update — 待ちゼロで即完了 (F-51)。これが「瞬間」フェーダの実体。
-0x001CBBA8,func,"IDA-gpt-6.1-sol-F015 MEDIUM: submits wrapper's embedded outer Layout at this+4 to LayoutMgr, screen selected by byte+429. Editor_SubmitLayouts invokes this at editor+660 so outer Layout editor+664. Owner class identity unresolved; preserve sub_ name until RTTI/vtable identity found.
+0x001CBBA8,func,"IDA-gpt-6.1-sol-F015 MEDIUM: submits wrapper's embedded outer Layout at this+4 to LayoutMgr, screen selected by byte+429. Editor_SubmitLayouts invokes this at editor+660 so outer Layout editor+664.
 [ACNL-F0817] MEDIUM: InOutWindow の Layout(+4) を描画に登録する。+429 が 0 でなければ画面 0、0 なら画面 1。"
 0x001CBD9C,func,[ACNL-F0817] MEDIUM: vtbl_InOutWindow を書く基底の ctor。
 0x001CF090,line,"IDA-opus-5.5-F028: PlayerModel_CreateFromProfile(pm, profile, a3, maskbit, a5, a6) = CreateStep(pm, profile+4, !(profile+21946&1), ...)。人形 AcNpcDemoDollPlayer 0x2ECB30 は (pm, profile, 0, (profile+22286>>6)&1, 0, 4)。"
