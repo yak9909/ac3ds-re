@@ -471,6 +471,7 @@ address,size,name,type,confidence,source,refs
 0x00949D88,1,g_BsMenuTabCloseSelectionFlag,unsigned __int8,MEDIUM,analysis,ACNL-F0756
 0x0094A010,4,vc_CURRENT_OPEN_TPC_MENU,,,legacy-idb,
 0x0094A02C,4,g_BsMenuRoomLightSwitch,BsMenuRoomLightSwitch_T022 *,,legacy-idb,
+0x0094A374,4,g_BsPlayerMgr,void *,,analysis,ACNL-F0824
 0x0094A3D0,4,g_RoomTransitionRequestAndCurrentKind,struct RoomTransitionKindPair,,legacy-idb,
 0x0094A44C,4,g_BsShadowMapMgr,void *,MEDIUM,analysis,ACNL-F0794
 0x0094A458,4,g_BsShadowMapCommands,BsShadowMapCommandEntry *,MEDIUM,analysis,ACNL-F0794
@@ -488,8 +489,11 @@ address,size,name,type,confidence,source,refs
 0x0094C704,4,vc_ISLPOINTER,struct IslandRuntimeData *,,legacy-idb,
 0x0094C9C8,4,g_FontMgr,void *,MEDIUM,analysis,ACNL-F0752
 0x0094CA08,20,g_FurnitureFootprintDescriptors,const FurnitureFootprintDescriptorPrefix_F016 *[5],,legacy-idb,
+0x0094CA2C,1,g_RenderActiveScene,unsigned __int8,,analysis,ACNL-F0821
 0x0094CA30,4,g_GfxAllocator,,,legacy-idb,
+0x0094CA44,4,g_RenderContext,GfxRenderContext *,,analysis,ACNL-F0821
 0x0094CA48,4,g_DrawContext,,,legacy-idb,
+0x0094CA58,4,g_CurrentSceneCamera,GfxCamera *,,analysis,ACNL-F0821
 0x0094CA60,4,g_TypeNode_g3d_FuncNode,,,legacy-idb,
 0x0094CC48,4,g_ParentHeap,void **,,analysis,ACNL-F0765
 0x0094CC68,4,g_BsStrcMgrParentHeap,SeadExpHeapPrefix *,MEDIUM,analysis,ACNL-F0801
@@ -504,7 +508,7 @@ address,size,name,type,confidence,source,refs
 0x0095133B,1,g_NextRoomId,,,legacy-idb,
 0x009515F0,296,g_RoomInternalNames,char *[74],,legacy-idb,
 0x00955F8C,4,g_GardenSaveBasePtr,AcnlGardenSavePrefix *,MEDIUM,analysis,ACNL-F0746;ACNL-F0748
-0x00955FF4,4,,struct ItemID,,legacy-idb,
+0x00955FF4,4,g_EmptyItem,ItemID,,analysis,ACNL-F0824
 0x00956231,1,g_VillagerDailyUpdateGuard,unsigned __int8,MEDIUM,analysis,ACNL-F0749
 0x009563EC,4,vc_EXGAMEDATA,,,legacy-idb,
 0x009563F4,4,vc_MAX,,,legacy-idb,
@@ -518,6 +522,9 @@ address,size,name,type,confidence,source,refs
 0x0096EA94,4,g_GpuCmdPtr,unsigned int *,,legacy-idb,
 0x0096EA98,4,g_GpuCmdEnd,unsigned int *,,legacy-idb,
 0x0096EBC8,748,g_SystemConfigCountryIsoCodes,const char *[187],,legacy-idb,
+0x0096F088,4,g_GfxColorWriteAccess,unsigned int,,analysis,ACNL-F0824
+0x0096F08C,4,g_GfxDepthReadAccess,unsigned int,,analysis,ACNL-F0824
+0x0096F090,4,g_GfxDepthWriteAccess,unsigned int,,analysis,ACNL-F0824
 0x0096F0D4,4,g_TypeNode_nwgfx_Model,,,legacy-idb,
 0x0096F0F0,4,g_TypeNode_nwgfx_TransformNode,,,legacy-idb,
 0x0096F150,4,g_LayoutAllocator,SsysMaAllocator *,MEDIUM,analysis,ACNL-F0713
