@@ -82,6 +82,7 @@ IDA-gpt-6-T008 (2026-10-12 user correction; gohan integration): CORRECTION to F0
 他地域: USA=00951030  EUR=0095002C  KOR=0094902C
 （プラグイン作者のラベル。検証済みの識別ではない）
 IDA-gpt-6.1-sol-F004 / MEDIUM: 旧名vc_DATA（Vapecord由来）。BsMenuRoomLightSwitch_Setupがthisを登録しTeardownが0へ戻す。vtable=0x8EF3A8。"
+0x0094A374,line,[ACNL-F0824] BsPlayerMgr へのポインタ。+24 が部品の管理役。
 0x0094A3D0,line,"★F-358: 遷移の種別／要求。0xFFFF = 要求なし、通常の部屋変更は 1。
 Room_SetTransitionKind(0x00605F14) が書き、Room_PollTransitionRequest(0x00605FA4) が 0xFFFF へ戻す。実機確認済
 IDA-gpt-6-F001 (gpt-6): Two u16 fields, not one room ID: requested transition kind at +0 (0xFFFF=no pending request), current transition kind at +2. Room_SetTransitionKind stores request; Room_PollTransitionRequest copies current to +4, request to current, then clears request. AR word 0x00010001 sets both kinds=1."
@@ -112,6 +113,8 @@ IDA-gpt-6-T008 (2026-10-12 user correction; gohan integration): CORRECTION to F0
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0094C9C8,repeatable,"[ACNL-F0752] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. font::Mgr singleton. Structure not defined; void* intentionally. Init 52D418, consumer Font_GetLoadedFont and Font_GetNameString."
 0x0094CA08,line,"IDA-gpt-6.1-sol-F001 / MEDIUM: 5個のFurnitureFootprint descriptorポインタ。descriptor+0..12=4方向セル列int32(dx,dz)*、+16=u8セル数。0x744BFC/0x744BDCの添字とcode.bin原本で独立照合。"
+0x0094CA2C,line,[ACNL-F0821] 今描く Scene。0=世界 1=メニューの3D。
+0x0094CA2D,line,[ACNL-F0821] メニュー Scene 切替で退避する値。意味は未確認。
 0x0094CA30,line,"★★g_GfxAllocator — **ssys::ma::Allocator**（vtbl 0x9006A4）— F-164
 
 Render_InitGlobal(0x4E97CC) で構築される:
@@ -137,6 +140,7 @@ vtable（4 スロットのみ）:
   根拠: Render_InitGlobal で g_DrawContext をこのアロケータから作っており、
   実機でその drawctx は **0x32FF62EC**だった。
   F-124 で 0x30000000+ の窓は"
+0x0094CA44,line,[ACNL-F0821] 描画の文脈へのポインタ。
 0x0094CA48,line,"g_DrawContext — 描画コンテキストらしきグローバル (F-107)。confidence MEDIUM。
 根拠: Scene_DrawLayers が
   メッシュ提出   sub_48D26C(g_DrawContext, mesh, model)
@@ -145,6 +149,7 @@ vtable（4 スロットのみ）:
 ★FuncNode のコールバック内ではこれを使って描画できる。
 実例 sub_188340: ユーザーデータのキュー（+148 件数 / +156 配列）から
   オブジェクトを取り出し、各々の vtable+8 を g_DrawContext で呼んでいる。"
+0x0094CA58,line,[ACNL-F0821] Render_DrawSceneIndexed が結んだカメラ。
 0x0094CA60,line,"★g_TypeNode_g3d_FuncNode — g3d::FuncNode の型ノード (F-107)。
 ★**2 経路から確定した:**
   Scene_DrawLayers(0x4EB840) がこれと一致するノードでコールバックを呼ぶ
@@ -186,6 +191,7 @@ IDA-gpt-6-F001 (gpt-6): Next room ID requested by Room_RequestChange, committed 
 0x00955F8C,line,IDA-gpt-6-sol-F006: runtime pointer to garden save allocation. Save_GetTownBase returns this pointer plus 0x80. Receiver-side value must be measured before assessing out-of-town transfer offsets.
 0x00955F8C,repeatable,"[ACNL-F0746] [ACNL-F0748] MEDIUM; pointer to garden allocation prefix, not to town+0x80. Type stops at +0x6AE40; full save size unknown.
 "
+0x00955FF4,line,[ACNL-F0824] 空の品 ItemID。
 0x00956231,repeatable,"[ACNL-F0749] MEDIUM: u8 guard for Villager_DailyUpdateOnce. Nonzero suppresses unforced execution. Set to 1 before body, reset to 0 at 0x110CF4 and 0x10F1CC. Not a completion flag or a boot-lifetime latch."
 0x009563EC,repeatable,"Vapecord plugin ADDRESSES: EXGAMEDATA
 他地域: USA=0095D3F4  EUR=0095C3EC  KOR=009553EC
@@ -245,6 +251,9 @@ confidence **HIGH**（静的 + 実機観測。F-102）。
 ★自前で足すときもこの上限を超えないこと。
 実測では 1MB 中 0x1BC80 程度しか使っておらず、空きは約 900KB。"
 0x0096EBC8,line,"[IDA-gpt-6-F001] 0xBB nullable country ISO string pointers, stride 4 from SystemConfig_GetCountryIsoCode index instruction. Full IDB table bytes match SHA-verified current code.bin. Evidence: work/evidence/cheat_semantics/country_codes.json."
+0x0096F088,line,[ACNL-F0824] GPU の色書き込みの設定 (レジスタ対応は推定)。
+0x0096F08C,line,[ACNL-F0824] GPU の深度読みの設定。
+0x0096F090,line,[ACNL-F0824] GPU の深度書きの設定。
 0x0096F0D4,line,"★g_TypeNode_nwgfx_Model — nw::gfx::Model の型ノード (F-108)。
 根拠: vtbl_nw_gfx_Model(0x8FBD00) の slot2 = nwgfx_Model_GetTypeNode(0x73AFCC) が
   このアドレスを返す。

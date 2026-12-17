@@ -44,6 +44,8 @@ struct AcnlWordFix65F011;
 struct ArcResAccReader;
 struct AttachProcessEvent;
 struct AttachThreadEvent;
+struct BankHandle;
+struct BankTable;
 struct BsMenuItem;
 struct BsMenuMapList;
 struct BsMenuRoomLightSwitch_T022;
@@ -78,6 +80,8 @@ struct FieldActionActive;
 struct FieldObjDef;
 struct FpuRegisters;
 struct FurnitureFootprintDescriptorPrefix_F016;
+struct GfxCamera;
+struct GfxRenderContext;
 struct GohanItemActionPmf8;
 struct GohanNativeDate;
 struct GpuCmdListStoragePrefix;
@@ -145,6 +149,11 @@ struct OutputStringEvent;
 struct PageInfo;
 struct PlayerC4ArgumentBlock;
 struct PlayerC5ArgumentBlock;
+struct PlayerFaceSlot;
+struct PlayerHeadSlot;
+struct PlayerLookRecord;
+struct PlayerModel;
+struct PlayerPartBanks;
 struct PlayerStateContextPrefix;
 struct RecursiveLock;
 struct RoomCameraInterpolation16;
@@ -723,19 +732,41 @@ enum AcnlFurnitureState_F016
   FtrStateDestroyImmediately_F016 = 0x7,
 };
 
+// type: PlayerLookRecord
+#pragma pack(push, 1)
+struct PlayerLookRecord
+{
+  unsigned __int8 hair_style;
+  unsigned __int8 hair_color;
+  unsigned __int8 face;
+  unsigned __int8 eye_color;
+  unsigned __int8 tan;
+  unsigned __int8 unk_5;
+  struct ItemID outfit[8];
+  unsigned __int8 unk_26;
+};
+#pragma pack(pop)
+
 // type: AcnlPlayerSave
 #pragma pack(push, 4)
-/// [ACNL-F0746] [ACNL-F0747] MEDIUM; 0xA480-byte resident/cache record stride. Only four resource fields are interpreted; unk_* is padding, not a claim about other save fields.
 struct AcnlPlayerSave
 {
-  unsigned __int8 unk_0[27532];
-  AcnlEncryptedValueF010 bank;          ///< [ACNL-F0747] +0x6B8C savings; add helper cap 999999999.
+  unsigned __int8 unk_0[4];
+  struct PlayerLookRecord look;
+  unsigned __int8 unk_2B[21613];
+  unsigned __int8 mii[168];
+  unsigned __int8 unk_5540[122];
+  unsigned __int8 gender_flags;
+  unsigned __int8 unk_55BB[339];
+  unsigned __int8 mii_mask_flags;
+  unsigned __int8 unk_570F[5245];
+  AcnlEncryptedValueF010 bank;
   unsigned __int8 unk_6B94[8];
-  AcnlEncryptedValueF010 medals;        ///< [ACNL-F0747] +0x6B9C island medals; add helper cap 99999 (not proof of every UI limit).
+  AcnlEncryptedValueF010 medals;
   unsigned __int8 unk_6BA4[868];
-  AcnlEncryptedValueF010 wallet;        ///< [ACNL-F0747] +0x6F08 wallet bells; native wallet setters cap 99999.
+  AcnlEncryptedValueF010 wallet;
   unsigned __int8 unk_6F10[7692];
-  AcnlEncryptedValueF010 meow_coupons;  ///< [ACNL-F0747] +0x8D1C MEOW coupons; add helper cap 99999; pending rewards occupy separate following fields.
+  AcnlEncryptedValueF010 meow_coupons;
   unsigned __int8 unk_8D24[5980];
 };
 #pragma pack(pop)
@@ -1123,6 +1154,26 @@ struct AttachThreadEvent
 
 // type: BOOL
 typedef int BOOL;
+
+// type: BankTable
+#pragma pack(push, 2)
+struct BankTable
+{
+  void *vtbl;
+  unsigned int slot_count;
+  unsigned __int16 used_count;
+  __int16 last_index;
+};
+#pragma pack(pop)
+
+// type: BankHandle
+#pragma pack(push, 2)
+struct BankHandle
+{
+  struct BankTable *table;
+  int index;
+};
+#pragma pack(pop)
 
 // type: ItemSelectNameWindow
 #pragma pack(push, 2)
@@ -2381,6 +2432,36 @@ struct FurnitureFootprintDescriptorPrefix_F016
 };
 #pragma pack(pop)
 
+// type: GfxCamera
+#pragma pack(push, 2)
+struct GfxCamera
+{
+  unsigned __int8 unk_0[328];
+  float view[3][4];
+  unsigned __int8 unk_178[48];
+  float projection[4][4];
+};
+#pragma pack(pop)
+
+// type: GfxRenderContext
+#pragma pack(push, 2)
+struct GfxRenderContext
+{
+  unsigned __int8 unk_0[32];
+  void *material;
+  unsigned __int8 unk_24[4];
+  struct GfxCamera *camera;
+  unsigned __int8 unk_2C[20];
+  unsigned __int8 light_state[96];
+  void *fog;
+  void *unk_A4;
+  unsigned __int8 unk_A8[16];
+  int unk_B8;
+  unsigned __int8 unk_BC[68];
+  unsigned int state_keys[11];
+};
+#pragma pack(pop)
+
 // type: GohanItemActionPmf8
 #pragma pack(push, 2)
 struct GohanItemActionPmf8
@@ -3002,6 +3083,101 @@ struct PlayerC5ArgumentBlock
   unsigned __int8 repeat_count_limit;
   unsigned __int8 unknown_06;
   unsigned __int8 unknown_07;
+};
+#pragma pack(pop)
+
+// type: PlayerFaceSlot
+#pragma pack(push, 2)
+struct PlayerFaceSlot
+{
+  unsigned __int8 unk_0[20];
+  unsigned __int8 loader[264];
+};
+#pragma pack(pop)
+
+// type: PlayerHeadSlot
+#pragma pack(push, 2)
+struct PlayerHeadSlot
+{
+  unsigned __int8 unk_0[36];
+  void *load_target;
+  unsigned __int8 unk_28[20];
+  int loading;
+  unsigned __int8 loaded_keys[2][20];
+  unsigned __int8 unk_68[564];
+  void *face_slot_a;
+  void *face_slot_b;
+  unsigned __int8 unk_2A4[628];
+};
+#pragma pack(pop)
+
+// type: PlayerModel
+#pragma pack(push, 2)
+struct PlayerModel
+{
+  void *vtbl;
+  unsigned __int8 unk_4[116];
+  unsigned __int8 body_node[204];
+  struct BankHandle body;
+  struct BankHandle face_a;
+  struct BankHandle face_b;
+  struct BankHandle head;
+  struct BankHandle part_356;
+  struct BankHandle part_364;
+  struct BankHandle part_372;
+  struct BankHandle part_380;
+  struct BankHandle part_388;
+  struct BankHandle part_396;
+  struct BankHandle part_404;
+  struct BankHandle part_412;
+  struct BankHandle part_420;
+  struct BankHandle part_428;
+  struct BankHandle part_436;
+  unsigned __int8 unk_1BC[4];
+  int tan;
+  struct PlayerLookRecord *look;
+  unsigned __int8 state_flags;
+  unsigned __int8 unk_1C9[55];
+  struct ItemID outfit[8];
+  unsigned __int8 unk_220[4];
+  unsigned __int8 hair_style;
+  unsigned __int8 unk_225[3];
+  unsigned int hair_color;
+  unsigned int eye_color;
+  unsigned __int8 unk_230[12];
+  float unk_23C;
+  float unk_240;
+  unsigned __int8 unk_244[44];
+};
+#pragma pack(pop)
+
+// type: PlayerPartBanks
+#pragma pack(push, 2)
+struct PlayerPartBanks
+{
+  struct BankTable body;
+  unsigned __int8 unk_C[144];
+  struct BankTable face;
+  unsigned __int8 unk_A8[3980];
+  struct BankTable head;
+  unsigned __int8 unk_1040[9132];
+  struct BankTable bank_13292;
+  unsigned __int8 unk_33F8[8376];
+  struct BankTable bank_21680;
+  unsigned __int8 unk_54BC[8656];
+  struct BankTable bank_30348;
+  unsigned __int8 unk_7698[8656];
+  struct BankTable bank_39016;
+  unsigned __int8 unk_9874[8348];
+  struct BankTable bank_47376;
+  unsigned __int8 unk_B91C[4484];
+  struct BankTable bank_51872;
+  unsigned __int8 unk_CAAC[8740];
+  struct BankTable bank_60624;
+  unsigned __int8 unk_ECDC[15516];
+  struct BankTable bank_76152;
+  unsigned __int8 unk_12984[284];
+  struct BankTable bank_76448;
 };
 #pragma pack(pop)
 

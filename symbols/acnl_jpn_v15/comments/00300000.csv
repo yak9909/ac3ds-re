@@ -45,6 +45,7 @@ IDA-gpt-6-F004 (MEDIUM; native ARM + independent input/source/F041 evidence; 202
 0x00305F54,repeatable,"Vapecord plugin ADDRESSES: GAME_2_GTYPE
 他地域: USA=00305ED8  EUR=00305ED8  KOR=00305F24
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00305F6C,func,[ACNL-F0823] 自分の通信番号を返す。
 0x00305F6C,line,"IDA-gpt-6-sol-F007: public own-player index helper; returns Net_GetLocalPlayerIndex only while both manager+0x132AC and +0x132AE flags are nonzero, else 0. Thus room=0 slot=0 observations alone do not prove both peers' net slots are 0."
 0x00305F6C,repeatable,"Vapecord plugin ADDRESSES: A_GETONLINEPLAYERINDEX
 他地域: USA=00305EF0  EUR=00305EF0  KOR=00305F3C

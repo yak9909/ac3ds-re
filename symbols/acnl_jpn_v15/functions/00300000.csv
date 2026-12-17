@@ -23,7 +23,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x003055CC,64,FurnitureItem_GetFootprintKind,,,legacy-idb,,
 0x00305688,328,Item_GetSellPrice,int __fastcall(const ItemID *item),,analysis,ACNL-F0812,
 0x00305F54,20,vc_GAME_2_GTYPE,,,legacy-idb,,
-0x00305F6C,12,vc_A_GETONLINEPLAYERINDEX,,,legacy-idb,,
+0x00305F6C,12,vc_A_GETONLINEPLAYERINDEX,int __fastcall(),,legacy-idb,,
 0x00307D00,4,j_Villager_DayChangeMoveInOut,,,legacy-idb,,
 0x00308110,8,vc_ROOMDAT,,,legacy-idb,,
 0x003081C8,60,vc_SETNPCFUNC,,,legacy-idb,,

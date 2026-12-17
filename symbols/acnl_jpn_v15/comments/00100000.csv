@@ -284,6 +284,7 @@ GpuCmd_Advance(bytes) — g_GpuCmdPtr を bytes 進めて新しい値を返す (
 
 ※高頻度（秒 700 回超）なので **breakpoint を置かないこと**。
   キューをメモリから直接読めば同じことが分かる (F-103)。"
+0x0012EC54,func,"[ACNL-F0823] (dst, src, bytes)。"
 0x0012EC54,line,"Mem_CopyBytes(dst, src, bytes) — バイト粒度の memcpy (F-115)。
 サイズ 8 以下を完全展開し、それ以上は loc_12ED1C へ。
 
@@ -873,6 +874,7 @@ IDA-opus-5.5-F015 MEDIUM(静的): 目標 +276..（基準 xyz, ずれ xyz, 角 u1
 0x001ABA38,repeatable,"Vapecord plugin ADDRESSES: OVERWRITEINSTANCE
 他地域: USA=001ABADC  EUR=001ABAFC
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x001AC1E8,func,[ACNL-F0822] 体の片付け。
 0x001ACD5C,repeatable,"Vapecord plugin ADDRESSES: PLAYER
 他地域: USA=001ACE00  EUR=001ACE20
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -967,20 +969,30 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 shared setter hook only owned 
 0x001CBBA8,func,"IDA-gpt-6.1-sol-F015 MEDIUM: submits wrapper's embedded outer Layout at this+4 to LayoutMgr, screen selected by byte+429. Editor_SubmitLayouts invokes this at editor+660 so outer Layout editor+664.
 [ACNL-F0817] MEDIUM: InOutWindow の Layout(+4) を描画に登録する。+429 が 0 でなければ画面 0、0 なら画面 1。"
 0x001CBD9C,func,[ACNL-F0817] MEDIUM: vtbl_InOutWindow を書く基底の ctor。
+0x001CE8D8,func,[ACNL-F0822] 第3引数の意味は未確認。
+0x001CEC10,func,[ACNL-F0822] 3x4 行列を人形に設定する。
+0x001CF090,func,"[ACNL-F0822] 引数 (pm, profile, a4, miiMask, bothFaces, onlineIndex)。"
 0x001CF090,line,"IDA-opus-5.5-F028: PlayerModel_CreateFromProfile(pm, profile, a3, maskbit, a5, a6) = CreateStep(pm, profile+4, !(profile+21946&1), ...)。人形 AcNpcDemoDollPlayer 0x2ECB30 は (pm, profile, 0, (profile+22286>>6)&1, 0, 4)。"
 0x001CF090,repeatable,"IDA-opus-5.5-F028: PlayerModel_CreateFromProfile(pm, profile, a3, maskbit, a5, a6) = CreateStep(pm, profile+4, !(profile+21946&1), ...)。人形 AcNpcDemoDollPlayer 0x2ECB30 は (pm, profile, 0, (profile+22286>>6)&1, 0, 4)。"
+0x001CF0D8,func,"[ACNL-F0822] 引数 (pm, look, isBoy, a4, miiMask, bothFaces, onlineIndex)。a4 の意味は未確認。"
 0x001CF0D8,line,IDA-opus-5.5-F028: PlayerModel_CreateStep。毎フレーム呼ぶ。初回 pm+456|=2 で PlayerModel_Setup、顔の読み込み待ち、済むと pm+456|=4 で vt[4] を呼び 1。読み込み中は 0。
 0x001CF0D8,repeatable,IDA-opus-5.5-F028: PlayerModel_CreateStep。毎フレーム呼ぶ。初回 pm+456|=2 で PlayerModel_Setup、顔の読み込み待ち、済むと pm+456|=4 で vt[4] を呼び 1。読み込み中は 0。
+0x001CF474,func,[ACNL-F0822] 引数の型は PlayerModel / PlayerLookRecord。
 0x001CF474,line,"IDA-opus-5.5-F028: PlayerModel_Setup(pm, appearance=profile+4, a3, a4, a5, a6)。pm+452=appearance、pm+512.. 服 8 枠 = appearance+6..、PlayerAppearance_Set(pm+548, 髪型[0], 髪色[1], 目の色[3], ...)、全バンクを BankTable_Acquire、PlayerModel_CreateBody。頭の枠に appearance のポインタを渡す（PlayerHeadBank_SetSources）ので、髪型は読み込み時に appearance から読まれる。"
 0x001CF474,repeatable,"IDA-opus-5.5-F028: PlayerModel_Setup(pm, appearance=profile+4, a3, a4, a5, a6)。pm+452=appearance、pm+512.. 服 8 枠 = appearance+6..、PlayerAppearance_Set(pm+548, 髪型[0], 髪色[1], 目の色[3], ...)、全バンクを BankTable_Acquire、PlayerModel_CreateBody。頭の枠に appearance のポインタを渡す（PlayerHeadBank_SetSources）ので、髪型は読み込み時に appearance から読まれる。"
 0x001D0AEC,line,IDA-opus-5.5-F029: 毎フレームの部品更新（旧ラベル vc_UPDATETANOFFSET = Vapecord の用途名）。帽子・頭・アクセ・道具・下・上・脚・靴の各バンクの枠が持つ部品と、pm+512（服）・pm+548（見た目、PlayerHeadKey_Build）から作った望みを比べ、違えばもう片方の読み込み先で読み直す（入れ替え式）。全部そろうと 1。
 0x001D0AEC,repeatable,"Vapecord plugin ADDRESSES: UPDATETANOFFSET
 他地域: USA=001D0B90  EUR=001D0BB0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x001D2BE8,func,[ACNL-F0822] PlayerModel 仮想表[2]。アニメの更新。
+0x001D2CCC,func,[ACNL-F0822] PlayerModel 仮想表[5]。部品の更新と描画登録。
 0x001D30D0,line,IDA-opus-5.5-F028: PlayerModel_DestroyStep。全部品と体の枠を BankTable_Release。全部返すと pm+456&=~6 で 1。
 0x001D30D0,repeatable,IDA-opus-5.5-F028: PlayerModel_DestroyStep。全部品と体の枠を BankTable_Release。全部返すと pm+456&=~6 で 1。
 0x001D33B0,line,IDA-opus-5.5-F070: PlayerModel(プレイヤー+0x1B4)の全体拡大率。s0 = 倍率、モデル+0x238 に控え、違えば TransformNodeHolder_SetScale(モデル+0x78)。骨格アニメではない。呼ぶのは状態の関数だけで、値は定数 1.0 / 0.82(状態 0x31) / g_MushroomGrowScale
 0x001D33B0,repeatable,IDA-opus-5.5-F070: PlayerModel(プレイヤー+0x1B4)の全体拡大率。s0 = 倍率、モデル+0x238 に控え、違えば TransformNodeHolder_SetScale(モデル+0x78)。骨格アニメではない。呼ぶのは状態の関数だけで、値は定数 1.0 / 0.82(状態 0x31) / g_MushroomGrowScale
+0x001D33FC,func,[ACNL-F0822] PlayerModel 仮想表[4]。姿勢と部品の取り付け。
+0x001D3854,func,[ACNL-F0822] PlayerModel (624 B) の構築。
+0x001D3980,func,[ACNL-F0822] PlayerModel の解体。
 0x001D3A84,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: descriptor表base0x94DFC8/count669とctor/destructor表base0x94FDBCを登録する。descriptorは12 B、factoryは8 B stride。profile0xCDの実名AcFtrCloth/ctor0x7EA690、profile0xE2の実名AcFtrMusicJacket/ctor0x7EE558を表bytesと各索引callerで照合。descriptor内部/先頭の行コメントは非headでlisting検索不可のため、この関数コメントにも根拠を記す。
 0x001D3C38,line,"V2-F013 MEDIUM: SaveProcess の実行本体。引数 {vtbl_SaveProcess, desc}。desc+8 フラグ、+16/+20/+32/+36/+40 コールバック、+44 結果、+52 エラー。(flags&0x3C0) が 0x40..0x2C0 なら g_SvProcTypeTable[((flags&0x3C0)>>6)-1] を実行(0x1D3FC4)。+32 コールバックはその前に呼ぶ"
 0x001D3C38,repeatable,"V2-F013 MEDIUM: SaveProcess の実行本体。引数 {vtbl_SaveProcess, desc}。desc+8 フラグ、+16/+20/+32/+36/+40 コールバック、+44 結果、+52 エラー。(flags&0x3C0) が 0x40..0x2C0 なら g_SvProcTypeTable[((flags&0x3C0)>>6)-1] を実行(0x1D3FC4)。+32 コールバックはその前に呼ぶ"

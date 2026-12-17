@@ -121,6 +121,7 @@ g_ActorStateTable から記述子を引き、0x64C7F4 の BLX R2 でエントリ
 0x0064C794,line,"AcPlayer+0x1AA = ??? state ID?AR? 0x060D0600 ?3???? 0x0D ???????
 IDA-gpt-6-F001: current-state history: +0x1AA <- old state; +0x1A9 <- new state. The following transition-attributes helper selects saved resume state at +0x1AB. AR word at old actor+0x1AA spans previous_state, resume_state, player_index and one still-unknown adjacent byte."
 0x0064C79C,line,AcPlayer+0x1A9 = ??? state ID?AR? 0x060D0600 ?2???? 0x06 ???????
+0x0064C91C,line,world_pos
 0x0064D258,func,"IDA-gpt-6-F001: helper plays animation 12 with caller-provided S0 copied into blend S2/S3/S4; this is called by many state entries, so its role is not greeting-specific. E7 pose interpretation cannot be inferred from this common helper alone."
 0x0064D31C,repeatable,"Vapecord plugin ADDRESSES: ALWAYSWALK
 他地域: USA=0064E824  EUR=0064D85C  KOR=0064CEC0
@@ -433,6 +434,7 @@ IDA-gpt-6-F001 / LOW pose: state 0xE7 begins with timer 1 and sub_64D258 normal 
 0x006857A4,line,B9 exit/local sync: copy packet appearance item to profile outfit slot 0 (Hat). Hair changes pass EmptyItem.
 0x006857B0,line,B9 exit/local sync: unconditionally clear profile outfit slot 1 (Accessory/Glasses).
 0x0068618C,func,"IDA-gpt-6-F001 / MEDIUM: state 0x9C enter plays hummer_swing1 (242), computes a half-motion timer, and sets an actor flag. AnimData::ToyHammerHit_9C and state list independently identify toy-hammer strike."
+0x00686740,line,world_pos
 0x006878E8,line,"IDA-gpt-6-F001 (MEDIUM), following existing IDA-opus-5.5-F071: C5 arguments actor+0x8CA contain initial motion u16 (+0), repeat motion u16 (+2), repeat limit byte (+5). Start plays first; calc waits for its animation completion, then may play the repeat motion while counting actor+0x14D4. These are resource indices, not state IDs or C4 sound IDs. ASM and independent AnimData::Null_C5 agree; full selected descriptor bytes verified against code.bin. Other parameter bytes and heap-buffer absolute addresses remain uncertain."
 0x006878E8,repeatable,"IDA-gpt-6-F001 (MEDIUM), following existing IDA-opus-5.5-F071: C5 arguments actor+0x8CA contain initial motion u16 (+0), repeat motion u16 (+2), repeat limit byte (+5). Start plays first; calc waits for its animation completion, then may play the repeat motion while counting actor+0x14D4. These are resource indices, not state IDs or C4 sound IDs. ASM and independent AnimData::Null_C5 agree; full selected descriptor bytes verified against code.bin. Other parameter bytes and heap-buffer absolute addresses remain uncertain."
 0x00687AA0,line,"IDA-gpt-6-F001: Repeat motion index from argument +2 (actor+0x8CC), not a sound ID. The adjacent +5 limits repeat count stored at actor+0x14D4. Source Null_C5 mirrors both motion indices; C4 uses a different layout."
@@ -448,6 +450,7 @@ Actor_PlayAnim(a1, 38 = pickup_get1, 0, 0, 15) で拾い上げ演出を再生し
 アクターの座標 (this+20/24/28) をセットして Y を -1.0 する。"
 0x00689C70,line,IDA-opus-5.5-F071: 状態 0xC5（Vapecord の Snake）の始め。引数ブロック +0x8CA(u16) = pkt+0xE をアニメ番号として Actor_PlayAnim。終わり(0x688A18)は空で何も戻さない
 0x00689C70,repeatable,IDA-opus-5.5-F071: 状態 0xC5（Vapecord の Snake）の始め。引数ブロック +0x8CA(u16) = pkt+0xE をアニメ番号として Actor_PlayAnim。終わり(0x688A18)は空で何も戻さない
+0x00689DDC,func,[ACNL-F0823] 引数は AcPlayer (型は未定義)。
 0x00689DDC,repeatable,"Vapecord plugin ADDRESSES: UPDATE
 他地域: USA=0068B2E4  EUR=0068A31C  KOR=00689984
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -584,6 +587,7 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 user lowID/unsupported extract
 0x006B9948,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ポケット『カベにかける』action42で呼ぶ。6→147、7→148は+0x1039、47→49は+0x5E。カテゴリ同一索引変換。他の84→86/85→87と個別ID対も処理する。通常action0『へやにかざる』は呼ばず元品番。ItemMenu_Buildのaction/文字とSYS_2D_UI.umsbt index22/49、Item.binの壁配置class5を独立照合。
 0x006B9A94,func,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: R0=出力ItemID*, R1=AcFtr*。actor+0x5E4をコピーし、末尾0x6B9AA8から0x6B9AACへそのまま流入して壁掛け品番を通常品番へ戻す。Roomの2検索caller（0x691638/0x691968）が拾得用Itemを得る。12 B配置記録の先頭とrawItem getterも+0x5E4で一致。"
 0x006B9AAC,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 壁掛け品番をポケット用へ戻す。147→6、148→7は-0x1039、49→47は-0x5E。0x6B9B48/0x6B9B64/0x6B9B80のR1/R2と表/Item.bin全対を照合。ID bit0x8000/flagsを維持。他の対も逆変換。拾得コピーとItem_NormalizeForPocketから使用。
+0x006BC270,func,[ACNL-F0823] Save_UnpackPlayerMii への thunk。
 0x006BD218,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Native loan repayment decrements/clamps encrypted player+0x6B94; ATM commit0x6CC4D8 case0x39 calls it, then checks payable balance76D888. Independent Vapecord DebtAmount offset0x6C34 minus save-header0xA0 agrees. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x006C4BDC,line,IDA-opus-5.5-F017 MEDIUM(静的): 位置 -> マス（sub_317090）で上 2 マスの属性 3 を先に見てから、sub_6C4F08 で属性を読み FieldAttr_CollisionClass で分類して返す。
 0x006C4BDC,repeatable,IDA-opus-5.5-F017 MEDIUM(静的): 位置 -> マス（sub_317090）で上 2 マスの属性 3 を先に見てから、sub_6C4F08 で属性を読み FieldAttr_CollisionClass で分類して返す。

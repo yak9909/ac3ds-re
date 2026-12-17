@@ -823,3 +823,7 @@
 | ACNL-F0818 | 持ち物の画面の手紙の窓 LetterDragItemWindow と、BsMenuItem・ドラッグの部品の欄 | MEDIUM | S | active |  |  |
 | ACNL-F0819 | 家具・部屋・カメラ・画面の 18 関数の prototype と、Room_TryPutFurnitureAt の引数と戻り値 | MEDIUM | S | active |  |  |
 | ACNL-F0820 | 家具のアクターの +1892 の旗・vtable+144 と、室内カメラの欄の表 | MEDIUM | S | active |  |  |
+| ACNL-F0821 | メニューの 3D（Scene 1）の切り替え・戻しと、描画の文脈へのカメラの結び付け | MEDIUM | A | active |  |  |
+| ACNL-F0822 | PlayerModel の欄・仮想関数・作成と片付けの関数の型、部品の表の型 | MEDIUM | A | active |  |  |
+| ACNL-F0823 | プレイヤーのセーブの見た目の欄と、Mii を送る形にする・戻す関数 | MEDIUM | A | active |  |  |
+| ACNL-F0824 | GPU の色書き・深度アクセス値の大域、BsPlayerMgr の大域、空の ItemID | MEDIUM | A | active |  |  |

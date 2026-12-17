@@ -70,6 +70,7 @@ IDA-opus-5.5-F084: gohan PlayerClone はフェードの間だけこれを写し�
 ★訂正 (F-112): 旧コメントで #5 を「カメラ系」としたのは誤り。カメラは #4。"
 0x00494B4C,line,"IDA-opus-5.5-F011: binds a material; when ctx+32 (material) != ctx+36 (last) and (ctx+20&1)==0 it calls *(material+28 = Model)+0x1EC (MaterialActivator) vtable slot 3 (0x494C14). Buildings: generic 0x49C08C (fobj) or SimpleMaterialActivator 0x4A17B8 (player house parts, Tent, Post) which only replays precomputed commands; swapping that activator's vtable slot 3 to 0x49C08C makes TEV edits take effect (hardware 2026-09-23)."
 0x00494B4C,repeatable,"IDA-opus-5.5-F011: binds a material; when ctx+32 (material) != ctx+36 (last) and (ctx+20&1)==0 it calls *(material+28 = Model)+0x1EC (MaterialActivator) vtable slot 3 (0x494C14). Buildings: generic 0x49C08C (fobj) or SimpleMaterialActivator 0x4A17B8 (player house parts, Tent, Post) which only replays precomputed commands; swapping that activator's vtable slot 3 to 0x49C08C makes TEV edits take effect (hardware 2026-09-23)."
+0x00494D3C,func,[ACNL-F0821] 描画の文脈にカメラを結ぶ。
 0x00494E20,line,"IDA-opus-5.5-F033 (MEDIUM): sends fragment light n. res=*(light+8), kind res+184 (0 = directional: sends -(V*dir), dir = light+380, V = view +328 of the camera at ctx+164, i.e. the game camera, not the one bound by CameraBind)."
 0x00494E20,repeatable,"IDA-opus-5.5-F033 (MEDIUM): sends fragment light n. res=*(light+8), kind res+184 (0 = directional: sends -(V*dir), dir = light+380, V = view +328 of the camera at ctx+164, i.e. the game camera, not the one bound by CameraBind)."
 0x00495538,line,"IDA-opus-5.5-F033: c0-c2 = identity, c3-c5 = node+444 (model-view with the game camera); ctx+28 = node."
@@ -201,6 +202,7 @@ Render_DrawSceneIndexed が #5 を sub_4A41EC で回す。"
 Render_DrawSceneIndexed が #5 を sub_4A41EC で回す。"
 0x0049AD20,line,"IDA-opus-5.5-F033 (MEDIUM): LightState_BindSet(state=ctx+64, setIndex=ResMaterial+664). sets[] at state+144 (4 LightSet*, filled by Render_DrawSceneIndexed from dword_98529C when BsLightMgr exists). Copies set+12 ambient, +16 hemi, +68..+72 fragment lights (res+180 enabled) unless index == state+156."
 0x0049AD20,repeatable,"IDA-opus-5.5-F033 (MEDIUM): LightState_BindSet(state=ctx+64, setIndex=ResMaterial+664). sets[] at state+144 (4 LightSet*, filled by Render_DrawSceneIndexed from dword_98529C when BsLightMgr exists). Copies set+12 ambient, +16 hemi, +68..+72 fragment lights (res+180 enabled) unless index == state+156."
+0x0049AE18,func,[ACNL-F0822] 引数はライトの状態 (描画の文脈+64)。
 0x0049AE18,line,"IDA-opus-5.5-F033 (HIGH: static + hardware crash): render context light state (ctx+64) reset: cached set index +156 = -1, ambient +0 / hemi +4 = 0 with changed flags +169/+171, fragment list +36 cleared, count +164 = 0. ALSO clobbers ctx+160 (fog) = 0, ctx+164 (active camera used by light directions) = 0, ctx+184 = -1, ctx+236 = 1. sub_4EFA00 re-sets the camera right after; calling this alone and then binding a lit material faults (SIGSEGV 0x495998, view read from 0x148)."
 0x0049AE18,repeatable,"IDA-opus-5.5-F033 (HIGH: static + hardware crash): render context light state (ctx+64) reset: cached set index +156 = -1, ambient +0 / hemi +4 = 0 with changed flags +169/+171, fragment list +36 cleared, count +164 = 0. ALSO clobbers ctx+160 (fog) = 0, ctx+164 (active camera used by light directions) = 0, ctx+184 = -1, ctx+236 = 1. sub_4EFA00 re-sets the camera right after; calling this alone and then binding a lit material faults (SIGSEGV 0x495998, view read from 0x148)."
 0x0049C08C,line,"IDA-opus-5.5-F010: generic nw::gfx::MaterialActivator slot 3 (buildings use it; vtable 0x8FBA18). Material M: ResMaterial part pointers M+40..M+80 (a3[10..20]); per-part cache keys at Res+672..+720 (0 = always emit). Colors: a3[12]+36 u32 table, [44..48] lighting colors, [49..54] Constant0..5. TEV: a3[18] -> Res+648 relptr -> fragment shader block (244 B): +220 24B buffer cfg, then 6 stages x 28B = [selector, src, hdr 0x804F00Cx, operand, combine, constColor, scale]; selector 1..5 -> Constant1..5, 6..10 -> [44..48], else Constant0, written into constColor before copying 24 B. Frag op: a3[20]+280."
@@ -1003,7 +1005,8 @@ IDA-gpt-6.1-sol-F016 MEDIUM: two-byte footprint (kind,rotation); class descripto
 0x004ECFEC,line,"V2-F010: holder+4 -> 0x4EF69C updates world transform, then 0x4EF624 conditional skeleton update. Stock field pose caller 0x590034 sets Matrix3x4 first. Parent/global transform context must be valid; arbitrary-thread calling is not verified."
 0x004ECFEC,repeatable,"V2-F010: holder+4 -> 0x4EF69C updates world transform, then 0x4EF624 conditional skeleton update. Stock field pose caller 0x590034 sets Matrix3x4 first. Parent/global transform context must be valid; arbitrary-thread calling is not verified."
 0x004ED57C,func,"V2-F007 MEDIUM: R0 holder, R1 float[3] translation. node=*(holder+4), writes node+0x58/+0x68/+0x78 and sets node+0x88 bit 0x800. Verified by IDA + independent ARM decode/input-byte comparison. Requires valid independently owned node; not an actor/map position API."
-0x004ED630,func,"V2-F022 MEDIUM: シーン番号の意味。**0 = 通常の描画**（Render_DrawScene0 0x4F2334 が byte_94CA2C==0 のとき Render_DrawSceneIndexed(target,0)）、1 = byte_94CA2C==1 のときだけ描く別モード（Render_DrawScene1 0x4EA01C。byte_94CA2C の getter 0x4ED7F0 の呼び出し元に BsMenuCatalog_End があり、カタログ等のプレビューモードと推定、LOW）、2 = 影マップ（Render_DrawScene2 0x4E976C、V2-F008）。上画面パス Frame_DrawPass1024 と 1040 の両方が 0→1 の順で同じ SceneContext を使うので、**番号は画面ではなく描画パスの種類**。屋外で普通に出すなら **0**（旧 F-111/F-112 の実機実例も 0）"
+0x004ED630,func,"V2-F022 MEDIUM: シーン番号の意味。**0 = 通常の描画**（Render_DrawScene0 0x4F2334 が byte_94CA2C==0 のとき Render_DrawSceneIndexed(target,0)）、1 = byte_94CA2C==1 のときだけ描く別モード（Render_DrawScene1 0x4EA01C。byte_94CA2C の getter 0x4ED7F0 の呼び出し元に BsMenuCatalog_End があり、カタログ等のプレビューモードと推定、LOW）、2 = 影マップ（Render_DrawScene2 0x4E976C、V2-F008）。上画面パス Frame_DrawPass1024 と 1040 の両方が 0→1 の順で同じ SceneContext を使うので、**番号は画面ではなく描画パスの種類**。屋外で普通に出すなら **0**（旧 F-111/F-112 の実機実例も 0）
+[ACNL-F0822] 第1引数の型は IDB に無いため void*。"
 0x004ED630,line,"★★Scene_SubmitNode(pHolder, sceneIndex) — 描画対象をそのフレームのシーンへ登録 (F-111 / F-112)。
 confidence **HIGH**（静的＋実機。呼び出し元 40+ 件の汎用 API）。
 
@@ -1076,6 +1079,8 @@ Render_FrameEnd(0x4F1CE4) がフレーム末に全配列を空にする。
 さらに Render_DrawScene2(0x4E976C) が g_SceneContexts[2] を**無条件で**描く。"
 0x004EEEA0,line,state_mask
 0x004EEF78,line,gx_count
+0x004EF27C,func,[ACNL-F0821] メニューの3D の描画から戻す。
+0x004EF5DC,func,[ACNL-F0821] メニューの3D (Scene 1) の描画へ切り替える。
 0x004EF69C,func,V2-F026 HIGH: ワールド行列の計算。**局所行列は node+76(0x4C)、結果のワールド行列は node+188(0xBC)**。**node+12 が親**で、null なら sub_49F648 の単位元を使うので、**親を持たない自前ノードでも正当に計算される**。拡大縮小は node+236/240/244 へ、標識は node+248
 0x004EF898,line,"[ACNL-F0810] MEDIUM: sub_4947DC(off_94CA44, 263, mask)。描画状態のキャッシュをマスクのビットごとに消す"
 0x004EF898,repeatable,"[ACNL-F0810] MEDIUM: sub_4947DC(off_94CA44, 263, mask)。描画状態のキャッシュをマスクのビットごとに消す"
