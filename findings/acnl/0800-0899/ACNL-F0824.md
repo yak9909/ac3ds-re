@@ -12,7 +12,7 @@ addresses: [0x96F088, 0x96F08C, 0x96F090, 0x94A374, 0x955FF4]
 tags: []
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: sonnet-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

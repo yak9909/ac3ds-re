@@ -12,7 +12,7 @@ addresses: [0x4EF5DC, 0x4EF27C, 0x494D3C, 0x94CA2C, 0x94CA44, 0x94CA58]
 tags: [menu]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: sonnet-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

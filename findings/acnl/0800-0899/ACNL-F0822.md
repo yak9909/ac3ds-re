@@ -12,7 +12,7 @@ addresses: [0x1D3854, 0x1D3980, 0x1CF090, 0x1CF0D8, 0x1CF474, 0x1CEC10, 0x1CE8D8
 tags: []
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: sonnet-5.5
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
