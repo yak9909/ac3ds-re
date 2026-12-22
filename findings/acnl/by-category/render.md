@@ -152,3 +152,6 @@
 | ACNL-F0794 | 影の管理役と建物ごとのコマンド表は生成時に対応付けられる | 0x94A44C は BsShadowMapMgr の実体へのポインタ。0x94A458 は {コマンド列のポインタ, 語数} 8バイト単位の表へのポインタ。 | MEDIUM | A |  |  |
 | ACNL-F0798 | CameraGame_ApplyTargetは全モードの目標値を適用しS0に補間率を返す | 0x1A5124の既存名CameraGame_ApplyTargetを保持する。0x1A5128はADD R5,R0,#0x100。S0の戻り値は呼び出し元で使用される。 | MEDIUM | A |  |  |
 | ACNL-F0799 | CameraGameの削除デストラクタはvc_CAMERA1を解除して実体を解放する | 0x1A7C1C はCameraGameの削除デストラクタ。vc_CAMERA1を0にし、埋め込みの参照を解除した後に実体を解放する。 | MEDIUM | A |  |  |
+| ACNL-F0821 | メニューの 3D（Scene 1）の切り替え・戻しと、描画の文脈へのカメラの結び付け | 0x4EF5DC / 0x4EF27C は今描く Scene（0x94CA2C、0=世界 1=メニュー3D）を切り替える・戻す。0x494D3C は描画の文脈の +40 にカメラを結ぶ。0x94CA44 は描画の文脈、0x94CA58 は結んだ Scene のカメラ。 | MEDIUM | A |  |  |
+| ACNL-F0822 | PlayerModel の欄・仮想関数・作成と片付けの関数の型、部品の表の型 | PlayerModel（624B）の欄と部品の組 15 個、仮想表 [2][4][5]（アニメ・位置の更新・部品の更新と描画の表への追加）、作成と片付けの関数の引数、BankTable と部品の表 12 個の位置。 | MEDIUM | A |  |  |
+| ACNL-F0824 | GPU の色書き・深度アクセス値の大域、BsPlayerMgr の大域、空の ItemID | 0x96F088/8C/90 は材質の適用が決めて GPU コマンドに写す色書き・深度読み・深度書きの許可値。0x94A374 は BsPlayerMgr へのポインタ、0x955FF4 は空の品の ItemID。 | MEDIUM | A |  |  |

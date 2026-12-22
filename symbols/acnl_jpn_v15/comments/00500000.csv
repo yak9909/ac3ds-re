@@ -759,8 +759,10 @@ IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsSkb_Release; normal BsMenuChat/BsSkb nati
 0x00580E50,repeatable,"IDA-opus-5.5-F106: compares requested item with loaded (obj+40..54); if different starts load via vtbl+12, swaps when vtbl+20 says ready; m_carpet scale for category 71 by room size."
 0x00581364,func,"IDA-gpt-6.1-sol-F013 / MEDIUM; evidence work/evidence/t022_room_capabilities. F013 floor init requests room's carpet model and creates ModelInstance at floor+0x294, then material m_carpet. Confirms actual replacement target independently of Apply/Submit. Existing S0 input is not retyped."
 0x00581B90,line,roomId
+0x00581FE0,func,[ACNL-F0823] セーブ +21656 の Mii の欄を送る形にする。
 0x00581FE0,line,"IDA-opus-5.5-F090: profile +21656 (168 B, Mii-related block, state byte +168): if state == 1, converts it into the transfer form (allocates via dword_94CCB8, sub_15409C) and sets state 2. Called (via sub_6BBE30) before the profile is sent in subtypes 6 / 11 / 14; sub_582160 (via sub_6BC270) converts back to state 1 after a successful send and on receive."
 0x00581FE0,repeatable,"IDA-opus-5.5-F090: profile +21656 (168 B, Mii-related block, state byte +168): if state == 1, converts it into the transfer form (allocates via dword_94CCB8, sub_15409C) and sets state 2. Called (via sub_6BBE30) before the profile is sent in subtypes 6 / 11 / 14; sub_582160 (via sub_6BC270) converts back to state 1 after a successful send and on receive."
+0x00582154,func,[ACNL-F0823] セーブ +21656 の Mii の欄を元の形に戻す。
 0x00582154,line,IDA-gpt-6-sol-F006: wrapper passes player-save record +21656 to sub_582160. Exact field meaning unresolved.
 0x00582154,repeatable,IDA-gpt-6-sol-F006: wrapper passes player-save record +21656 to sub_582160. Exact field meaning unresolved.
 0x00582160,line,"IDA-gpt-6-sol-F006: if byte at argument+168 equals 2, invokes model/resource helpers then may change state to 1. Exact ownership and gameplay impact unresolved; no speculative rename."
@@ -1426,6 +1428,7 @@ Room_RequestChange(this=&dword_ABB948, nextRoom, fadeOutA, fadeOutB, fadeInA, fa
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x005C1E40,line,Setup wrapper called by sub_16DDA8; not reached by normal field X in the 2026-08-24 runtime test.
 0x005C1E40,repeatable,Setup wrapper called by sub_16DDA8; not reached by normal field X in the 2026-08-24 runtime test.
+0x005C25B4,func,"[ACNL-F0823] 引数は (番号, 状態パケット)。"
 0x005C25B4,repeatable,"Vapecord plugin ADDRESSES: SENDPACKETFUNC
 他地域: USA=005C3C7C  EUR=005C2CC4  KOR=005C2288
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -1447,6 +1450,8 @@ Room_RequestChange(this=&dword_ABB948, nextRoom, fadeOutA, fadeOutB, fadeInA, fa
 0x005C2D54,repeatable,"Vapecord plugin ADDRESSES: PLOAD
 他地域: USA=005C441C  EUR=005C3464  KOR=005C2A28
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005C302C,line,world_pos
+0x005C3088,line,out_x
 0x005C3CD0,repeatable,"Vapecord plugin ADDRESSES: SETUPMENU
 他地域: USA=005C5398  EUR=005C43E0  KOR=005C39A4
 （プラグイン作者のラベル。検証済みの識別ではない）"
