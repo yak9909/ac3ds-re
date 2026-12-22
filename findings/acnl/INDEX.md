@@ -827,3 +827,7 @@
 | ACNL-F0822 | PlayerModel の欄・仮想関数・作成と片付けの関数の型、部品の表の型 | MEDIUM | A | active |  |  |
 | ACNL-F0823 | プレイヤーのセーブの見た目の欄と、Mii を送る形にする・戻す関数 | MEDIUM | A | active |  |  |
 | ACNL-F0824 | GPU の色書き・深度アクセス値の大域、BsPlayerMgr の大域、空の ItemID | MEDIUM | A | active |  |  |
+| ACNL-F0825 | 屋外の住民のふるまいは制御 +0x1970 の「行」で動き、行を差し替えると独自の手順にできる | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0826 | 屋外の住民を任意のマスへ歩かせる手順（目的マス → 経路 → 1 マスずつ動作 1）と、目的コードだけでは行き先を指定できない事 | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0827 | 住民に木を切らせる手順（斧 1 打 = 0x595A8C の予約 → 0x596BA4 の確定）と斧のアニメ番号 | MEDIUM | 未記入 | active |  |  |
+| ACNL-F0828 | 住民に任意の品を任意のマスへ落とさせる手順（記録 35 を登録して 0x59A4A0 で飛ばす） | MEDIUM | 未記入 | active |  |  |
