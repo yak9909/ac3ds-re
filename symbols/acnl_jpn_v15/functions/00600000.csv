@@ -190,7 +190,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x006B9948,332,Item_ConvertToWallHangVariant,void __fastcall(ItemID *item),,legacy-idb,,
 0x006B9A94,24,AcFtr_CopyItemForPocket,"void __fastcall(ItemID *destination, const void *furnitureActor)",,legacy-idb,,
 0x006B9AAC,332,Item_ConvertWallHangVariantForPocket,void __fastcall(ItemID *item),,legacy-idb,,
-0x006BBE30,4,j_Save_PackPlayerMii,,,analysis,,
+0x006BBE30,4,Save_PackPlayerMii_thunk,int __fastcall(struct AcnlPlayerSave *save),,analysis,ACNL-F0823,
 0x006BC270,4,Save_UnpackPlayerMii_thunk,int __fastcall(struct AcnlPlayerSave *save),,analysis,ACNL-F0823,
 0x006BD218,64,Player_ReduceLoanBalance,"int __fastcall(AcnlPlayerInventoryFinanceF010 *player, unsigned int amount)",,legacy-idb,,
 0x006C4BDC,136,Field_GetCollisionClassAt,,,legacy-idb,,

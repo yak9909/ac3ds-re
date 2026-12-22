@@ -749,6 +749,7 @@ struct PlayerLookRecord
 
 // type: AcnlPlayerSave
 #pragma pack(push, 4)
+/// [ACNL-F0746] [ACNL-F0747] MEDIUM; 0xA480-byte resident/cache record stride. Only the four resource fields and the player look/Mii fields ([ACNL-F0823]) are interpreted; unk_* is padding, not a claim about other save fields.
 struct AcnlPlayerSave
 {
   unsigned __int8 unk_0[4];
@@ -760,13 +761,13 @@ struct AcnlPlayerSave
   unsigned __int8 unk_55BB[339];
   unsigned __int8 mii_mask_flags;
   unsigned __int8 unk_570F[5245];
-  AcnlEncryptedValueF010 bank;
+  AcnlEncryptedValueF010 bank;          ///< [ACNL-F0747] +0x6B8C savings; add helper cap 999999999.
   unsigned __int8 unk_6B94[8];
-  AcnlEncryptedValueF010 medals;
+  AcnlEncryptedValueF010 medals;        ///< [ACNL-F0747] +0x6B9C island medals; add helper cap 99999 (not proof of every UI limit).
   unsigned __int8 unk_6BA4[868];
-  AcnlEncryptedValueF010 wallet;
+  AcnlEncryptedValueF010 wallet;        ///< [ACNL-F0747] +0x6F08 wallet bells; native wallet setters cap 99999.
   unsigned __int8 unk_6F10[7692];
-  AcnlEncryptedValueF010 meow_coupons;
+  AcnlEncryptedValueF010 meow_coupons;  ///< [ACNL-F0747] +0x8D1C MEOW coupons; add helper cap 99999; pending rewards occupy separate following fields.
   unsigned __int8 unk_8D24[5980];
 };
 #pragma pack(pop)
@@ -2447,9 +2448,12 @@ struct GfxCamera
 #pragma pack(push, 2)
 struct GfxRenderContext
 {
-  unsigned __int8 unk_0[32];
-  void *material;
-  unsigned __int8 unk_24[4];
+  unsigned __int8 unk_0[8];
+  void *unk_8;                          ///< [ACNL-F0821] +8; BindMaterial 0x494B4C reads *(unk_8+8) and compares it with *(material+32); if different calls sub_496298(unk_8, material+32). Meaning of the object not confirmed.
+  unsigned __int8 unk_C[16];
+  int unk_1C;                           ///< [ACNL-F0821] +28; BindMaterial writes 0 when switching to a material whose +16 is negative; other meaning not confirmed.
+  void *material;                       ///< [ACNL-F0821] +32; material set by DrawMesh.
+  void *prev_material;                  ///< [ACNL-F0821] +36; previously applied material. BindMaterial 0x494B4C compares +32 and +36, and copies +32 to +36 at the end (0x494C3C-0x494C40).
   struct GfxCamera *camera;
   unsigned __int8 unk_2C[20];
   unsigned __int8 light_state[96];
@@ -3100,19 +3104,23 @@ struct PlayerFaceSlot
 struct PlayerHeadSlot
 {
   unsigned __int8 unk_0[36];
-  void *load_target;
-  unsigned __int8 unk_28[20];
-  int loading;
+  unsigned __int8 swap_count;           ///< [ACNL-F0822] +36; count incremented by StepDoubleBuffer 0x7C847C (LDRB 0x7C8490, ADD/STRB 0x7C8648-0x7C8650). Bit0 = side in use; load target is the other side.
+  unsigned __int8 unk_25[3];
+  unsigned __int8 loading_key[20];      ///< [ACNL-F0822] +40; key (20 bytes) of the resource being loaded.
+  unsigned __int8 loading;              ///< [ACNL-F0822] +60; 1 while a load request is outstanding (LDRB), cleared on completion.
+  signed __int8 defer_flag;             ///< [ACNL-F0822] +61; LDRSB/STRB in StepDoubleBuffer; set on completion when a3==0, meaning not confirmed.
+  unsigned __int8 load_result;          ///< [ACNL-F0822] +62; result of vtable[5] (+0x14) call, STRB; 0 aborts the step. Meaning beyond that not confirmed.
+  unsigned __int8 unk_3F;
   unsigned __int8 loaded_keys[2][20];
   unsigned __int8 unk_68[564];
-  void *face_slot_a;
-  void *face_slot_b;
+  struct PlayerFaceSlot *face_slot_a;   ///< [ACNL-F0822] +668; set by PlayerHeadBank_SetSources 0x2722F4; used as face slot by LoadStep 0x2718FC.
+  struct PlayerFaceSlot *face_slot_b;   ///< [ACNL-F0822] +672; same as face_slot_a.
   unsigned __int8 unk_2A4[628];
 };
 #pragma pack(pop)
 
 // type: PlayerModel
-#pragma pack(push, 2)
+#pragma pack(push, 4)
 struct PlayerModel
 {
   void *vtbl;
@@ -3134,9 +3142,9 @@ struct PlayerModel
   struct BankHandle part_428;
   struct BankHandle part_436;
   unsigned __int8 unk_1BC[4];
-  int tan;
+  int tan;                              ///< [ACNL-F0822] +448 vc_GETTANDATAOFFSET 0x711F4C(見た目の記録+4)の戻り値 0..7。PlayerModel_Setup 0x1CF474 が設定(記録の日焼け値そのものではない)
   struct PlayerLookRecord *look;
-  unsigned __int8 state_flags;
+  unsigned __int8 state_flags;          ///< [ACNL-F0822] +456 bit0=CreateStep 0x1CF0D8 の第3引数(isBoy)が非0なら1、bit1=Setup済み、bit2=完了
   unsigned __int8 unk_1C9[55];
   struct ItemID outfit[8];
   unsigned __int8 unk_220[4];

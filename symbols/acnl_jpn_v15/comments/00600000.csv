@@ -587,6 +587,8 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 user lowID/unsupported extract
 0x006B9948,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ポケット『カベにかける』action42で呼ぶ。6→147、7→148は+0x1039、47→49は+0x5E。カテゴリ同一索引変換。他の84→86/85→87と個別ID対も処理する。通常action0『へやにかざる』は呼ばず元品番。ItemMenu_Buildのaction/文字とSYS_2D_UI.umsbt index22/49、Item.binの壁配置class5を独立照合。
 0x006B9A94,func,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: R0=出力ItemID*, R1=AcFtr*。actor+0x5E4をコピーし、末尾0x6B9AA8から0x6B9AACへそのまま流入して壁掛け品番を通常品番へ戻す。Roomの2検索caller（0x691638/0x691968）が拾得用Itemを得る。12 B配置記録の先頭とrawItem getterも+0x5E4で一致。"
 0x006B9AAC,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 壁掛け品番をポケット用へ戻す。147→6、148→7は-0x1039、49→47は-0x5E。0x6B9B48/0x6B9B64/0x6B9B80のR1/R2と表/Item.bin全対を照合。ID bit0x8000/flagsを維持。他の対も逆変換。拾得コピーとItem_NormalizeForPocketから使用。
+0x006BBE30,line,[ACNL-F0823] Save_PackPlayerMii への thunk。
+0x006BBE30,repeatable,[ACNL-F0823] Save_PackPlayerMii への thunk。
 0x006BC270,func,[ACNL-F0823] Save_UnpackPlayerMii への thunk。
 0x006BD218,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Native loan repayment decrements/clamps encrypted player+0x6B94; ATM commit0x6CC4D8 case0x39 calls it, then checks payable balance76D888. Independent Vapecord DebtAmount offset0x6C34 minus save-header0xA0 agrees. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x006C4BDC,line,IDA-opus-5.5-F017 MEDIUM(静的): 位置 -> マス（sub_317090）で上 2 マスの属性 3 を先に見てから、sub_6C4F08 で属性を読み FieldAttr_CollisionClass で分類して返す。
@@ -755,6 +757,7 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T010 actual user hardware showed ch
 0x006DE198,repeatable,"IDA-opus-5.5-F004 (MEDIUM static): BsStrcMgr create step 2. Village (room flag 0x20): VillageBook sub_314514(0) per slot {x,y,id}: skip unless Building_GetVillageFilter(id) in {0,165}; pos=Field_TileToWorldFlat(x,y); pos.y=Field_GetGroundHeightAtWorld(&pos,0) (S0); +32.0 if Building_IsBridge; actor=Actor_SpawnByProfile(Building_GetProfile(id), mgr, id, &pos, 0); append to mgr list {count,cap,arr}: id0-3 (+0x5C0==0 ? 0x6758 : 0x67CC), NpcHouse 0x6774, 92/104/bridge/199 0x67CC, else 0x68C0. Special: 93->profile 0x7F list 0x68A0, 90 actor+1468, 89 mgr+27468, 80-83 extra 0x9E."
 0x006DE560,repeatable,[ACNL-F0792] MEDIUM static. BsStrcMgr_SpawnStructures は橋の場合、基点の地面の高さに0x6DE560の32.0を加える。
 0x006DE6CC,line,IDA-opus-5.5-F026: 橋の高さ = 基点の地面 + 32.0（flt_6DE560）。村の実物の橋 y=112 = 川底 80 + 32。ここを通る時点では橋の下の地形はまだ川底（読み終わった今は床 128 / 端 120 に書き換わっている）。
+0x006DF4B0,line,building_id
 0x006E1578,func,IDA-gpt-6.1-sol-F002: MEDIUM: indexから0x94AC30+20*indexを返す。mode25入口の99/100/101の選択、0x1A4DB8の読取と原本float表で照合。
 0x006E158C,func,"IDA-gpt-6.1-sol-F014 MEDIUM (static + original ARM1176 partial execution). Evidence work/evidence/hhd_room_camera/, design docs/topics/hhd_room_camera_design.md. No hardware test. 16-byte interpolation record, argument R0 index. +4 is duration compared with camera+340 (midpoint for input, full duration for ApplyTarget). Other parameters remain unnamed."
 0x006E205C,func,"V2-F016 MEDIUM: 受信サイズが 465024(0x71880) なら vc_PLOAD(0,7)→ TownBase へ 0x71880 B 複写→プレイヤー間の複写→Dream_RebuildDownloadedTown→sub_1DF040 で出現位置。状態は DreamNet_StepDownloadTown(state2) と sub_6E2058(NOPで落ち込む)から"
