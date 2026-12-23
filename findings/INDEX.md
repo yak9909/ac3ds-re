@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 839 | 752 |
+| acnl | 841 | 754 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -15,7 +15,7 @@
 | scope | category | 件数 |
 |---|---|---|
 | acnl | _product | 215 |
-| acnl | actor | 40 |
+| acnl | actor | 42 |
 | acnl | field | 64 |
 | acnl | input | 17 |
 | acnl | item | 46 |
@@ -1390,6 +1390,8 @@
 - ACNL-F0838 掴んだ枠が元の位置へ戻る動きは、枠の +268 のずれを毎フレーム縮める段 0x2F5EE8 で行う
 - ACNL-F0839 スコップで掘り起こす時の種別・動作・コマ・音と、手の先に品を描く汎用の関数 0x599ED0
 - ACNL-F0840 通信中は、家の前が誰かの画面に入っていると、家の中の住民が外へ出ない
+- ACNL-F0841 屋外の住民のふるまい 51 種（0〜50）の意味・始まる条件・終わり方
+- ACNL-F0842 行事の表（番号 0〜37 の日付と時刻）と、住民の性格ごとの就寝時刻
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1969,6 +1971,7 @@
 - acnl_jpn_v15 0x006E8F04: ACNL-F0464, ACNL-F0826
 - acnl_jpn_v15 0x006E8F48: ACNL-F0464, ACNL-F0826
 - acnl_jpn_v15 0x006E8FA0: ACNL-F0464, ACNL-F0826
+- acnl_jpn_v15 0x006EACAC: ACNL-F0464, ACNL-F0841
 - acnl_jpn_v15 0x006F8F24: ACNL-F0622, ACNL-F0819
 - acnl_jpn_v15 0x006FA828: ACNL-F0482, ACNL-F0567
 - acnl_jpn_v15 0x006FA8A8: ACNL-F0429, ACNL-F0567
@@ -2181,7 +2184,7 @@
 ## 10件を超えた未消化カテゴリ
 
 - acnl/_product: 215件
-- acnl/actor: 40件
+- acnl/actor: 42件
 - acnl/field: 64件
 - acnl/input: 17件
 - acnl/item: 46件
