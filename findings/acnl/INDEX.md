@@ -849,3 +849,4 @@
 | ACNL-F0844 | 穴を掘って品を埋める流れ（種別 0x13・0x0B）と、埋めた種や苗が最初の段階に変わる所 | MEDIUM | S | active |  |  |
 | ACNL-F0845 | 持ち物から地面へ置けるかは Item_CanPlaceHere 0x26FDA8 の 1 か所で決まる | MEDIUM | S | active |  |  |
 | ACNL-F0846 | 通信中の住民の担当は「その部屋の主」1 台で、主が部屋を出ると残った人へ移る | MEDIUM | S | active |  |  |
+| ACNL-F0847 | 種類 58 の記録は、その場にいないプレイヤーの番号で送ると、相手側で演出なしに品だけが入る | MEDIUM | S | active |  |  |
