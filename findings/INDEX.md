@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 847 | 760 |
+| acnl | 849 | 762 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | acnl | _product | 215 |
 | acnl | actor | 42 |
-| acnl | field | 66 |
+| acnl | field | 68 |
 | acnl | input | 17 |
 | acnl | item | 47 |
 | acnl | misc | 2 |
@@ -1398,6 +1398,8 @@
 - ACNL-F0846 通信中の住民の担当は「その部屋の主」1 台で、主が部屋を出ると残った人へ移る
 - ACNL-F0847 種類 58 の記録は、その場にいないプレイヤーの番号で送ると、相手側で演出なしに品だけが入る
 - ACNL-F0848 身に着ける物と道具のモデルの置き場（Bank）と、別のモデルを入れると落ちる条件
+- ACNL-F0854 草の濃度の保存場所と、書くとそのまま見た目に出る仕組み
+- ACNL-F0855 草の濃度の日替わりの増減と、踏んだ回数の格子
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1422,7 +1424,7 @@
 ## 重複候補（同じ addresses を持つ active の記録の組）
 
 - acnl_jpn_v15 0x00100000: ACNL-F0034, ACNL-F0083, ACNL-F0084, ACNL-F0086, ACNL-F0090, ACNL-F0093, ACNL-F0140, ACNL-F0173, ACNL-F0176, ACNL-F0187, ACNL-F0258, ACNL-F0376, ACNL-F0387, ACNL-F0388, ACNL-F0414, ACNL-F0547, ACNL-F0581, ACNL-F0608, ACNL-F0719
-- acnl_jpn_v15 0x00103A18: ACNL-F0568, ACNL-F0748
+- acnl_jpn_v15 0x00103A18: ACNL-F0568, ACNL-F0748, ACNL-F0855
 - acnl_jpn_v15 0x0010494C: ACNL-F0085, ACNL-F0086
 - acnl_jpn_v15 0x00104B54: ACNL-F0567, ACNL-F0568
 - acnl_jpn_v15 0x00111FD4: ACNL-F0390, ACNL-F0412
@@ -1596,7 +1598,7 @@
 - acnl_jpn_v15 0x0030B82C: ACNL-F0099, ACNL-F0100
 - acnl_jpn_v15 0x0030C994: ACNL-F0023, ACNL-F0749
 - acnl_jpn_v15 0x00313654: ACNL-F0810, ACNL-F0811
-- acnl_jpn_v15 0x00317090: ACNL-F0623, ACNL-F0819, ACNL-F0830
+- acnl_jpn_v15 0x00317090: ACNL-F0623, ACNL-F0819, ACNL-F0830, ACNL-F0854
 - acnl_jpn_v15 0x003170A4: ACNL-F0643, ACNL-F0644
 - acnl_jpn_v15 0x0031785C: ACNL-F0386, ACNL-F0444, ACNL-F0537
 - acnl_jpn_v15 0x00317920: ACNL-F0546, ACNL-F0557, ACNL-F0561, ACNL-F0613
@@ -1876,6 +1878,7 @@
 - acnl_jpn_v15 0x005C27D8: ACNL-F0607, ACNL-F0653, ACNL-F0656
 - acnl_jpn_v15 0x005C5A30: ACNL-F0660, ACNL-F0663, ACNL-F0680
 - acnl_jpn_v15 0x005C5A34: ACNL-F0660, ACNL-F0663
+- acnl_jpn_v15 0x005CD3D8: ACNL-F0514, ACNL-F0854, ACNL-F0855
 - acnl_jpn_v15 0x005CD544: ACNL-F0505, ACNL-F0514
 - acnl_jpn_v15 0x005CD55C: ACNL-F0511, ACNL-F0512, ACNL-F0514
 - acnl_jpn_v15 0x005CD970: ACNL-F0026, ACNL-F0409
@@ -1942,7 +1945,7 @@
 - acnl_jpn_v15 0x006920CC: ACNL-F0438, ACNL-F0620, ACNL-F0623, ACNL-F0630, ACNL-F0631, ACNL-F0638, ACNL-F0819
 - acnl_jpn_v15 0x00697530: ACNL-F0829, ACNL-F0837
 - acnl_jpn_v15 0x006A3AD8: ACNL-F0483, ACNL-F0562, ACNL-F0692
-- acnl_jpn_v15 0x006A53DC: ACNL-F0060, ACNL-F0092
+- acnl_jpn_v15 0x006A53DC: ACNL-F0060, ACNL-F0092, ACNL-F0854
 - acnl_jpn_v15 0x006A6364: ACNL-F0528, ACNL-F0559
 - acnl_jpn_v15 0x006B8CD8: ACNL-F0627, ACNL-F0638
 - acnl_jpn_v15 0x006B9598: ACNL-F0485, ACNL-F0486
@@ -2203,7 +2206,7 @@
 
 - acnl/_product: 215件
 - acnl/actor: 42件
-- acnl/field: 66件
+- acnl/field: 68件
 - acnl/input: 17件
 - acnl/item: 47件
 - acnl/network: 16件
