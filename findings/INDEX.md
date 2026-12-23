@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 841 | 754 |
+| acnl | 842 | 755 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | acnl | _product | 215 |
 | acnl | actor | 42 |
-| acnl | field | 64 |
+| acnl | field | 65 |
 | acnl | input | 17 |
 | acnl | item | 46 |
 | acnl | misc | 2 |
@@ -1392,6 +1392,7 @@
 - ACNL-F0840 通信中は、家の前が誰かの画面に入っていると、家の中の住民が外へ出ない
 - ACNL-F0841 屋外の住民のふるまい 51 種（0〜50）の意味・始まる条件・終わり方
 - ACNL-F0842 行事の表（番号 0〜37 の日付と時刻）と、住民の性格ごとの就寝時刻
+- ACNL-F0843 野外の植物の番号から、一つ前の成長段階と起源（植えた品）を求める方法
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1421,6 +1422,7 @@
 - acnl_jpn_v15 0x00104B54: ACNL-F0567, ACNL-F0568
 - acnl_jpn_v15 0x00111FD4: ACNL-F0390, ACNL-F0412
 - acnl_jpn_v15 0x00113A14: ACNL-F0829, ACNL-F0837
+- acnl_jpn_v15 0x00115160: ACNL-F0567, ACNL-F0843
 - acnl_jpn_v15 0x0011D184: ACNL-F0509, ACNL-F0724
 - acnl_jpn_v15 0x0011DA78: ACNL-F0637, ACNL-F0726, ACNL-F0766
 - acnl_jpn_v15 0x00120D54: ACNL-F0488, ACNL-F0766, ACNL-F0768
@@ -1576,6 +1578,7 @@
 - acnl_jpn_v15 0x002FC950: ACNL-F0429, ACNL-F0482, ACNL-F0567
 - acnl_jpn_v15 0x002FCBA0: ACNL-F0465, ACNL-F0478
 - acnl_jpn_v15 0x002FCE5C: ACNL-F0085, ACNL-F0465
+- acnl_jpn_v15 0x002FD064: ACNL-F0465, ACNL-F0843
 - acnl_jpn_v15 0x002FEB60: ACNL-F0106, ACNL-F0592, ACNL-F0746
 - acnl_jpn_v15 0x002FEE38: ACNL-F0060, ACNL-F0092, ACNL-F0465
 - acnl_jpn_v15 0x002FF92C: ACNL-F0388, ACNL-F0819
@@ -2005,6 +2008,7 @@
 - acnl_jpn_v15 0x0074DB48: ACNL-F0632, ACNL-F0713
 - acnl_jpn_v15 0x00751220: ACNL-F0633, ACNL-F0819
 - acnl_jpn_v15 0x0075CAB4: ACNL-F0548, ACNL-F0552
+- acnl_jpn_v15 0x00767200: ACNL-F0834, ACNL-F0843
 - acnl_jpn_v15 0x0076BE04: ACNL-F0810, ACNL-F0811
 - acnl_jpn_v15 0x0079B70C: ACNL-F0711, ACNL-F0719
 - acnl_jpn_v15 0x007B0694: ACNL-F0034, ACNL-F0282, ACNL-F0301, ACNL-F0332, ACNL-F0778
@@ -2185,7 +2189,7 @@
 
 - acnl/_product: 215件
 - acnl/actor: 42件
-- acnl/field: 64件
+- acnl/field: 65件
 - acnl/input: 17件
 - acnl/item: 46件
 - acnl/network: 14件
