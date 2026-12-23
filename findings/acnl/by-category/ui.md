@@ -135,3 +135,4 @@
 | ACNL-F0814 | タンスの収納の画面: 確保の 0x139FF4、ItemDragWindow と DragIconControl の配置、棚の状態の欄 | 0x139FF4 は今のヒープから size バイトを 4 揃えで確保する Heap_AllocDefault。タンスの +80 は 33896 B の ItemDragWindow、+33976 は 280 B の DragIconControl（AcnlDragControlPrefixF010＋16 B）。棚 AcnlChangeStockItemPrefixF006 の +4..+32 は状態機械の欄。 | MEDIUM | S |  |  |
 | ACNL-F0817 | 0x1CBBA8 は InOutWindow の Layout を描画に登録する関数 | 0x1CBBA8 は InOutWindow の Layout（+4）を描画に登録する。画面は +429 で選ぶ。 | MEDIUM | S |  |  |
 | ACNL-F0818 | 持ち物の画面の手紙の窓 LetterDragItemWindow と、BsMenuItem・ドラッグの部品の欄 | 持ち物の画面の手紙の窓は LetterDragItemWindow で、BsMenuItem の +41768 が指す。+9288 は「開いている」旗（1=開）。 | MEDIUM | S |  |  |
+| ACNL-F0838 | 掴んだ枠が元の位置へ戻る動きは、枠の +268 のずれを毎フレーム縮める段 0x2F5EE8 で行う | DragIconControl_FinishDrag の後の「元へ戻る動き」は、制御 +184 = 0x2F5EE8（仮想表 +56 = 0x29B65C）の段で、掴んだ枠（制御 +180）の +268・+272・+276 のずれを毎フレーム 0x94D410 の長さずつ縮め、0 になったら後片付けをして待機へ戻す。ずれを 0 にすれば、その回で終わる。 | MEDIUM | S |  |  |

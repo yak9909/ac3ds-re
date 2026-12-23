@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 835 | 748 |
+| acnl | 837 | 750 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -15,7 +15,7 @@
 | scope | category | 件数 |
 |---|---|---|
 | acnl | _product | 215 |
-| acnl | actor | 37 |
+| acnl | actor | 38 |
 | acnl | field | 64 |
 | acnl | input | 17 |
 | acnl | item | 46 |
@@ -27,7 +27,7 @@
 | acnl | system | 61 |
 | acnl | text | 65 |
 | acnl | time | 2 |
-| acnl | ui | 59 |
+| acnl | ui | 60 |
 | hhd | input | 1 |
 | hhd | item | 4 |
 | hhd | render | 2 |
@@ -1386,6 +1386,8 @@
 - ACNL-F0834 持ち物の画面から地面へ落とす 3 つの入口と、掴んだ品を元の枠へ戻す手順
 - ACNL-F0835 住民の広域の経路は人を避けず、プレイヤーは体のかかる 4 マスをふさぐ（近くの経路だけが人のマスを避ける）
 - ACNL-F0836 花を植えるふるまい 30 の段の中身と、植える所だけを差し替える時の境目
+- ACNL-F0837 住民を家に帰す手順（家の前 → 扉の順番 → ふるまい 3）と、在宅の終わりの時刻 +0x8BE
+- ACNL-F0838 掴んだ枠が元の位置へ戻る動きは、枠の +268 のずれを毎フレーム縮める段 0x2F5EE8 で行う
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1414,6 +1416,7 @@
 - acnl_jpn_v15 0x0010494C: ACNL-F0085, ACNL-F0086
 - acnl_jpn_v15 0x00104B54: ACNL-F0567, ACNL-F0568
 - acnl_jpn_v15 0x00111FD4: ACNL-F0390, ACNL-F0412
+- acnl_jpn_v15 0x00113A14: ACNL-F0829, ACNL-F0837
 - acnl_jpn_v15 0x0011D184: ACNL-F0509, ACNL-F0724
 - acnl_jpn_v15 0x0011DA78: ACNL-F0637, ACNL-F0726, ACNL-F0766
 - acnl_jpn_v15 0x00120D54: ACNL-F0488, ACNL-F0766, ACNL-F0768
@@ -1537,7 +1540,7 @@
 - acnl_jpn_v15 0x002987A8: ACNL-F0766, ACNL-F0774
 - acnl_jpn_v15 0x0029915C: ACNL-F0722, ACNL-F0774
 - acnl_jpn_v15 0x002993E4: ACNL-F0427, ACNL-F0774
-- acnl_jpn_v15 0x0029B364: ACNL-F0812, ACNL-F0834
+- acnl_jpn_v15 0x0029B364: ACNL-F0812, ACNL-F0834, ACNL-F0838
 - acnl_jpn_v15 0x0029BC78: ACNL-F0812, ACNL-F0814
 - acnl_jpn_v15 0x0029BE38: ACNL-F0826, ACNL-F0835
 - acnl_jpn_v15 0x0029C344: ACNL-F0826, ACNL-F0835
@@ -1708,6 +1711,7 @@
 - acnl_jpn_v15 0x00522D40: ACNL-F0025, ACNL-F0788, ACNL-F0809
 - acnl_jpn_v15 0x00526A0C: ACNL-F0516, ACNL-F0529
 - acnl_jpn_v15 0x00526C14: ACNL-F0510, ACNL-F0529, ACNL-F0567
+- acnl_jpn_v15 0x0052C1A0: ACNL-F0829, ACNL-F0837
 - acnl_jpn_v15 0x0052CDD8: ACNL-F0541, ACNL-F0546, ACNL-F0548, ACNL-F0552
 - acnl_jpn_v15 0x0052D418: ACNL-F0689, ACNL-F0729, ACNL-F0733
 - acnl_jpn_v15 0x0052D6A8: ACNL-F0689, ACNL-F0729, ACNL-F0733
@@ -1912,6 +1916,7 @@
 - acnl_jpn_v15 0x00690FFC: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00691AD4: ACNL-F0620, ACNL-F0623, ACNL-F0638
 - acnl_jpn_v15 0x006920CC: ACNL-F0438, ACNL-F0620, ACNL-F0623, ACNL-F0630, ACNL-F0631, ACNL-F0638, ACNL-F0819
+- acnl_jpn_v15 0x00697530: ACNL-F0829, ACNL-F0837
 - acnl_jpn_v15 0x006A3AD8: ACNL-F0483, ACNL-F0562, ACNL-F0692
 - acnl_jpn_v15 0x006A53DC: ACNL-F0060, ACNL-F0092
 - acnl_jpn_v15 0x006A6364: ACNL-F0528, ACNL-F0559
@@ -2169,7 +2174,7 @@
 ## 10件を超えた未消化カテゴリ
 
 - acnl/_product: 215件
-- acnl/actor: 37件
+- acnl/actor: 38件
 - acnl/field: 64件
 - acnl/input: 17件
 - acnl/item: 46件
@@ -2178,4 +2183,4 @@
 - acnl/sound: 12件
 - acnl/system: 61件
 - acnl/text: 65件
-- acnl/ui: 59件
+- acnl/ui: 60件
