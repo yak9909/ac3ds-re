@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 844 | 757 |
+| acnl | 845 | 758 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -20,7 +20,7 @@
 | acnl | input | 17 |
 | acnl | item | 47 |
 | acnl | misc | 2 |
-| acnl | network | 14 |
+| acnl | network | 15 |
 | acnl | render | 148 |
 | acnl | save | 6 |
 | acnl | sound | 12 |
@@ -1395,6 +1395,7 @@
 - ACNL-F0843 野外の植物の番号から、一つ前の成長段階と起源（植えた品）を求める方法
 - ACNL-F0844 穴を掘って品を埋める流れ（種別 0x13・0x0B）と、埋めた種や苗が最初の段階に変わる所
 - ACNL-F0845 持ち物から地面へ置けるかは Item_CanPlaceHere 0x26FDA8 の 1 か所で決まる
+- ACNL-F0846 通信中の住民の担当は「その部屋の主」1 台で、主が部屋を出ると残った人へ移る
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1786,6 +1787,7 @@
 - acnl_jpn_v15 0x0056DAE4: ACNL-F0122, ACNL-F0625
 - acnl_jpn_v15 0x0056DE24: ACNL-F0122, ACNL-F0623, ACNL-F0625, ACNL-F0638
 - acnl_jpn_v15 0x00577E90: ACNL-F0837, ACNL-F0840
+- acnl_jpn_v15 0x0057A43C: ACNL-F0829, ACNL-F0846
 - acnl_jpn_v15 0x0057ADFC: ACNL-F0527, ACNL-F0641, ACNL-F0653, ACNL-F0678
 - acnl_jpn_v15 0x0057B238: ACNL-F0025, ACNL-F0423, ACNL-F0787, ACNL-F0788, ACNL-F0809
 - acnl_jpn_v15 0x0057B778: ACNL-F0785, ACNL-F0788, ACNL-F0789, ACNL-F0809
@@ -2199,7 +2201,7 @@
 - acnl/field: 66件
 - acnl/input: 17件
 - acnl/item: 47件
-- acnl/network: 14件
+- acnl/network: 15件
 - acnl/render: 148件
 - acnl/sound: 12件
 - acnl/system: 61件
