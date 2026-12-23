@@ -847,3 +847,4 @@
 | ACNL-F0842 | 行事の表（番号 0〜37 の日付と時刻）と、住民の性格ごとの就寝時刻 | MEDIUM | S | active |  |  |
 | ACNL-F0843 | 野外の植物の番号から、一つ前の成長段階と起源（植えた品）を求める方法 | MEDIUM | S | active |  |  |
 | ACNL-F0844 | 穴を掘って品を埋める流れ（種別 0x13・0x0B）と、埋めた種や苗が最初の段階に変わる所 | MEDIUM | S | active |  |  |
+| ACNL-F0845 | 持ち物から地面へ置けるかは Item_CanPlaceHere 0x26FDA8 の 1 か所で決まる | MEDIUM | S | active |  |  |
