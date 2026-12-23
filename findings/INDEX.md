@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 842 | 755 |
+| acnl | 843 | 756 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -16,7 +16,7 @@
 |---|---|---|
 | acnl | _product | 215 |
 | acnl | actor | 42 |
-| acnl | field | 65 |
+| acnl | field | 66 |
 | acnl | input | 17 |
 | acnl | item | 46 |
 | acnl | misc | 2 |
@@ -1393,6 +1393,7 @@
 - ACNL-F0841 屋外の住民のふるまい 51 種（0〜50）の意味・始まる条件・終わり方
 - ACNL-F0842 行事の表（番号 0〜37 の日付と時刻）と、住民の性格ごとの就寝時刻
 - ACNL-F0843 野外の植物の番号から、一つ前の成長段階と起源（植えた品）を求める方法
+- ACNL-F0844 穴を掘って品を埋める流れ（種別 0x13・0x0B）と、埋めた種や苗が最初の段階に変わる所
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1582,6 +1583,7 @@
 - acnl_jpn_v15 0x002FEB60: ACNL-F0106, ACNL-F0592, ACNL-F0746
 - acnl_jpn_v15 0x002FEE38: ACNL-F0060, ACNL-F0092, ACNL-F0465
 - acnl_jpn_v15 0x002FF92C: ACNL-F0388, ACNL-F0819
+- acnl_jpn_v15 0x00300A84: ACNL-F0810, ACNL-F0844
 - acnl_jpn_v15 0x00307D08: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00308110: ACNL-F0387, ACNL-F0388
 - acnl_jpn_v15 0x00309F18: ACNL-F0388, ACNL-F0749
@@ -1817,6 +1819,7 @@
 - acnl_jpn_v15 0x00598688: ACNL-F0049, ACNL-F0052, ACNL-F0053, ACNL-F0056, ACNL-F0058, ACNL-F0062, ACNL-F0069
 - acnl_jpn_v15 0x00598BEC: ACNL-F0641, ACNL-F0642, ACNL-F0650, ACNL-F0665, ACNL-F0666, ACNL-F0680
 - acnl_jpn_v15 0x00598C08: ACNL-F0643, ACNL-F0644
+- acnl_jpn_v15 0x005991C0: ACNL-F0086, ACNL-F0844
 - acnl_jpn_v15 0x005992D4: ACNL-F0478, ACNL-F0571
 - acnl_jpn_v15 0x00599814: ACNL-F0065, ACNL-F0671, ACNL-F0679, ACNL-F0680
 - acnl_jpn_v15 0x0059A0B4: ACNL-F0074, ACNL-F0083, ACNL-F0090
@@ -2189,7 +2192,7 @@
 
 - acnl/_product: 215件
 - acnl/actor: 42件
-- acnl/field: 65件
+- acnl/field: 66件
 - acnl/input: 17件
 - acnl/item: 46件
 - acnl/network: 14件
