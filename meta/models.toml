@@ -8,6 +8,10 @@ B = "標準"
 C = "安価。結果は A 以上の確認が前提"
 "?" = "要再解析。再解析が済むまで C と同じ扱い"
 
+[models."opus-5.6"]
+tier = "S"
+aliases = ["claude-opus-5-6"]
+
 [models."opus-5.5"]
 tier = "S"
 aliases = ["claude-opus-5-5"]
