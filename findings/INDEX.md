@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 833 | 746 |
+| acnl | 835 | 748 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -15,7 +15,7 @@
 | scope | category | 件数 |
 |---|---|---|
 | acnl | _product | 215 |
-| acnl | actor | 35 |
+| acnl | actor | 37 |
 | acnl | field | 64 |
 | acnl | input | 17 |
 | acnl | item | 46 |
@@ -1384,6 +1384,8 @@
 - ACNL-F0832 住民の持ち物は動作が変わるたびに実体 +0x5A4 の指す品へ戻され、斧の 1 打が当たるのは axe_hit1 の 9 コマ目
 - ACNL-F0833 通信中の住民は担当側の動作・位置・持ち物だけが相手へ伝わり、木を倒す結果は「踏んで消した」知らせと種別 0xD の記録で揃えられる
 - ACNL-F0834 持ち物の画面から地面へ落とす 3 つの入口と、掴んだ品を元の枠へ戻す手順
+- ACNL-F0835 住民の広域の経路は人を避けず、プレイヤーは体のかかる 4 マスをふさぐ（近くの経路だけが人のマスを避ける）
+- ACNL-F0836 花を植えるふるまい 30 の段の中身と、植える所だけを差し替える時の境目
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1537,6 +1539,8 @@
 - acnl_jpn_v15 0x002993E4: ACNL-F0427, ACNL-F0774
 - acnl_jpn_v15 0x0029B364: ACNL-F0812, ACNL-F0834
 - acnl_jpn_v15 0x0029BC78: ACNL-F0812, ACNL-F0814
+- acnl_jpn_v15 0x0029BE38: ACNL-F0826, ACNL-F0835
+- acnl_jpn_v15 0x0029C344: ACNL-F0826, ACNL-F0835
 - acnl_jpn_v15 0x002B2720: ACNL-F0466, ACNL-F0771
 - acnl_jpn_v15 0x002B8EAC: ACNL-F0484, ACNL-F0592, ACNL-F0690, ACNL-F0751
 - acnl_jpn_v15 0x002B9F5C: ACNL-F0480, ACNL-F0810
@@ -1787,6 +1791,8 @@
 - acnl_jpn_v15 0x0059683C: ACNL-F0085, ACNL-F0090, ACNL-F0833
 - acnl_jpn_v15 0x00596890: ACNL-F0085, ACNL-F0090
 - acnl_jpn_v15 0x00596C84: ACNL-F0648, ACNL-F0650, ACNL-F0656, ACNL-F0673, ACNL-F0678, ACNL-F0679, ACNL-F0680, ACNL-F0827
+- acnl_jpn_v15 0x00596F10: ACNL-F0828, ACNL-F0836
+- acnl_jpn_v15 0x00596FE8: ACNL-F0828, ACNL-F0836
 - acnl_jpn_v15 0x005979E4: ACNL-F0100, ACNL-F0102, ACNL-F0656
 - acnl_jpn_v15 0x00597D50: ACNL-F0080, ACNL-F0083
 - acnl_jpn_v15 0x00597D80: ACNL-F0080, ACNL-F0083
@@ -2163,7 +2169,7 @@
 ## 10件を超えた未消化カテゴリ
 
 - acnl/_product: 215件
-- acnl/actor: 35件
+- acnl/actor: 37件
 - acnl/field: 64件
 - acnl/input: 17件
 - acnl/item: 46件
