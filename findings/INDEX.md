@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 846 | 759 |
+| acnl | 847 | 760 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -21,7 +21,7 @@
 | acnl | item | 47 |
 | acnl | misc | 2 |
 | acnl | network | 16 |
-| acnl | render | 148 |
+| acnl | render | 149 |
 | acnl | save | 6 |
 | acnl | sound | 12 |
 | acnl | system | 61 |
@@ -1397,6 +1397,7 @@
 - ACNL-F0845 持ち物から地面へ置けるかは Item_CanPlaceHere 0x26FDA8 の 1 か所で決まる
 - ACNL-F0846 通信中の住民の担当は「その部屋の主」1 台で、主が部屋を出ると残った人へ移る
 - ACNL-F0847 種類 58 の記録は、その場にいないプレイヤーの番号で送ると、相手側で演出なしに品だけが入る
+- ACNL-F0848 身に着ける物と道具のモデルの置き場（Bank）と、別のモデルを入れると落ちる条件
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1712,7 +1713,7 @@
 - acnl_jpn_v15 0x004EFFB4: ACNL-F0144, ACNL-F0145, ACNL-F0474, ACNL-F0475
 - acnl_jpn_v15 0x004F0184: ACNL-F0452, ACNL-F0453
 - acnl_jpn_v15 0x004F0300: ACNL-F0443, ACNL-F0444, ACNL-F0451, ACNL-F0537, ACNL-F0541, ACNL-F0542, ACNL-F0558
-- acnl_jpn_v15 0x004F048C: ACNL-F0122, ACNL-F0146, ACNL-F0537, ACNL-F0539, ACNL-F0541, ACNL-F0546, ACNL-F0547, ACNL-F0549, ACNL-F0557, ACNL-F0571
+- acnl_jpn_v15 0x004F048C: ACNL-F0122, ACNL-F0146, ACNL-F0537, ACNL-F0539, ACNL-F0541, ACNL-F0546, ACNL-F0547, ACNL-F0549, ACNL-F0557, ACNL-F0571, ACNL-F0848
 - acnl_jpn_v15 0x004F053C: ACNL-F0452, ACNL-F0455, ACNL-F0476
 - acnl_jpn_v15 0x004F1CE4: ACNL-F0123, ACNL-F0149, ACNL-F0191, ACNL-F0197, ACNL-F0452, ACNL-F0500
 - acnl_jpn_v15 0x004F2334: ACNL-F0149, ACNL-F0500, ACNL-F0560
@@ -1779,7 +1780,7 @@
 - acnl_jpn_v15 0x0056928C: ACNL-F0295, ACNL-F0335, ACNL-F0714
 - acnl_jpn_v15 0x00569B44: ACNL-F0190, ACNL-F0191, ACNL-F0320, ACNL-F0335, ACNL-F0453, ACNL-F0476, ACNL-F0713
 - acnl_jpn_v15 0x00569B54: ACNL-F0190, ACNL-F0191, ACNL-F0320, ACNL-F0453, ACNL-F0713, ACNL-F0727, ACNL-F0736
-- acnl_jpn_v15 0x00569BA0: ACNL-F0557, ACNL-F0558, ACNL-F0561, ACNL-F0613
+- acnl_jpn_v15 0x00569BA0: ACNL-F0557, ACNL-F0558, ACNL-F0561, ACNL-F0613, ACNL-F0848
 - acnl_jpn_v15 0x00569D94: ACNL-F0557, ACNL-F0561, ACNL-F0613
 - acnl_jpn_v15 0x0056A0EC: ACNL-F0522, ACNL-F0524
 - acnl_jpn_v15 0x0056A970: ACNL-F0093, ACNL-F0098
@@ -2206,7 +2207,7 @@
 - acnl/input: 17件
 - acnl/item: 47件
 - acnl/network: 16件
-- acnl/render: 148件
+- acnl/render: 149件
 - acnl/sound: 12件
 - acnl/system: 61件
 - acnl/text: 65件
