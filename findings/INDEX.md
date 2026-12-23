@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 827 | 740 |
+| acnl | 829 | 742 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -15,7 +15,7 @@
 | scope | category | 件数 |
 |---|---|---|
 | acnl | _product | 215 |
-| acnl | actor | 29 |
+| acnl | actor | 31 |
 | acnl | field | 64 |
 | acnl | input | 17 |
 | acnl | item | 46 |
@@ -1378,6 +1378,8 @@
 - ACNL-F0826 屋外の住民を任意のマスへ歩かせる手順（目的マス → 経路 → 1 マスずつ動作 1）と、目的コードだけでは行き先を指定できない事
 - ACNL-F0827 住民に木を切らせる手順（斧 1 打 = 0x595A8C の予約 → 0x596BA4 の確定）と斧のアニメ番号
 - ACNL-F0828 住民に任意の品を任意のマスへ落とさせる手順（記録 35 を登録して 0x59A4A0 で飛ばす）
+- ACNL-F0829 住民の家の出入りは居場所の欄（住民データ +0x250F）とふるまい 4 で決まり、欄を 4 にすると時刻の条件を飛ばして家から出る
+- ACNL-F0830 屋外の住民を別の場所へ移すのは仮想関数 +0xB8（モード・位置・向き）で、座標だけの書き込みでは経路と動作が残る
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1564,7 +1566,7 @@
 - acnl_jpn_v15 0x0030B82C: ACNL-F0099, ACNL-F0100
 - acnl_jpn_v15 0x0030C994: ACNL-F0023, ACNL-F0749
 - acnl_jpn_v15 0x00313654: ACNL-F0810, ACNL-F0811
-- acnl_jpn_v15 0x00317090: ACNL-F0623, ACNL-F0819
+- acnl_jpn_v15 0x00317090: ACNL-F0623, ACNL-F0819, ACNL-F0830
 - acnl_jpn_v15 0x003170A4: ACNL-F0643, ACNL-F0644
 - acnl_jpn_v15 0x0031785C: ACNL-F0386, ACNL-F0444, ACNL-F0537
 - acnl_jpn_v15 0x00317920: ACNL-F0546, ACNL-F0557, ACNL-F0561, ACNL-F0613
@@ -2152,7 +2154,7 @@
 ## 10件を超えた未消化カテゴリ
 
 - acnl/_product: 215件
-- acnl/actor: 29件
+- acnl/actor: 31件
 - acnl/field: 64件
 - acnl/input: 17件
 - acnl/item: 46件
