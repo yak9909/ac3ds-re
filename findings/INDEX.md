@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 875 | 788 |
+| acnl | 876 | 789 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -22,7 +22,7 @@
 | acnl | misc | 2 |
 | acnl | network | 16 |
 | acnl | render | 155 |
-| acnl | save | 10 |
+| acnl | save | 11 |
 | acnl | sound | 12 |
 | acnl | system | 61 |
 | acnl | text | 65 |
@@ -1426,6 +1426,7 @@
 - ACNL-F0875 展示・手紙・デザイン・フレンドの外部ファイルは、緩衝域を確保した時のプレイヤー番号に固定される。緩衝域がある間に切り替えると混ざる恐れがある
 - ACNL-F0876 持ち物・手の道具・衣装には、セーブの外の控えがある。控えがある間に今のプレイヤーを替えると、別の人へ戻される
 - ACNL-F0877 今のプレイヤーを替えた後の見た目は、部屋を移らずに作り直せる。体のモデルは男女共通で、性別は顔の絵の読み先に効く
+- ACNL-F0878 遊んでいる途中の住人プレイヤーの切り替えは、部屋の移動の間に vc_PLOAD を呼び、ベストフレンドのファイルを読み直せば成り立つ（実機で確認）
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1555,6 +1556,7 @@
 - acnl_jpn_v15 0x001D33FC: ACNL-F0502, ACNL-F0822
 - acnl_jpn_v15 0x001D3854: ACNL-F0503, ACNL-F0822
 - acnl_jpn_v15 0x001D3980: ACNL-F0503, ACNL-F0822
+- acnl_jpn_v15 0x001E5D38: ACNL-F0875, ACNL-F0878
 - acnl_jpn_v15 0x001F0082: ACNL-F0171, ACNL-F0174
 - acnl_jpn_v15 0x001F9A6C: ACNL-F0145, ACNL-F0149
 - acnl_jpn_v15 0x001FA86C: ACNL-F0479, ACNL-F0766
@@ -1926,13 +1928,14 @@
 - acnl_jpn_v15 0x005B419C: ACNL-F0387, ACNL-F0872
 - acnl_jpn_v15 0x005B464C: ACNL-F0023, ACNL-F0387, ACNL-F0388, ACNL-F0749
 - acnl_jpn_v15 0x005B4F98: ACNL-F0387, ACNL-F0872
-- acnl_jpn_v15 0x005B5034: ACNL-F0387, ACNL-F0872
+- acnl_jpn_v15 0x005B5034: ACNL-F0387, ACNL-F0872, ACNL-F0878
 - acnl_jpn_v15 0x005B5E18: ACNL-F0125, ACNL-F0562
 - acnl_jpn_v15 0x005C1F08: ACNL-F0111, ACNL-F0656
 - acnl_jpn_v15 0x005C27D8: ACNL-F0607, ACNL-F0653, ACNL-F0656
-- acnl_jpn_v15 0x005C2D54: ACNL-F0871, ACNL-F0872, ACNL-F0873
+- acnl_jpn_v15 0x005C2D54: ACNL-F0871, ACNL-F0872, ACNL-F0873, ACNL-F0878
 - acnl_jpn_v15 0x005C5A30: ACNL-F0660, ACNL-F0663, ACNL-F0680
 - acnl_jpn_v15 0x005C5A34: ACNL-F0660, ACNL-F0663
+- acnl_jpn_v15 0x005C9BAC: ACNL-F0874, ACNL-F0878
 - acnl_jpn_v15 0x005CC724: ACNL-F0872, ACNL-F0874
 - acnl_jpn_v15 0x005CD3D8: ACNL-F0514, ACNL-F0854, ACNL-F0855
 - acnl_jpn_v15 0x005CD544: ACNL-F0505, ACNL-F0514
@@ -1943,6 +1946,7 @@
 - acnl_jpn_v15 0x005DE614: ACNL-F0684, ACNL-F0686
 - acnl_jpn_v15 0x005FC344: ACNL-F0484, ACNL-F0778
 - acnl_jpn_v15 0x00600CD4: ACNL-F0684, ACNL-F0686
+- acnl_jpn_v15 0x00608864: ACNL-F0875, ACNL-F0878
 - acnl_jpn_v15 0x006109C4: ACNL-F0562, ACNL-F0692
 - acnl_jpn_v15 0x00616460: ACNL-F0726, ACNL-F0727
 - acnl_jpn_v15 0x00616E10: ACNL-F0440, ACNL-F0441
@@ -2223,6 +2227,9 @@
 - acnl_jpn_v15 0x0097B794: ACNL-F0223, ACNL-F0330
 - acnl_jpn_v15 0x0097B7AC: ACNL-F0295, ACNL-F0493
 - acnl_jpn_v15 0x0097B804: ACNL-F0295, ACNL-F0493
+- acnl_jpn_v15 0x0097C020: ACNL-F0875, ACNL-F0878
+- acnl_jpn_v15 0x0097C02C: ACNL-F0875, ACNL-F0878
+- acnl_jpn_v15 0x0097C030: ACNL-F0875, ACNL-F0878
 - acnl_jpn_v15 0x0097C0B0: ACNL-F0328, ACNL-F0711, ACNL-F0719
 - acnl_jpn_v15 0x0097C0B4: ACNL-F0328, ACNL-F0330, ACNL-F0711, ACNL-F0719
 - acnl_jpn_v15 0x0097F69C: ACNL-F0429, ACNL-F0660
@@ -2282,6 +2289,7 @@
 - acnl/item: 48件
 - acnl/network: 16件
 - acnl/render: 155件
+- acnl/save: 11件
 - acnl/sound: 12件
 - acnl/system: 61件
 - acnl/text: 65件
