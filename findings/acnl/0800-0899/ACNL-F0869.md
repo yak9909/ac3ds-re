@@ -12,7 +12,7 @@ addresses: [0x568964, 0x5689C4, 0x568984, 0x74F58C, 0x568BF8, 0x568C18, 0x693FB0
 tags: [menu, layout, hook]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.6
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
