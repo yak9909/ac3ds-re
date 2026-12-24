@@ -53,3 +53,4 @@
 | ACNL-F0813 | ItemMenu_Build の置く系の項目と「たべる」を出す分岐（0x19BFB0・0x19C150） | ItemMenu_Build 0x19B7B0 の 0x19BFB0 BEQ は Item_CanPlaceHere が 0 のとき置く系の項目の塊の全体（壁掛けの 2 項目か、文字 0xF/0x15/0x16/0x31 の 1 項目）を、0x19C150 BEQ は食べられない品で「たべる」を出さないための分岐。どちらも NOP にすると条件なしで項目が出る。どの文字が「じめんにおく」かは確かめていない。 | MEDIUM | S |  |  |
 | ACNL-F0819 | 家具・部屋・カメラ・画面の 18 関数の prototype と、Room_TryPutFurnitureAt の引数と戻り値 | 家具・部屋・カメラ・画面の 18 関数の prototype。Room_TryPutFurnitureAt は置けるかを調べて記録を書くだけで、0=可、3・4・5=不可。vc_PLAYER_2_PPOFFSET は番号を返す。 | MEDIUM | S |  |  |
 | ACNL-F0845 | 持ち物から地面へ置けるかは Item_CanPlaceHere 0x26FDA8 の 1 か所で決まる | 足元が落とし先になるか・選択の窓に「じめんにおく」が出るか・落とした後の分かれ道は、どれも Item_CanPlaceHere 0x26FDA8(窓, 品, 枠の印) を聞く。断られるのは、品の区分の表 0xA12380 の印が無い品。ここを真にすれば、屋外で何でも足元へ引いて置ける見込み。 | MEDIUM | S |  |  |
+| ACNL-F0858 | アイテムの部位の番号は、種類の番号から Outfit.bin を引いて決まる | アイテムの部位の番号（1 = かぶり物、2 = アクセサリー、3〜6 = 服・ズボン・くつした・くつ、7 = 道具）は、Item.bin の記録 +15 の種類の番号（0x32 未満）で Outfit.bin の 14 バイトの行を引き、その +13 の上位 4 ビットで決まる。 | MEDIUM | S |  |  |
