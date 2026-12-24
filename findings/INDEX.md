@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 873 | 786 |
+| acnl | 875 | 788 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -15,14 +15,14 @@
 | scope | category | 件数 |
 |---|---|---|
 | acnl | _product | 215 |
-| acnl | actor | 48 |
+| acnl | actor | 49 |
 | acnl | field | 72 |
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
 | acnl | network | 16 |
 | acnl | render | 155 |
-| acnl | save | 9 |
+| acnl | save | 10 |
 | acnl | sound | 12 |
 | acnl | system | 61 |
 | acnl | text | 65 |
@@ -1424,6 +1424,8 @@
 - ACNL-F0873 遷移なしのプレイヤー切り替えは、セーブの読み書き先・髪・目・衣装までは変えられるが、体・顔と場面側の状態が前の人のまま残る
 - ACNL-F0874 全体セーブは村と住人 4 人をまとめて書く。始めた時に立つ player+0x570A の bit1 は、通常セーブの時の今のプレイヤーの分だけ消える
 - ACNL-F0875 展示・手紙・デザイン・フレンドの外部ファイルは、緩衝域を確保した時のプレイヤー番号に固定される。緩衝域がある間に切り替えると混ざる恐れがある
+- ACNL-F0876 持ち物・手の道具・衣装には、セーブの外の控えがある。控えがある間に今のプレイヤーを替えると、別の人へ戻される
+- ACNL-F0877 今のプレイヤーを替えた後の見た目は、部屋を移らずに作り直せる。体のモデルは男女共通で、性別は顔の絵の読み先に効く
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1546,7 +1548,8 @@
 - acnl_jpn_v15 0x001CEA60: ACNL-F0851, ACNL-F0867
 - acnl_jpn_v15 0x001CEC10: ACNL-F0503, ACNL-F0822
 - acnl_jpn_v15 0x001CF090: ACNL-F0503, ACNL-F0822
-- acnl_jpn_v15 0x001CF474: ACNL-F0503, ACNL-F0822
+- acnl_jpn_v15 0x001CF0D8: ACNL-F0822, ACNL-F0877
+- acnl_jpn_v15 0x001CF474: ACNL-F0503, ACNL-F0822, ACNL-F0877
 - acnl_jpn_v15 0x001CFBEC: ACNL-F0462, ACNL-F0851
 - acnl_jpn_v15 0x001D0AEC: ACNL-F0502, ACNL-F0599
 - acnl_jpn_v15 0x001D33FC: ACNL-F0502, ACNL-F0822
@@ -1582,7 +1585,7 @@
 - acnl_jpn_v15 0x00270C38: ACNL-F0848, ACNL-F0856
 - acnl_jpn_v15 0x00270E98: ACNL-F0848, ACNL-F0856
 - acnl_jpn_v15 0x002711A4: ACNL-F0601, ACNL-F0822
-- acnl_jpn_v15 0x002711AC: ACNL-F0601, ACNL-F0822
+- acnl_jpn_v15 0x002711AC: ACNL-F0601, ACNL-F0822, ACNL-F0877
 - acnl_jpn_v15 0x002718FC: ACNL-F0602, ACNL-F0822
 - acnl_jpn_v15 0x002722F4: ACNL-F0503, ACNL-F0601, ACNL-F0822
 - acnl_jpn_v15 0x002853A8: ACNL-F0623, ACNL-F0631
@@ -1984,7 +1987,7 @@
 - acnl_jpn_v15 0x006857A4: ACNL-F0105, ACNL-F0106
 - acnl_jpn_v15 0x006857B0: ACNL-F0105, ACNL-F0106
 - acnl_jpn_v15 0x00687E24: ACNL-F0104, ACNL-F0105
-- acnl_jpn_v15 0x00689DDC: ACNL-F0105, ACNL-F0106, ACNL-F0502, ACNL-F0596, ACNL-F0597, ACNL-F0823, ACNL-F0873
+- acnl_jpn_v15 0x00689DDC: ACNL-F0105, ACNL-F0106, ACNL-F0502, ACNL-F0596, ACNL-F0597, ACNL-F0823, ACNL-F0873, ACNL-F0877
 - acnl_jpn_v15 0x0068B238: ACNL-F0599, ACNL-F0604
 - acnl_jpn_v15 0x0068B57C: ACNL-F0096, ACNL-F0097
 - acnl_jpn_v15 0x0068B9F8: ACNL-F0104, ACNL-F0105
@@ -2273,7 +2276,7 @@
 ## 10件を超えた未消化カテゴリ
 
 - acnl/_product: 215件
-- acnl/actor: 48件
+- acnl/actor: 49件
 - acnl/field: 72件
 - acnl/input: 17件
 - acnl/item: 48件
