@@ -8,7 +8,7 @@ tool_version = "2"
 exported_at = "2026-12-25T05:27:57Z"
 
 [counts]
-functions = 1934
+functions = 1947
 globals = 8738
 comments = 3066
 vtables = 2586

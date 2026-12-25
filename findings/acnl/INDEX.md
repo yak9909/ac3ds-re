@@ -883,6 +883,15 @@
 | ACNL-F0879 | 複数アイテム選択の画面 BsMenuItemSelect の欄と段と、選択の状態を持つ大域 | MEDIUM | S | active |  |  |
 | ACNL-F0880 | 持ち物の選択画面を開く関数・menuId の表・呼び出し元と、選べる物の判定 | MEDIUM | S | active |  |  |
 | ACNL-F0881 | 複数アイテム選択の画面を会話なしで開く前提と、副作用の少ない開き方・閉じ方 | MEDIUM | S | active |  |  |
+| ACNL-F0882 | 屋外の湾曲は物ごとの CPU 変換と、曲げ済みの地形モデルの組み合わせ | MEDIUM | S | active |  |  |
+| ACNL-F0883 | 屋外の湾曲を消すために変えるべき所と、片方だけ曲がって残る物 | MEDIUM | S | active |  |  |
+| ACNL-F0884 | 屋外カメラの画角・近遠クリップと、注視点・距離の決まり方 | MEDIUM | S | active |  |  |
+| ACNL-F0885 | 村の地形の表示範囲は注視点から左右 7 マス・奥 8 マス・手前 3 マスで決まる | MEDIUM | S | active |  |  |
+| ACNL-F0886 | 建物と住民は順変換の行列だけで湾曲し、地面のカーソルは屋外に出ない | MEDIUM | S | active |  |  |
+| ACNL-F0887 | 地形の曲げ済み頂点は、行列や DefaultShader の uniform では平らに伸ばせない | MEDIUM | S | active |  |  |
+| ACNL-F0888 | 描画の後段に視錐台カリングは無く、提出したモデルは全部描かれる | MEDIUM | S | active |  |  |
+| ACNL-F0889 | 屋外の住民の「画面の外」は、注視点を中心にした固定の箱で決まり、画角を見ない | MEDIUM | S | active |  |  |
+| ACNL-F0890 | 空と霧は画角と湾曲を見ず、決め打ちの距離と環境の値で置かれる | MEDIUM | S | active |  |  |
 | ACNL-F0891 | 持ち物欄から選択画面へ移って戻る命令（包装紙の流れ）と、包む処理の本体 | MEDIUM | S | active |  |  |
 | ACNL-F0892 | 持ち物の枠の選択の印（im_slctCircle）と、普段の欄・複数選択の欄で違う枠のクラス | MEDIUM | S | active |  |  |
 | ACNL-F0893 | 持ち物欄の入力が選択窓に合流する所と、決定状態の後始末・掴みの旗 | MEDIUM | S | active |  |  |
