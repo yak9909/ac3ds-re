@@ -339,6 +339,8 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x005D58C8,372,,,,legacy-idb,,
 0x005D6DD8,104,MsgStream_ReadRubyCode,,,legacy-idb,,
 0x005D79C8,20,script_WordCPtrSv_Ctor,,,legacy-idb,,
+0x005DA5B0,104,ItemSelect_ClearResultSlots,,,analysis,ACNL-F0880,
+0x005DAB88,312,ScriptCmd_OpenItemSelect,,,analysis,ACNL-F0880,
 0x005E2020,300,vc_ACMESSAGEBOX_FUNC1,,,legacy-idb,,
 0x005E21D8,96,vc_ACMESSAGEBOX_FUNC2,,,legacy-idb,,
 0x005E231C,388,vc_ACMESSAGEBOX_FUNC3,,,legacy-idb,,

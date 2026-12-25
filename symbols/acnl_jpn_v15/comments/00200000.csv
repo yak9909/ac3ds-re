@@ -22,6 +22,7 @@ dFieldFactory.cpp 由来。vtable は 0x008598BC・0x008598F0・0x00859924・0x0
 0x0020C6D8,repeatable,"Vapecord plugin ADDRESSES: ANTIBEDHEAD
 他地域: USA=0020C798  EUR=0020C7B8  KOR=0020C6A4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0020E7FC,func,[ACNL-F0880] MEDIUM: 選んだ枠（0x949D44 のマスク）を空にする。持ち物が変わる。
 0x002137CC,func,"[ACNL-F0822] BankTable と {表, 番号} の組。"
 0x002137CC,line,"IDA-opus-5.5-F028 HIGH(静的+実機BP): BankTable_Acquire(table, handle*)。handle が既にあれば 1。table+10 の次から vt[2]=使用中か で空きを探し、vt[3] で使用中にして +8 を増やし {table, 枠} を handle へ。実機: 家に入ったとき PlayerModel_Setup 0x1CF604 から頂のバンクで枠 1。"
 0x002137CC,repeatable,"IDA-opus-5.5-F028 HIGH(静的+実機BP): BankTable_Acquire(table, handle*)。handle が既にあれば 1。table+10 の次から vt[2]=使用中か で空きを探し、vt[3] で使用中にして +8 を増やし {table, 枠} を handle へ。実機: 家に入ったとき PlayerModel_Setup 0x1CF604 から頂のバンクで枠 1。"
@@ -151,10 +152,14 @@ IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source co
 他地域: USA=0026DC00  EUR=0026DBFC  KOR=0026DAE8
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0026E79C,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: Room_HasFlags(8)とsub_30B7BCのゲート後、Item_HasWallHangVariant(item)を返す。ItemMenu_Buildが表示index22/action0とindex49/action42を生成する条件。sub_30B7BC自体の全意味は今回未確定。
+0x0026E7E4,func,[ACNL-F0892] MEDIUM: 枠の選んだ状態を切り替える。
 0x0026EC94,func,"IDA-gpt-6-F009 / GPT-6 additional timing/memory fix (2026-10-12, MEDIUM): ItemDragWindow_ExitUpdate. Original ARM + RTTI/caller/state-table corroboration. Native child outer exit uses996; pocket exit uses active animation pointer1988 and native unbind/idle. Parent leave waits both before Actor_RequestDestroy. DragControl finish retains selection in hand mode but clears decided and returns native wait. Hand/touch repeat uses counters216/threshold220 (11 then3). Owned search accelerates only exit/page animations and completes parent page wait same Calc. Source ERROR2/STAGE1 = 5MiB engine allocation failure; free search metadata/capacity before reopening. Evidence docs/topics/closet_followup_design.md and work/evidence/gohan_closet_followup/static_timing.json; new hardware behavior unverified."
 0x0026EF4C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Calculates background self+36, draws nodes via control+33520, submits background to lower-screen LayoutMgr. Draw order is priority ascending."
+0x0026EFA0,func,[ACNL-F0893] MEDIUM: 決定状態を片づけ、control+212 の bit3 を消す。
 0x0026F030,func,"IDA-gpt-6-F006 / GPT-6, MEDIUM (2026-10-12): ItemDragWindow_SetSlotDisabled. Native ARM independently checked against original code.bin; caller/RTTI/data accesses corroborate the contract. Selects pocket widget variant then calls ItemIconWidget_SetDisabled; not a save-item write. Hardware unverified; no LOW rename."
 0x0026F098,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Builds item_scrn.bclyt at self+36; original ARM0x26F1E8/1EC stores priority0x83 at self+48. Standalone trash priority6 is behind this background; priority0x84 places it in front."
+0x0026FB6C,func,[ACNL-F0893] MEDIUM: 枠の窓の登場を始める。
+0x0026FC18,func,[ACNL-F0893] MEDIUM: 枠の窓の毎フレームの更新。
 0x0026FD6C,line,"★Item_CanPlant(a1, item) — Vapecord ラベル PLANT2 (F-63)。
   Item_IsEmpty(item)      -> 0
   !sub_5B3CD4()           -> 0
@@ -182,6 +187,7 @@ IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source co
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0026FE34,func,"IDA-gpt-6-F009 / GPT-6 additional timing/memory fix (2026-10-12, MEDIUM): ItemDragWindow_BeginExit. Original ARM + RTTI/caller/state-table corroboration. Native child outer exit uses996; pocket exit uses active animation pointer1988 and native unbind/idle. Parent leave waits both before Actor_RequestDestroy. DragControl finish retains selection in hand mode but clears decided and returns native wait. Hand/touch repeat uses counters216/threshold220 (11 then3). Owned search accelerates only exit/page animations and completes parent page wait same Calc. Source ERROR2/STAGE1 = 5MiB engine allocation failure; free search metadata/capacity before reopening. Evidence docs/topics/closet_followup_design.md and work/evidence/gohan_closet_followup/static_timing.json; new hardware behavior unverified."
 0x0026FF50,func,"IDA-gpt-6-F006 / GPT-6 MEDIUM: UI pocket item write delegates directly to current player's real inventory+27600, preserving R1 slot/R2 item/R3 argument. Chest SetItemAtUiIndex uses this; close is not a deferred save commit. Original ARM + getter/transfer corroborate; keep legacy name until additional consumers are audited."
+0x0026FF88,func,[ACNL-F0892] MEDIUM: 枠の部品を返す。win+33841 が 0 なら win+2192+876*枠、0 以外なら win+17424+916*枠（丸のアニメを持つ複数選択用）。
 0x00270110,repeatable,"[ACNL-F0812] ItemDragWindow ctor (vtbl_ItemDragWindow). Size 33896 B (BsMenuItem+7872..+41768); 2 Layout, 2 ArcResAccReader, 3 UiAnim; DragIconControl at +0x82F0. MEDIUM static."
 0x002711A4,func,"IDA-opus-5.5-F085: 顔の枠の資源を下ろす（sub_2F7330(枠+20)）。PlayerModel_DestroyStep が使う。
 [ACNL-F0822] 顔の枠を下ろす。"
@@ -403,6 +409,7 @@ IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture;
 IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture; hardware unverified): Input lock/animation still controls scrollbar and arrow BAC. Raw touch must remain suppressed during entry/exit and when plugin menu is visible."
 0x00299F7C,func,"IDA-gpt-6-F004 (MEDIUM; native ARM + independent input/source/F041 evidence; 2026-10-12): Native vt[4] takes scroll R0, point R1 (Hex-Rays previously omitted R1). Delta is point.y+scroll+1816 minus current knob.y; passes delta in VFP s0 to vt[5]."
 0x0029A22C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). True DragIconControl vt+16 touch. Source group+317 gates hold/distance drag start; +318 gates click release; candidate group+319 gates drop targeting. Group+317=0 prevents private trash from starting a drag while retaining click/drop. Node+264, if nonzero, is an alternate hit Pane pointer for drops, not a numeric drag mode."
+0x0029AAB0,func,[ACNL-F0893] MEDIUM: 掴みの制御の初期化。
 0x0029B364,func,"IDA-gpt-6-F008: Native WaitInput calls after writing source/target, with control inR0/1 inR1/sound inR2. Refreshes source+180/target+260 nodes and moves control to next/cancel state. Detailed widget virtual/state semantics remain uncertain; retain legacy name until other callers/RTTI and PMF transitions are audited. T011 fixture marks GPU/animation completion as endpoint.
 IDA-gpt-6-F013: Sound is gated by enabled source OR target.group->canStartDrag. Erasing the source and refreshing its icon can disable it; private nondraggable trash then fails both gates. T016 emits deletion sound once explicitly, and passes sound=0 to this canonical cleanup. Canceled/foreign slots remain silent."
 0x0029B364,line,"[ACNL-F0812] DragIconControl finish drag (self = BsMenuItem+41392): clears +212 bit1, restores source/target nodes, plays sound, sets +184 to 0x2F5EE8/0x2F6810, +260=0. MEDIUM static."
@@ -412,6 +419,7 @@ IDA-gpt-6-F013: Sound is gated by enabled source OR target.group->canStartDrag. 
 0x0029BA7C,func,"IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Iterates control nodes intrusive head+4/next+8 and invokes node vt+88 draw; PartsDragIconNode draw is null, so private trash requires its own LayoutMgr submission."
 0x0029BAB4,func,"IDA-gpt-6-F009 / GPT-6 additional timing/memory fix (2026-10-12, MEDIUM): DragIconControl_FinishDecided. Original ARM + RTTI/caller/state-table corroboration. Native child outer exit uses996; pocket exit uses active animation pointer1988 and native unbind/idle. Parent leave waits both before Actor_RequestDestroy. DragControl finish retains selection in hand mode but clears decided and returns native wait. Hand/touch repeat uses counters216/threshold220 (11 then3). Owned search accelerates only exit/page animations and completes parent page wait same Calc. Source ERROR2/STAGE1 = 5MiB engine allocation failure; free search metadata/capacity before reopening. Evidence docs/topics/closet_followup_design.md and work/evidence/gohan_closet_followup/static_timing.json; new hardware behavior unverified.
 IDA-gpt-6-F012 / GPT-6 (MEDIUM original ARM + actual0x8EABB8 vtable/caller + CPU fixture). Native vt+12 finalizes decided click/drop: hand mode preserves valid focus and clears bit/state; touch mode enables source then native2F72C4 clears decision bits0..1/source and restores Wait. Old fixture endpoint at29BAB4 must not stand in for this release contract."
+0x0029BBB0,func,[ACNL-F0893] MEDIUM: 掴みの制御の毎フレームの更新。
 0x0029BC24,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Original ARM explicitly drains group main nodes into control list, then pushes group+12 into control+228 registry. The existing decompiler menu-screen node type obscured offsets; F010 substitutes generic group/control prefix types. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls.
 IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/vtable/source; hardware pending). Append drains nodes from group list into control list. Removing a private node from control leaves its group empty; reusing a built trash across a short exit/return must put node back before appending again."
 0x0029BC78,repeatable,[ACNL-F0812] DragIconControl ctor: ButtonActionControl_Ctor then vtbl 0x8EABB8 (RTTI 15DragIconControl). Inside ItemDragWindow at +0x82F0. MEDIUM static.
@@ -434,8 +442,20 @@ IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent calle
 0x002AFC20,repeatable,"Vapecord plugin ADDRESSES: PLANT4
 他地域: USA=002AFD24  EUR=002AFD20  KOR=002AFBF8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x002B01FC,func,[ACNL-F0891] MEDIUM: 包む段の更新。アニメの終わりと 16 フレームを待って次の段へ。
+0x002B0254,func,[ACNL-F0891] MEDIUM: 選択画面の登場の段の入口。
+0x002B0288,func,[ACNL-F0891] MEDIUM: 包む段の入口。0x2BFE8C を 2 回呼び、包装紙の枠を空にして選んだ品を包む。持ち物が変わる。
+0x002B03F0,func,[ACNL-F0879] MEDIUM: 選択画面の段 Out の更新。退場の終わりを待つ。
+0x002B0488,func,"[ACNL-F0879] 枠の選択・決定・取消。menuId 43だけ持ち物を変える
+[ACNL-F0891] MEDIUM: menuId 43 の時だけ g_BsMenuMainCommand=5（持ち物欄へ戻る）を書く。"
 0x002B04FC,line,control
 0x002B0578,line,self
+0x002B0970,func,[ACNL-F0879] +88へ選べない枠のマスク、+90を0にする
+0x002B09F8,line,[ACNL-F0893] MEDIUM: 選択画面だけが掴みの旗 DragIconControl+268 を 0 にする。
+0x002B0B88,func,[ACNL-F0879] 0x20が立つと取消として閉じる
+0x002B0D74,func,[ACNL-F0879] MEDIUM: 選択画面の片づけ。
+0x002B0DCC,func,[ACNL-F0879] MEDIUM: 選択画面の見出しとボタンの文字を menuId で決める。
+0x002B12F8,func,[ACNL-F0879] 画面555。複数選択の旗を+41448へ写す
 0x002B34DC,line,"IDA-opus-5.5-F062: 一覧の行を触って決めたとき（ListProc）: 決定 → アイコン強調 → 前の行 BsMenuMapList_SetSelected(0) → 行 BAC +212 &= ~8 → ClearDecided → SetSelected(行, 1) → 部屋≠164 なら +1411 = 1。決まっていないフレームは（部屋≠164 なら）ClearListSelection。選択は地図アイコン +608 が持つ。"
 0x002B37B8,line,"IDA-opus-5.5-F005: BsMenuMapVillage create steps at proc+0x578 (0 when done). Step 8 paints acre map panes, step 9 building icons. No global pointer to the instance; find it via BaseMgr [0x96F2A4] + 20*slot (slot<0x400) by vtable 0x8EBA24."
 0x002B37B8,repeatable,"IDA-opus-5.5-F005: BsMenuMapVillage create steps at proc+0x578 (0 when done). Step 8 paints acre map panes, step 9 building icons. No global pointer to the instance; find it via BaseMgr [0x96F2A4] + 20*slot (slot<0x400) by vtable 0x8EBA24."
@@ -466,6 +486,8 @@ IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent calle
 0x002B9470,func,"IDA-gpt-6-F006 / GPT-6, MEDIUM (2026-10-12): ItemIconWidget_SetDisabled. Native ARM independently checked against original code.bin; caller/RTTI/data accesses corroborate the contract. Disabling clears interaction bytes+217/+301 and applies disabled visual; caller LoadStep uses it to reject non-transferable pocket items. Hardware unverified; no LOW rename.
 IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 owned pocket UI enables native interaction bytes217/301 after LoadStep's category rejection; previous occupied-pocket custom locks removed. Only when currently disabled to avoid repeating disabled visual animation each frame. Evidence: docs/topics/closet_direct_design.md; work/evidence/gohan_closet_direct/{static,original_assembly,layout_input}.json. New behavior hardware-unverified."
 0x002B9490,line,self
+0x002B94E4,func,[ACNL-F0892] MEDIUM: 枠の部品を item_icon から作る。slot+668 に丸の Pane の番地を入れるだけで、表示は変えない。
+0x002B9620,func,[ACNL-F0892] MEDIUM: 普段用の枠の毎フレームの更新。丸には触れない。
 0x002B9900,func,"IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): RTTI ItemDragIconNode ctor;876B instances constructed by ChangeStockItem_Ctor array6280/count10 and native pocket widgets. Widget PA remains in material until SetItem or destruction; LRU reuse while another live widget still refers to slot corrupts icon appearance. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
 0x002B9974,func,"IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): RTTI ItemDragIconNode dtor1: same layout/base teardown, then heap free0x2FFA58; does not call complete destructor. T012 hooks PUSH0x2B9978 and forwards preceding LDR R1. Both teardown paths release GPU cache references. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
 0x002B99CC,func,"IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): RTTI ItemDragIconNode primary vtable0x8EBCD8 dtor0; original Layout_Dtor and base DragIconNode teardown. Distinct body from deleting destructor. T012 pin release hooks PUSH0x2B99D0 after native PC-relative LDR R1; forward R1, never relocate LDR through CTRPF MITM. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
@@ -566,7 +588,8 @@ IDA-gpt-6-F009 / GPT-6 (MEDIUM): Touch repeat independently confirms control216 
 0x002F6E78,repeatable,[ACNL-F0778] MEDIUM/static: Prototype verified against exported ARM and callers.
 0x002F7164,line,layout
 0x002F72C4,func,"IDA-gpt-6-F011 (MEDIUM: original ARM + control vtable/independent 1B0698 caller). On decided flags, invokes control vt+52 (clears source touch via node vt+28), clears source+180/flags212 bits0..1 and returns state Wait. Retapping native selected row therefore clears the row's selected-color animations unless owner restores them.
-[ACNL-F0766] MEDIUM（静的命令列＋呼び元／vtable）。2F72CCでflags、2F72EC..7308に選択ptr/flags/PMFを戻す。1B078C等でR0不使用。 対象クラスの全欄・型の登録を確かめていないためthisはvoid *。"
+[ACNL-F0766] MEDIUM（静的命令列＋呼び元／vtable）。2F72CCでflags、2F72EC..7308に選択ptr/flags/PMFを戻す。1B078C等でR0不使用。 対象クラスの全欄・型の登録を確かめていないためthisはvoid *。
+[ACNL-F0893] MEDIUM: タッチの時は control+212 の bit0 か bit1 が立つ時だけ待ちに戻す。"
 0x002F75CC,line,"現在の部屋 ID を返す。実体は g_CurrentRoomId(0x95133A) を読むだけ (F-55)。
 165 = 部屋なし。Vapecord のラベル GETROOM と一致する。"
 0x002F75CC,repeatable,"Vapecord plugin ADDRESSES: GETROOM

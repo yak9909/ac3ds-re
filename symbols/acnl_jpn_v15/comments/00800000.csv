@@ -62,6 +62,9 @@ address,kind,text
 0x0084A3D4,repeatable,"Vapecord plugin ADDRESSES: SUB_84B550
 他地域: USA=0084B550  EUR=0084A3DC  KOR=008493D8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0084A4AC,line,[ACNL-F0893] MEDIUM: BsMenuItem の段の表。1 行 20 バイト（名前・入口・0・更新・0）。
+0x0084A878,line,[ACNL-F0879] MEDIUM: BsMenuItemSelect の段の表。1 行 20 バイト。
+0x0084AF9C,line,[ACNL-F0881] MEDIUM: BsMenuMain の段の表。1 行 20 バイト。
 0x0084F6E0,line,[ACNL-F0808] MEDIUM; Native table or shared notification; see finding for verified scope.
 0x0085080C,line,IDA-gpt-6-F007: native tab-index to menu-request-ID byte table; index6 maps menu5. ChatTabsOut->WaitChatTabsEnter6D72C0 uses this table; runtime registry word table maps menu5 to screen0x23F initialized by787004 (normal BsMenuChat ctor193C90).
 0x008508FC,line,"[ACNL-F0804] MEDIUM; Native table or shared notification; see finding for verified scope.

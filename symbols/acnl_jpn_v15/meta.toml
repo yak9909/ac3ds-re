@@ -5,12 +5,12 @@ code_sha256 = "c635af8f08937b66f123b91b02391a68c034393320cdb94d603b9291383faabb"
 idb_input_is_code_bin = true
 ida_version = "9.3"
 tool_version = "2"
-exported_at = "2026-12-25T04:38:58Z"
+exported_at = "2026-12-25T05:27:57Z"
 
 [counts]
-functions = 1909
-globals = 8726
-comments = 3018
+functions = 1947
+globals = 8738
+comments = 3066
 vtables = 2586
 lvars = 9
 types = 323

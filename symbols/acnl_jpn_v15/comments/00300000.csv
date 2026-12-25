@@ -202,6 +202,12 @@ V2-F025 訂正（HIGH）: FileRes 部分は **holder+28**（a1+7 語）。した
 0x00326CC8,repeatable,"IDA-gpt-6.1-sol-F004 / MEDIUM: vtable0x8EF3A8+0x30。this+2748が非0ならLayoutMgr_AddLayout(mgr,this+0x38,1)。電気スイッチ/操作案内は同じrom_lgtのペイン木。"
 0x00326CF8,repeatable,IDA-gpt-6.1-sol-F004 / MEDIUM: vtable0x8EF3A8+0x0Cと入口PUSH、this=R0。BuildLayouts後g_BsMenuRoomLightSwitch(旧vc_DATA)=this。
 0x00326F60,repeatable,IDA-gpt-6.1-sol-F004 / MEDIUM: vtable0x8EF3A8+0x18。レイアウト/資源を片付け、g_BsMenuRoomLightSwitch(旧vc_DATA)=0。抑制後の復元では現在の所有者とthis+0x474のペインを照合し、破棄済みポインタへ書かない。
+0x0032781C,func,[ACNL-F0892] MEDIUM: 選んだ印の丸を付ける。
+0x00327838,func,[ACNL-F0892] MEDIUM: 選んだ印の丸を消す。
+0x00327854,func,[ACNL-F0892] MEDIUM: 0x2B94E4 に加えて in_Select のアニメを slot+876 に読み、丸の alpha を 0 にする。
+0x00327928,func,[ACNL-F0892] MEDIUM: 複数選択用の枠の毎フレームの更新。
+0x00327974,func,[ACNL-F0892] MEDIUM: 丸の alpha（Pane+180）を 255 か 0 にし、slot+872 に状態を入れる。
+0x003279B0,func,[ACNL-F0892] MEDIUM: 複数選択用の枠のコンストラクター。
 0x00329994,line,IDA-opus-5.5-F029: 頭の読み込みキー = pm+548 の髪型[0]・髪色/目の色[4..11]・[16..19] + 帽子の Item + 日焼け色。
 0x00329994,repeatable,IDA-opus-5.5-F029: 頭の読み込みキー = pm+548 の髪型[0]・髪色/目の色[4..11]・[16..19] + 帽子の Item + 日焼け色。
 0x0032C1EC,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 家記録の現在外観種別+0x4=0と外観属性を初期化し、予定領域+0xDへ写す。0x1B169C→0x1BCF74の独立表示経路では0がテント資源に対応。0x32C234は同じ命令列の別入口。

@@ -47,6 +47,7 @@ address,kind,text
 0x00716BF8,repeatable,"Vapecord plugin ADDRESSES: SHOPREDD
 他地域: USA=00718444  EUR=0071744C  KOR=007167A0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00717F10,func,[ACNL-F0893] MEDIUM: 番号が持ち物の枠（0〜15）か。引数 1 は使わない。
 0x00717F70,func,"IDA-gpt-6-F009 / GPT-6 additional timing/memory fix (2026-10-12, MEDIUM): ItemDragWindow_IsTransitioning. Original ARM + RTTI/caller/state-table corroboration. Native child outer exit uses996; pocket exit uses active animation pointer1988 and native unbind/idle. Parent leave waits both before Actor_RequestDestroy. DragControl finish retains selection in hand mode but clears decided and returns native wait. Hand/touch repeat uses counters216/threshold220 (11 then3). Owned search accelerates only exit/page animations and completes parent page wait same Calc. Source ERROR2/STAGE1 = 5MiB engine allocation failure; free search metadata/capacity before reopening. Evidence docs/topics/closet_followup_design.md and work/evidence/gohan_closet_followup/static_timing.json; new hardware behavior unverified."
 0x0071A054,func,"IDA-gpt-6-F006 (MEDIUM; original ARM/caller/RTTI/data-table corroboration; hardware unverified, 2026-10-12): True only ui_index in [item_index_base,item_index_base+10). Independent setup loop and getter caller corroborate ten-slot page."
 0x0071A080,func,"IDA-gpt-6-F006 (MEDIUM; original ARM/caller/RTTI/data-table corroboration; hardware unverified, 2026-10-12): R1 is required ui_index, saved in R5 before vt11 BLX. Returns index-base or -1; old decompiler omitted R1 in the virtual Contains call."

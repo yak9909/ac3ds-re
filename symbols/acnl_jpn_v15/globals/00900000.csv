@@ -464,11 +464,19 @@ address,size,name,type,confidence,source,refs
 0x00949D1E,1,g_MenuOpenState,unsigned __int8,MEDIUM,analysis,ACNL-F0757
 0x00949D24,1,g_BsMenuTabCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
 0x00949D25,1,g_BsMenuMapCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
+0x00949D27,1,g_BsMenuMainCommand,unsigned __int8,,analysis,ACNL-F0891
+0x00949D28,1,g_BsMenuMainNextCommand,unsigned __int8,,analysis,ACNL-F0891
 0x00949D29,1,g_BsMenuSubscreenCommand,unsigned __int8,MEDIUM,analysis,ACNL-F0756
+0x00949D35,1,g_ItemSelectResultSlot,,,analysis,
+0x00949D36,1,g_ItemSelectIsMulti,,,analysis,
 0x00949D3B,1,g_MenuInputResult,unsigned __int8,MEDIUM,analysis,ACNL-F0789
+0x00949D42,2,g_ItemSelectDisabledMask,,,analysis,
+0x00949D44,2,g_ItemSelectResultMask,,,analysis,
+0x00949D48,4,g_WrappingPaperSlot,signed __int32,,analysis,ACNL-F0891
 0x00949D4C,4,g_BsMenuMgr,void *,MEDIUM,analysis,ACNL-F0756
 0x00949D68,4,vc_MENU_FLAGS,MenuFlags,,legacy-idb,
 0x00949D88,1,g_BsMenuTabCloseSelectionFlag,unsigned __int8,MEDIUM,analysis,ACNL-F0756
+0x00949D94,4,g_ItemSelectConfirmCheck,,,analysis,
 0x0094A010,4,vc_CURRENT_OPEN_TPC_MENU,,,legacy-idb,
 0x0094A02C,4,g_BsMenuRoomLightSwitch,BsMenuRoomLightSwitch_T022 *,,legacy-idb,
 0x0094A374,4,g_BsPlayerMgr,void *,,analysis,ACNL-F0824
@@ -549,6 +557,7 @@ address,size,name,type,confidence,source,refs
 0x009863E4,280,g_MenuScreenIdTable,unsigned __int16[140],,analysis,ACNL-F0812
 0x009864FC,4,g_MenuScreenList,unsigned int,,analysis,ACNL-F0812
 0x00986500,4,g_MenuScreenListHead,AcnlMenuScreenNodeF006 *,MEDIUM,analysis,ACNL-F0757
+0x00986514,64,g_ItemSelectResultItems,ItemID[16],,analysis,ACNL-F0879
 0x009ADAA0,4,vc_D_EXHIBITION,,,legacy-idb,
 0x009AE15C,72,g_DropDataTable,DropData[4],,analysis,ACNL-F0744
 0x009AE504,1280,g_TreeHitCounts,u32[320],,analysis,ACNL-F0744

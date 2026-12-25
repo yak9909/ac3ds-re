@@ -36,9 +36,12 @@ address,size,name,type,confidence,source,refs
 0x0084A000,4,_ZTIN39_GLOBAL__N__15_dBsMenuEdit_cpp_42fdf88a10EditHostIOE,,,legacy-idb,
 0x0084A00C,56,_ZTSN39_GLOBAL__N__15_dBsMenuEdit_cpp_42fdf88a10EditHostIOE,,,legacy-idb,
 0x0084A3D4,4,vc_SUB_84B550,,,legacy-idb,
+0x0084A4AC,4,kBsMenuItemStateTable,,,analysis,ACNL-F0893
+0x0084A878,4,kBsMenuItemSelectStateTable,,,analysis,ACNL-F0879
 0x0084AE9C,4,_ZTVN42_GLOBAL__N__18_dBsMenuMailbox_cpp_92f22d5213MailboxHostIOE,,,legacy-idb,
 0x0084AEA8,4,_ZTIN42_GLOBAL__N__18_dBsMenuMailbox_cpp_92f22d5213MailboxHostIOE,,,legacy-idb,
 0x0084AEB4,62,_ZTSN42_GLOBAL__N__18_dBsMenuMailbox_cpp_92f22d5213MailboxHostIOE,,,legacy-idb,
+0x0084AF9C,4,kBsMenuMainStateTable,,,analysis,ACNL-F0881
 0x0084B4FC,19,kBsMenuMgrButtonIndexTable,unsigned __int8[19],MEDIUM,analysis,ACNL-F0810
 0x0084F6E0,4,kBsMenuPassportStateTable,,,analysis,ACNL-F0808
 0x0084FCE8,4,_ZTVN43_GLOBAL__N__19_dBsMenuReaction_cpp_9855809d11ReactionHIOE,,,legacy-idb,
