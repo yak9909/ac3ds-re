@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 904 | 817 |
+| acnl | 905 | 818 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -21,7 +21,7 @@
 | acnl | item | 48 |
 | acnl | misc | 2 |
 | acnl | network | 16 |
-| acnl | render | 171 |
+| acnl | render | 172 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
 | acnl | system | 62 |
@@ -1455,6 +1455,7 @@
 - ACNL-F0904 オートキャンプ場の豆に寄る鳥は通信中は作られず、近づいて逃げる動きも止まる
 - ACNL-F0905 屋外の地面・建物・影は、部屋を読み直さずに丸い形と平らな形の間で置き直せる（実機で成立）
 - ACNL-F0906 区画のモデルをその場で差し替えるには、読み込みを止めて待ち、影を 1 区画ずつ作り直す
+- ACNL-F0907 カタログの見本は、身に着ける物をマネキンの頭の骨 set に載せ、傘は 1 コマの骨のアニメで開いて置く
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1893,9 +1894,10 @@
 - acnl_jpn_v15 0x0056A0EC: ACNL-F0522, ACNL-F0524
 - acnl_jpn_v15 0x0056A970: ACNL-F0093, ACNL-F0098
 - acnl_jpn_v15 0x0056C5BC: ACNL-F0093, ACNL-F0098
-- acnl_jpn_v15 0x0056D66C: ACNL-F0122, ACNL-F0625
+- acnl_jpn_v15 0x0056D66C: ACNL-F0122, ACNL-F0625, ACNL-F0907
 - acnl_jpn_v15 0x0056DAE4: ACNL-F0122, ACNL-F0625
-- acnl_jpn_v15 0x0056DE24: ACNL-F0122, ACNL-F0623, ACNL-F0625, ACNL-F0638
+- acnl_jpn_v15 0x0056DE24: ACNL-F0122, ACNL-F0623, ACNL-F0625, ACNL-F0638, ACNL-F0907
+- acnl_jpn_v15 0x0056FD70: ACNL-F0849, ACNL-F0907
 - acnl_jpn_v15 0x00577E90: ACNL-F0837, ACNL-F0840
 - acnl_jpn_v15 0x0057A43C: ACNL-F0829, ACNL-F0846
 - acnl_jpn_v15 0x0057ADFC: ACNL-F0527, ACNL-F0641, ACNL-F0653, ACNL-F0678
@@ -2060,7 +2062,7 @@
 - acnl_jpn_v15 0x0068FC44: ACNL-F0125, ACNL-F0562
 - acnl_jpn_v15 0x00690B68: ACNL-F0534, ACNL-F0692
 - acnl_jpn_v15 0x00690D24: ACNL-F0620, ACNL-F0623
-- acnl_jpn_v15 0x00690E28: ACNL-F0108, ACNL-F0120, ACNL-F0122
+- acnl_jpn_v15 0x00690E28: ACNL-F0108, ACNL-F0120, ACNL-F0122, ACNL-F0907
 - acnl_jpn_v15 0x00690FF8: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00690FFC: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00691AD4: ACNL-F0620, ACNL-F0623, ACNL-F0638
@@ -2370,7 +2372,7 @@
 - acnl/input: 17件
 - acnl/item: 48件
 - acnl/network: 16件
-- acnl/render: 171件
+- acnl/render: 172件
 - acnl/save: 11件
 - acnl/sound: 12件
 - acnl/system: 62件
