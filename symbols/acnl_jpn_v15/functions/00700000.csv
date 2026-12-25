@@ -110,6 +110,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00750BCC,228,AcFtr_GetAnchorWorldPosition,,,legacy-idb,,
 0x00751220,660,AcFtr_BuildAnchorWorldMatrix,"void __fastcall(const AcnlFurnitureLifecyclePrefix_F016 *actor, float *out_mtx34, const float *offset_xyz, const unsigned __int16 *yaw_delta, int apply_draw_offset)",,legacy-idb,,
 0x007514F0,20,AcFtr_GetFurniturePlacementClass,unsigned int __fastcall(const AcnlFurnitureLifecyclePrefix_F016 *actor),,legacy-idb,,
+0x00751BC4,352,Field_IsActorOffAllScreens,,,analysis,,
 0x00753450,40,TileBitmap112_Test,,,legacy-idb,,
 0x0075725C,128,TiledByteGrid_GetWrappedCellOffset,"unsigned int __fastcall(const struct TiledByteGridPrefix *grid, unsigned int x, unsigned int y)",,legacy-idb,,
 0x0075782C,28,Letter_GetVillagerRecipient,,,legacy-idb,,
