@@ -65,3 +65,4 @@
 | ACNL-F0760 | UI のレイアウトと資源は別のアロケータ変数を使い、描画命令は graphic MemoryMgr を経由する | 0x96FC3C/0x96FC40は別々のSsysMaAllocatorポインタで初期化時に同じ2D_UI_Heapを使う。0x96FC2Cはロード整列値、0x96F304は描画メモリの管理体へのポインタである。 | MEDIUM | A |  |  |
 | ACNL-F0801 | 建物用StrcHeapの実体に既存のExpHeap前半型を適用する | g_BsStrcMgrParentHeapはStrcHeapとして生成されるExpHeapへのポインタ。既存の部分型SeadExpHeapPrefix *を適用する。 | MEDIUM | A |  |  |
 | ACNL-F0815 | ErrEulaMgr の単一体 0x9483D8 と、ゲームの入力を止めているかの判定 0x5CDAE4 | g_ErrEulaMgr（0x9483D8）は applet::ErrEulaMgr の単一体。0x5CDAE4 は、エラー画面を出していて入力を止める指定があるときに真を返す。 | MEDIUM | S |  |  |
+| ACNL-F0903 | CRO（ModuleOutdoor など）のコード領域は書き込めない。本体の関数の側を、戻り先で見分けて替える | 読み込まれた CRO の .text は、読み取りと実行だけ。書くとデータアボートで止まる。本体（code.bin）が書ける環境でも同じ。CRO の動きを変えるには、CRO が中継を通して呼ぶ本体の関数を替え、LR が CRO の先頭＋位置かで見分ける。 | HIGH | S |  |  |
