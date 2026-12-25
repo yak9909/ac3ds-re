@@ -12,7 +12,7 @@ addresses: [0x2B12F8, 0x2B0970, 0x2B0B88, 0x2B0D74, 0x2B0DCC, 0x2B0488, 0x949D42
 tags: [menu, inventory]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.6
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

@@ -12,7 +12,7 @@ addresses: [0x19CB74, 0x19D154, 0x199E50, 0x19D200, 0x26EFA0, 0x29BAB4, 0x2F72C4
 tags: [menu, inventory, touch, button]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.6
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
