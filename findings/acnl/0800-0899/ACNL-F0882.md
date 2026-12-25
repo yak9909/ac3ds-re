@@ -12,7 +12,7 @@ addresses: [0x9A55F4, 0x60BB30, 0x52CAEC, 0x75CAB4, 0x75C934, 0x75CA08, 0x52CDD8
 tags: ["map", "model"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.6
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

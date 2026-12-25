@@ -12,7 +12,7 @@ addresses: [0x751BCC, 0x751BC4, 0x579818, 0x782D2C, 0x97E67C, 0x97E688]
 tags: ["camera", "map", "hook"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.6
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate

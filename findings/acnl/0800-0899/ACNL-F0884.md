@@ -12,7 +12,7 @@ addresses: [0x992520, 0x8543D4, 0x709C1C, 0x1A171C, 0x549DA8, 0x68EAB8, 0x68E2A8
 tags: ["camera"]
 supersedes: []
 # ── 管理項目（編集しない。kb.py と仕上げが書く）──
-by: auto
+by: opus-5.6
 original_by: ""
 reviewed_by: []
 state: active            # active / consolidated / superseded / duplicate
