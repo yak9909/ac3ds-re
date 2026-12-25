@@ -20,6 +20,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x007167A0,188,ShopHours_Katrina_IsOpen,,,legacy-idb,,
 0x00716860,144,ShopHours_Redd_InHours,,,legacy-idb,,
 0x00716B1C,236,ShopHours_Redd_IsOpen,,,legacy-idb,,
+0x00717F10,16,ItemDragWindow_IsItemSlot,,,analysis,ACNL-F0893,
 0x00717F70,152,ItemDragWindow_IsTransitioning,,,legacy-idb,,
 0x0071A054,44,ChangeStockItem_ContainsUiIndex,"int __fastcall(AcnlChangeStockItemPrefixF006 *self, unsigned int ui_index)",,legacy-idb,,
 0x0071A080,56,ChangeStockItem_UiToSlotIndex,"int __fastcall(AcnlChangeStockItemPrefixF006 *self, unsigned int ui_index)",,legacy-idb,,

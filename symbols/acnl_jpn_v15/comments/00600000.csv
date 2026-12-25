@@ -631,6 +631,7 @@ IDA-gpt-6-F006 / GPT-6, MEDIUM (2026-10-12): Menu_AttachScreenNode. Native ARM i
   }
 ★ menuId < 0x8C の制限は MenuID.txt の「8C〜FF は何も表示されない」と一致する。"
 0x006D126C,func,"IDA-gpt-6-F003 (MEDIUM, static ARM + independent source/caller/previous evidence; 2026-10-12): Traverses registered menu link list(+8 next,+12 payload) and compares screen byte+36 with requested menu ID. Concrete caller-purpose unverified, name retained."
+0x006D12AC,func,[ACNL-F0880] 判定関数が真の枠のbitを立てたマスクを返す
 0x006D1330,func,"IDA-gpt-6-F003 (MEDIUM, static ARM + independent source/caller/previous evidence; 2026-10-12): Only queues state2/id/argument; direct call does not own tab restoration. Caller must arrange field hide before Menu_PollOpen and later release/restore field after all menus are gone.
 IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source corroboration, new hardware behavior unverified): T012 closet->chat requests menu5(arg1) while field remains hidden, no command2/map restoration. At ordinary chat ready0x80/native parent wait, release plugin hold without restoring field and enter native chat-end wait6D5510. Later native chat close restores normal field. Evidence: docs/topics/closet_followup_design.md; work/evidence/gohan_closet_followup."
 0x006D1330,line,"Menu_RequestOpen(menuId, arg) (F-57)。**要求を積むだけで画面は作らない**。
@@ -649,6 +650,7 @@ IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source co
 0x006D1BBC,repeatable,"Vapecord plugin ADDRESSES: CFUNCTION
 他地域: USA=006D33D8  EUR=006D2410  KOR=006D1764
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x006D1C98,func,[ACNL-F0879][ACNL-F0891] MEDIUM: 0x949D44 のマスクの枠の品を g_ItemSelectResultItems へ写すだけ。持ち物は変えない。
 0x006D1E14,repeatable,[ACNL-F0784] Room command processor. Requires Fader_IsFadeOutComplete and manager+57==1; room-specific overrides precede command dispatch. Command0 requires manager+488 and byte_949D34!=0. No meaningful return value; may create/request exit and mutate globals.
 0x006D248C,line,"Menu_OpenItemSelect(item) (F-58)
   Menu_RequestOpen(0x4A /*持ち物欄③*/, 0) を呼び、成功したら
@@ -663,6 +665,7 @@ IDA-gpt-6-F009 / GPT-6 (2026-10-12, MEDIUM; original ARM + RTTI/caller/source co
   有効時   E3A0002E = MOV R0, #0x2E  (MenuID 0x2E = 日付変更)
 ★USA では 0x6D3CB4。JPN はここ 0x6D2498（delta -0x181C）。
 これで「穴に埋める」動作がアイテム選択ではなく日付変更ウィンドウを開く。"
+0x006D2574,func,[ACNL-F0880] 単数選択で開く(引数は複数選択と同じ)
 0x006D2ADC,line,"★Menu_Open(menuId, arg) — ゲーム内メニューを開く (F-57)。
 Vapecord の Game::OpenMenu が呼ぶのがこれ（USA 0x6D3F8C）。
 直前の 0x6D2AD4 は R0=94 を積んでフォールスルーする薄いラッパ。
@@ -674,6 +677,7 @@ Vapecord の Game::OpenMenu が呼ぶのがこれ（USA 0x6D3F8C）。
 他地域: USA=006D3F8C  EUR=006D2FC4  KOR=006D2AE8
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x006D2CC4,func,"IDA-gpt-6-F003 (MEDIUM, static ARM + independent source/caller/previous evidence; 2026-10-12): Traverses registered screen link list; compares payload screenID+12 with halfword88160E, returning membership flag. Screen ID meaning not resolved in this task."
+0x006D2EF0,func,"[ACNL-F0880] 複数選択で開く(選べない枠のマスク, menuId, 決定に渡す値)"
 0x006D3274,line,"IDA-opus-5.5-F060: BsMenuMgr+68 のコントローラを 19 ボタン・表 0x84B4FC に。メニュー側 0x1/0x4 = A, 0x2/0x8 = B, 0x400/0x800/0x1000/0x2000 = 十字 上下左右"
 0x006D32B0,line,IDA-opus-5.5-F060: リピート = マスク 0x77F00、遅れ 20、間隔 5（A/B は対象外）
 0x006D3978,func,"IDA-gpt-6-F003 (MEDIUM, static ARM + independent source/caller/previous evidence; 2026-10-12): Same idle-state==1 / empty-menu-list predicate as6D1074; duplicate remains unnamed pending caller context."

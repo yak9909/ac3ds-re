@@ -64,9 +64,12 @@ IDA-gpt-6-F013 / MEDIUM: Native BsMenuItem action PMF table base (legacy vc_POIN
 0x00949D1E,repeatable,"[ACNL-F0757] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Request state byte:1 idle,2 pending,3 creating. AttachScreenNode resets3 to1 even with a live screen in list. Not a screen-visible flag."
 0x00949D24,repeatable,"[ACNL-F0756] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Single-byte command: consumer6D3F04 snapshots then resets11; 7 all tabs out, 3 menu out, 2 map-sync entry with room-dependent exceptions."
 0x00949D25,repeatable,"[ACNL-F0756] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Single-byte map command consumed6D1428: 0 out, 1 in, 2 idle; reset is conditional, not unconditional per-frame."
+0x00949D27,line,[ACNL-F0891] MEDIUM: BsMenuMain への命令。2=包装紙の選択画面へ、5=持ち物欄へ戻る。
+0x00949D28,line,[ACNL-F0891] MEDIUM: 手紙を書く画面が閉じる時に g_BsMenuMainCommand へ写す予約。
 0x00949D29,repeatable,"[ACNL-F0756] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Single-byte command consumed6D1E14 for manager+488, screen profile0x261. 0 out,1 in,2 idle. Exact screen class is not assigned."
 0x00949D3B,line,"[ACNL-F0789] MEDIUM: Shared menu input result byte: keyboard cancellation, catalog request 2 and end 0/1, clock result code 46; not chat-only.
 IDA-gpt-6-F007: keyboard completion handshake also consumed by BsMenuTab WaitChatEnd (6D5510). Normal chat cancellation writes0; publish(1,1) alone does not. Shared by other input screens; no chat-only global rename."
+0x00949D48,line,[ACNL-F0891] MEDIUM: 包装紙の枠の番号。
 0x00949D4C,line,"IDA-gpt-6-F005 (MEDIUM; native producer/consumer ARM + source + ARM1176 fixture; hardware unverified): Menu-manager ordinary chat owner slot+0x1EC is independent of shared-input binding and live keyboard; chat/HHD handoff waits for its retirement.
 IDA-gpt-6-T008 (2026-10-12 user correction; gohan integration): CORRECTION to F005's HHD handoff requirement: native chat lifetime above remains valid, but does not require a separate command-side close/wait. HhdScreen::Show already owns field retirement and waiting. hair/style/eye/eyes now delegate directly while chat is bound; external CloseChat/parent-keyboard gate is retained only for the time-menu path. The prior CPU fixture showed the added gate, not that early HHD invocation was a defect. fix2 scroll was user hardware-confirmed; hair was still broken."
 0x00949D4C,repeatable,"[ACNL-F0756] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. BsMenuMgr_Init6D3144 publishes this; +480 tabs,+484 map,+488 screen0x261,+500 hand cursor. No complete struct; void*."
@@ -314,6 +317,7 @@ Vapecord plugin ADDRESSES: U0DATA
 [ACNL-F0812] MenuID -> screen id u16[140] (ACNL-F0095); written by sub_787004."
 0x009864FC,line,[ACNL-F0812] menu screen list (12 Menu_* funcs); head at +4 (0x986500).
 0x00986500,repeatable,"[ACNL-F0757] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. List head (list base9864FC +4), NOT direct menu-screen pointer. Node+0xC is screen actor; next+8. 6D1074 tests empty;6D2D40 traverses."
+0x00986514,line,[ACNL-F0879] MEDIUM: 複数選択の決定で写した品 16 個。
 0x009ADAA0,repeatable,"Vapecord plugin ADDRESSES: D_EXHIBITION
 他地域: USA=009B4AC0  EUR=009B3AC0  KOR=009ACAC0
 （プラグイン作者のラベル。検証済みの識別ではない）"

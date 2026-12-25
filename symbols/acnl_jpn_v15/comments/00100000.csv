@@ -675,6 +675,7 @@ IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsMenuChat_LoadStep; normal BsMenuChat/BsSk
 0x00193C3C,func,"IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsMenuChat_Release; normal BsMenuChat/BsSkb native cancel/destruction/tab-return or tab-entry chain. RTTI vtable/state-table roles independently checked against original ARM stores/call sites. Evidence: work/evidence/gohan_closet_exit_fix/static_close_path.json, original_assembly.json; docs/topics/closet_exit_fix_design.md. Successful hardware startup unverified."
 0x00193C90,func,"IDA-gpt-6-F007 (2026-10-12, MEDIUM): BsMenuChat_Ctor; normal BsMenuChat/BsSkb native cancel/destruction/tab-return or tab-entry chain. RTTI vtable/state-table roles independently checked against original ARM stores/call sites. Evidence: work/evidence/gohan_closet_exit_fix/static_close_path.json, original_assembly.json; docs/topics/closet_exit_fix_design.md. Successful hardware startup unverified."
 0x00199AFC,func,"IDA-gpt-6-F013 / MEDIUM: PMF action16 from ItemMenu_Build label SYS_2D_UI index43='たべる'. Retrieves selected pocket item, requests Player_RequestEatItem; if accepted replaces slot with resulting ItemToPlace and refreshes icon. Returns native menu exit state. T016 exposes this native action without global eligibility patches."
+0x00199E50,func,[ACNL-F0893] MEDIUM: this+204 の枠の選択窓を作る。
 0x0019AAC0,func,[ACNL-F0819] MEDIUM: ItemDragWindow の動きが終わったら閉じる処理を進める。
 0x0019AD30,func,"IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: ポケットの選択Itemを取得し、家のゲート後Pocket_DecorateInHouseへ。action0とaction42はこの同じ入口だが画面+0x1E9Cで床/壁を区別する。
 IDA-gpt-6-F013 / MEDIUM: PMF action0 (builder SYS_2D_UI index15='じめんにおく', room variants21/22/49). Original wall action42 remaps to0 with wall flag. T016 additional ground-place row uses action0 and leaves native placement availability/transition behavior."
@@ -794,9 +795,12 @@ IDA-gpt-6-F014 / MEDIUM: CHEATS drop.txt:L6 and item/menu Menu.txt:L9, original 
 0x0019CF5C,repeatable,"Vapecord plugin ADDRESSES: DROPM3
 他地域: USA=0019CFFC  EUR=0019D01C
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0019D154,line,[ACNL-F0893] MEDIUM: タッチと A の合流点。ここから this+204 の枠の選択窓を作る。
+0x0019D200,func,[ACNL-F0893] MEDIUM: 入力待ちの段の入口。決定状態を片づけ、this+204 と +212 を -1 に戻す。
 0x0019D200,repeatable,"Vapecord plugin ADDRESSES: RESTOREOUTFITWINDOW
 他地域: USA=0019D2A0  EUR=0019D2C0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0019D3FC,func,[ACNL-F0891] MEDIUM: 持ち物欄で包装を選んだ時。包装紙の枠を g_WrappingPaperSlot、選べない枠を g_ItemSelectDisabledMask に入れ、g_BsMenuMainCommand=2 にして閉じる。
 0x0019DB04,repeatable,"Vapecord plugin ADDRESSES: WETSUITBUTTON
 他地域: USA=0019DBA4  EUR=0019DBC4
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -824,6 +828,9 @@ IDA-gpt-6-F013: Clears g_ActiveBsMenuItem 0x9499EC during native disposal. Hook 
 0x001A08E0,repeatable,"Vapecord plugin ADDRESSES: NOSAVE
 他地域: USA=001A0980  EUR=001A09A0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x001A0998,func,[ACNL-F0891] MEDIUM: g_BsMenuMainCommand を読んで段を移る。2 なら 0x1A1340 へ。
+0x001A0D34,func,[ACNL-F0891] MEDIUM: 持ち物欄へ戻る段の入口。
+0x001A1340,func,[ACNL-F0891] MEDIUM: 段 wrapping Open の更新。Menu_IsIdleAndEmpty を待って単数選択（menuId 43）を開き、g_BsMenuMainCommand を 0 にする。
 0x001A15B0,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: カメラ+28が極角、+30がXZの向き。0x1A5124は目標+302を+30へ写す。HHD探索方向の対応は固定カメラでの四分円番号を再確認すること。
 IDA-gpt-6.1-sol-F002: MEDIUM追補: ARM/VFPのeye式はtarget+(cos(polar)*distance*sin(yaw),distance*sin(polar),cos(polar)*distance*cos(yaw))。原本sin/cos表とmode25のpolar0/yaw0でeyeはtargetの+Z側。ただしHHD探索の旧Camera_GetFacingQuadrantは家具の押し引き方向でありカメラとは無関係。
 IDA-gpt-6.1-sol-F015 (MEDIUM; original ARM + independent linked controls): target+36=base+4+offset+16; eye+48=target+distance*(cos(polar)*sin(yaw),sin(polar),cos(polar)*cos(yaw)). Horizontal forward=(-sin(yaw),-cos(yaw)), right=(cos(yaw),-sin(yaw)). New pan only mode25 with actual editor live; Y unchanged. Evidence work/evidence/catalog_camera_controls/{eye,asm0,controls_prebuild,controls_linked_runtime}.json. New controls not hardware verified.

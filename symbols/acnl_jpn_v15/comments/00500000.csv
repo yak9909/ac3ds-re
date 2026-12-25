@@ -1509,9 +1509,11 @@ V2-F018 MEDIUM: 手紙テンプレート(sub_22DE54/sub_22E0A8/sub_22E22C/sub_22
 0x005D9814,repeatable,"Vapecord plugin ADDRESSES: KAPPN2
 他地域: USA=005DAF98  EUR=005D9FE0  KOR=005D94E8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005DA5B0,func,[ACNL-F0880] MEDIUM: 選んだ枠（0x949D44 のマスク）を空にする。持ち物が変わる。
 0x005DA910,repeatable,"Vapecord plugin ADDRESSES: KAPPN1
 他地域: USA=005DC048  EUR=005DB090  KOR=005DA598
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005DAB88,func,[ACNL-F0880] MEDIUM: 会話スクリプトから持ち物の選択画面を開く命令。
 0x005DB910,line,menuId
 0x005E2020,line,"IDA-opus-5.5-F038: binds a message box to a TextBox: TextBox vt[28](cap = box+24), TextBox+244 = TagProcessor = the box itself (script::RenderMain), box+12/+16 = font size / font width,height."
 0x005E2020,repeatable,"Vapecord plugin ADDRESSES: ACMESSAGEBOX_FUNC1
