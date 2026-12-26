@@ -914,3 +914,5 @@
 | ACNL-F0910 | 会話の選択肢の一覧は SelectWindow。持ち主 ChoiceStandardWin の行に文を入れて開き、決めた行を読む | MEDIUM | S | active |  |  |
 | ACNL-F0911 | はい・いいえの確認の窓は BsCommonDialog（画面 611）。引数の大域を書いてメニュー 138 を頼み、結果は g_MenuInputResult で返る | MEDIUM | S | active |  |  |
 | ACNL-F0912 | 訂正: 会話の選択肢の登場・退場は SelectBase ではなく SelectWindow の +952・+992 | MEDIUM | S | active |  |  |
+| ACNL-F0913 | 窓の文の色は印 0/3 の番号で選び、値は CTR_GARDEN.msbp の色の表。2 が大事な言葉 | MEDIUM | S | active |  |  |
+| ACNL-F0914 | 確認の窓のボタンは初め 2 つとも水色で、A と B は BsMenuMgr +508 が 0 の時だけ効く | MEDIUM | S | active |  |  |

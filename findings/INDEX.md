@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 910 | 823 |
+| acnl | 912 | 825 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -27,7 +27,7 @@
 | acnl | system | 62 |
 | acnl | text | 65 |
 | acnl | time | 2 |
-| acnl | ui | 75 |
+| acnl | ui | 77 |
 | hhd | input | 1 |
 | hhd | item | 4 |
 | hhd | render | 2 |
@@ -1461,6 +1461,8 @@
 - ACNL-F0910 会話の選択肢の一覧は SelectWindow。持ち主 ChoiceStandardWin の行に文を入れて開き、決めた行を読む
 - ACNL-F0911 はい・いいえの確認の窓は BsCommonDialog（画面 611）。引数の大域を書いてメニュー 138 を頼み、結果は g_MenuInputResult で返る
 - ACNL-F0912 訂正: 会話の選択肢の登場・退場は SelectBase ではなく SelectWindow の +952・+992
+- ACNL-F0913 窓の文の色は印 0/3 の番号で選び、値は CTR_GARDEN.msbp の色の表。2 が大事な言葉
+- ACNL-F0914 確認の窓のボタンは初め 2 つとも水色で、A と B は BsMenuMgr +508 が 0 の時だけ効く
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1665,12 +1667,13 @@
 - acnl_jpn_v15 0x002D5728: ACNL-F0622, ACNL-F0633, ACNL-F0819
 - acnl_jpn_v15 0x002F62C8: ACNL-F0473, ACNL-F0766
 - acnl_jpn_v15 0x002F6694: ACNL-F0778, ACNL-F0870, ACNL-F0893
-- acnl_jpn_v15 0x002F6B1C: ACNL-F0473, ACNL-F0778
+- acnl_jpn_v15 0x002F6B1C: ACNL-F0473, ACNL-F0778, ACNL-F0914
 - acnl_jpn_v15 0x002F6C28: ACNL-F0473, ACNL-F0766, ACNL-F0893
 - acnl_jpn_v15 0x002F72C4: ACNL-F0766, ACNL-F0893
 - acnl_jpn_v15 0x002F7330: ACNL-F0853, ACNL-F0906, ACNL-F0908
 - acnl_jpn_v15 0x002F75CC: ACNL-F0107, ACNL-F0386, ACNL-F0548, ACNL-F0668, ACNL-F0671
 - acnl_jpn_v15 0x002F7744: ACNL-F0778, ACNL-F0893
+- acnl_jpn_v15 0x002F7B04: ACNL-F0778, ACNL-F0914
 - acnl_jpn_v15 0x002FAF48: ACNL-F0098, ACNL-F0388, ACNL-F0459, ACNL-F0746
 - acnl_jpn_v15 0x002FB0B6: ACNL-F0085, ACNL-F0086
 - acnl_jpn_v15 0x002FB354: ACNL-F0388, ACNL-F0513
@@ -2011,6 +2014,7 @@
 - acnl_jpn_v15 0x005CD55C: ACNL-F0511, ACNL-F0512, ACNL-F0514
 - acnl_jpn_v15 0x005CD970: ACNL-F0026, ACNL-F0409
 - acnl_jpn_v15 0x005CE29C: ACNL-F0025, ACNL-F0026, ACNL-F0409
+- acnl_jpn_v15 0x005D58C8: ACNL-F0495, ACNL-F0913
 - acnl_jpn_v15 0x005D79C8: ACNL-F0685, ACNL-F0688
 - acnl_jpn_v15 0x005DE614: ACNL-F0684, ACNL-F0686
 - acnl_jpn_v15 0x005FC344: ACNL-F0484, ACNL-F0778
@@ -2389,4 +2393,4 @@
 - acnl/sound: 12件
 - acnl/system: 62件
 - acnl/text: 65件
-- acnl/ui: 75件
+- acnl/ui: 77件
