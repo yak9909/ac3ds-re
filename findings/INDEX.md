@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 907 | 820 |
+| acnl | 910 | 823 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -27,7 +27,7 @@
 | acnl | system | 62 |
 | acnl | text | 65 |
 | acnl | time | 2 |
-| acnl | ui | 72 |
+| acnl | ui | 75 |
 | hhd | input | 1 |
 | hhd | item | 4 |
 | hhd | render | 2 |
@@ -1458,6 +1458,9 @@
 - ACNL-F0907 カタログの見本は、身に着ける物をマネキンの頭の骨 set に載せ、傘は 1 コマの骨のアニメで開いて置く
 - ACNL-F0908 区画のモデルをその場で差し替える手順は、実機で成り立つ
 - ACNL-F0909 マネキンの骨 set と傘の 1 コマのアニメで作った見本は、実機で正しく見える
+- ACNL-F0910 会話の選択肢の一覧は SelectWindow。持ち主 ChoiceStandardWin の行に文を入れて開き、決めた行を読む
+- ACNL-F0911 はい・いいえの確認の窓は BsCommonDialog（画面 611）。引数の大域を書いてメニュー 138 を頼み、結果は g_MenuInputResult で返る
+- ACNL-F0912 訂正: 会話の選択肢の登場・退場は SelectBase ではなく SelectWindow の +952・+992
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1581,7 +1584,9 @@
 - acnl_jpn_v15 0x001B7780: ACNL-F0412, ACNL-F0414
 - acnl_jpn_v15 0x001B7A18: ACNL-F0427, ACNL-F0722
 - acnl_jpn_v15 0x001C4A9C: ACNL-F0500, ACNL-F0599
-- acnl_jpn_v15 0x001C513C: ACNL-F0766, ACNL-F0773
+- acnl_jpn_v15 0x001C513C: ACNL-F0766, ACNL-F0773, ACNL-F0912
+- acnl_jpn_v15 0x001C59C8: ACNL-F0778, ACNL-F0912
+- acnl_jpn_v15 0x001C5A58: ACNL-F0778, ACNL-F0912
 - acnl_jpn_v15 0x001CE8D8: ACNL-F0502, ACNL-F0822
 - acnl_jpn_v15 0x001CEA60: ACNL-F0851, ACNL-F0867
 - acnl_jpn_v15 0x001CEC10: ACNL-F0503, ACNL-F0822
@@ -1599,6 +1604,7 @@
 - acnl_jpn_v15 0x001FA86C: ACNL-F0479, ACNL-F0766
 - acnl_jpn_v15 0x001FC55C: ACNL-F0727, ACNL-F0736
 - acnl_jpn_v15 0x00200080: ACNL-F0285, ACNL-F0293, ACNL-F0294, ACNL-F0300, ACNL-F0316
+- acnl_jpn_v15 0x002098FC: ACNL-F0910, ACNL-F0912
 - acnl_jpn_v15 0x0020E8E8: ACNL-F0880, ACNL-F0881
 - acnl_jpn_v15 0x002137CC: ACNL-F0503, ACNL-F0602, ACNL-F0822
 - acnl_jpn_v15 0x002138FC: ACNL-F0501, ACNL-F0503, ACNL-F0822
@@ -2383,4 +2389,4 @@
 - acnl/sound: 12件
 - acnl/system: 62件
 - acnl/text: 65件
-- acnl/ui: 72件
+- acnl/ui: 75件
