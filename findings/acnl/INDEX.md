@@ -870,8 +870,8 @@
 | ACNL-F0866 | 草の表を書いた後に区画ごとの VRAM の写しへ写し直すと、部屋を移らずに見た目が変わる（F0860 の手順の実機確認） | HIGH | S | active |  |  |
 | ACNL-F0867 | アニメの再生の入口 0x1CEA60 で速さと開始コマを替えると、体と道具がそろったまま、当たりの処理も抜けない（実機で確認） | HIGH | S | active |  |  |
 | ACNL-F0868 | 途中で今のプレイヤーを替えた時、ロッカーは追随し、ゴキブリは部屋の持ち主で決まり、日替わりの一部は新しい人に走らない | MEDIUM | S | active |  |  |
-| ACNL-F0869 | UI アニメの登場・退場の待ちを 1 か所で無くす UiAnim_Step の書き換えと、効かない待ち・壊れる物 | MEDIUM | S | active |  |  |
-| ACNL-F0870 | 持ち物のタブに触れてから操作できるまでの待ちの列とコマ数、画面ごとに省く場所 | MEDIUM | S | active |  |  |
+| ACNL-F0869 | UI アニメの登場・退場の待ちを 1 か所で無くす UiAnim_Step の書き換えと、効かない待ち・壊れる物 | MEDIUM | S | active |  | 訂正あり |
+| ACNL-F0870 | 持ち物のタブに触れてから操作できるまでの待ちの列とコマ数、画面ごとに省く場所 | MEDIUM | S | active |  | 訂正あり |
 | ACNL-F0871 | 今のプレイヤーは 0xAA914C のポインタで決まり、本体で切り替える関数は vc_PLOAD 0x5C2D54(通信枠, save ID, 写し元)。枠の表 0xAA7990 も同時に書く | MEDIUM | S | active |  |  |
 | ACNL-F0872 | 遊んでいる途中に別の住人プレイヤーへ切り替えるなら、部屋の遷移を要求し、古い場面が消えて新しい場面ができる前（0x94A3D8==0）に vc_PLOAD を呼ぶ | MEDIUM | S | active |  |  |
 | ACNL-F0873 | 遷移なしのプレイヤー切り替えは、セーブの読み書き先・髪・目・衣装までは変えられるが、体・顔と場面側の状態が前の人のまま残る | MEDIUM | S | active |  | 訂正あり |
@@ -911,3 +911,6 @@
 | ACNL-F0907 | カタログの見本は、身に着ける物をマネキンの頭の骨 set に載せ、傘は 1 コマの骨のアニメで開いて置く | MEDIUM | S | active |  | 訂正あり |
 | ACNL-F0908 | 区画のモデルをその場で差し替える手順は、実機で成り立つ | HIGH | S | active |  |  |
 | ACNL-F0909 | マネキンの骨 set と傘の 1 コマのアニメで作った見本は、実機で正しく見える | HIGH | S | active |  |  |
+| ACNL-F0910 | 会話の選択肢の一覧は SelectWindow。持ち主 ChoiceStandardWin の行に文を入れて開き、決めた行を読む | MEDIUM | S | active |  |  |
+| ACNL-F0911 | はい・いいえの確認の窓は BsCommonDialog（画面 611）。引数の大域を書いてメニュー 138 を頼み、結果は g_MenuInputResult で返る | MEDIUM | S | active |  |  |
+| ACNL-F0912 | 訂正: 会話の選択肢の登場・退場は SelectBase ではなく SelectWindow の +952・+992 | MEDIUM | S | active |  |  |
