@@ -5,6 +5,7 @@ address,kind,text
 0x0040A8F0,repeatable,"Vapecord plugin ADDRESSES: NEX_SESSION_SEARCH_CRITERIA_CONSTRUCTOR
 他地域: USA=0040BC10  EUR=0040AC58  KOR=0040A7B0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0044A0FC,func,[ACNL-F0919] 条件の +12 が、部屋の一覧の大きさと違うと断る
 0x0047D0D0,repeatable,"Vapecord plugin ADDRESSES: CORRUPT
 他地域: USA=0047E3F0  EUR=0047D438  KOR=0047CF90
 （プラグイン作者のラベル。検証済みの識別ではない）"

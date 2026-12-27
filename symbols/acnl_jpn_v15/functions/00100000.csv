@@ -70,6 +70,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x001261EC,64,UiAnim_Ctor,UiAnim *__fastcall(UiAnim *anim),MEDIUM,legacy-idb,ACNL-F0766;ACNL-F0767,
 0x0012653C,20,ssys_ma_lyt_Layout_Ctor,SsysMaLayoutNode *__fastcall(SsysMaLayoutNode *layout),MEDIUM,legacy-idb,ACNL-F0766,
 0x00126554,20,vc_SAVING,,,legacy-idb,,
+0x0012668C,136,BossSys_Destroy,,,analysis,ACNL-F0922,
 0x00126BF0,380,DateTime_FromEpoch2000Milliseconds,"int __fastcall(GohanNativeDate *out, const __int64 *milliseconds)",,legacy-idb,,
 0x00127D98,304,GpuCmd_DestroyLists,"void __fastcall(int count, const unsigned int *ids)",MEDIUM,analysis,ACNL-F0709,
 0x00127EDC,448,GpuCmd_GetProperty,"void __fastcall(unsigned int property, unsigned int *output)",MEDIUM,analysis,ACNL-F0734,

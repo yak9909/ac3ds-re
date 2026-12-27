@@ -168,7 +168,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0029BC78,76,DragIconControl_Ctor,AcnlDragControlPrefixF010 *__fastcall(AcnlDragControlPrefixF010 *self),,analysis,ACNL-F0812,
 0x002A0E74,4480,BsPlayerMgr_DestroyBanks,,,legacy-idb,,
 0x002AC820,536,vc_SPAWN_INSECT,,,legacy-idb,,
-0x002AE4C8,372,,,,legacy-idb,,
+0x002AE4C8,372,BsMenuFriendChat_UpdateSend,,,analysis,ACNL-F0917,
 0x002B01FC,80,BsMenuItemSelect_WrapUpdate,,,analysis,ACNL-F0891,
 0x002B0254,48,BsMenuItemSelect_InEnter,,,analysis,ACNL-F0891,
 0x002B0288,232,BsMenuItemSelect_WrapEnter,,,analysis,ACNL-F0891,

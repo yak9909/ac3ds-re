@@ -5,6 +5,7 @@ address,kind,text
 0x00600BD4,repeatable,"メッセージストリームを目標位置まで消費してグリフを出す (F-49)。
   14 -> MsgStream_ReadRubyCode + vtable+24  ★ルビ（漢字＋ふりがな）
   15 -> vtable+28   それ以外 -> vtable+20  通常の文字"
+0x00604FD4,func,[ACNL-F0922] 0x948D5C に作る。既にあれば何もしない
 0x00605FA4,repeatable,"Vapecord plugin ADDRESSES: SENDDATA2
 他地域: USA=0060758C  EUR=006065C4  KOR=00605C2C
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -22,6 +23,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00616B1C,repeatable,"Vapecord plugin ADDRESSES: SENDDATA3
 他地域: USA=00618024  EUR=0061705C  KOR=006166C4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00616DF4,func,[ACNL-F0917] 全体あて。送り先 0
 0x00616E10,line,"IDA-gpt-6-sol-F009: for direct peer, calls CanQueueForPeer with manager/peer/(segmentCount!=0)/enforcePeerMasks and returns 0 on failure. Thus old normal SendSegments path would also reject when outstanding-frame count is 1 at that instant. Later QueueSegmentsForPeer checks the gate again."
 0x00616E10,repeatable,"IDA-gpt-6-sol-F009: for direct peer, calls CanQueueForPeer with manager/peer/(segmentCount!=0)/enforcePeerMasks and returns 0 on failure. Thus old normal SendSegments path would also reject when outstanding-frame count is 1 at that instant. Later QueueSegmentsForPeer checks the gate again."
 0x00616ED8,line,arg7
@@ -99,6 +101,10 @@ REFERENCES/TEXTS/drop_method.txt の
 0x0062A0B4,line,IDA-gpt-6-sol-F009: incoming lower-transfer header bits[1:0] decrement outstanding-frame count for source peer via NetTransfer_AdjustPeerUnackedFrameCount.
 0x0062A1A8,line,IDA-gpt-6-sol-F007: commit a composed frame through sub_626310 to the peer queue under the manager+78464 lock. Queue operations are not entirely protected by this function because scratch reset and frame composition occur before it.
 0x0062A1A8,repeatable,IDA-gpt-6-sol-F007: commit a composed frame through sub_626310 to the peer queue under the manager+78464 lock. Queue operations are not entirely protected by this function because scratch reset and frame composition occur before it.
+0x0062A900,func,[ACNL-F0917] 毎フレーム。送信待ちを頼み、届いた物を一覧へ移す
+0x0062ABE0,func,[ACNL-F0917] 届いた文を一覧に足す。最後の引数は全体 1・個人 0
+0x0062B7DC,func,[ACNL-F0917] 個人あて。3 つ目が相手の番号
+0x0062B88C,func,[ACNL-F0917] 文を組み、+996 に送り先、+1000 に 2（送信待ち）
 0x0062D500,line,item
 0x0062E60C,func,"[ACNL-F0744] MEDIUM static: Current room/date weather selector. Rain consumer 0x22A14C distinguishes 3/4. Range [0x62E60C,0x62E730); vc_WEATHER at +0x11C is normal MOV R0,R4 return; early returns bypass it."
 0x0062E728,line,"IDA-gpt-6-F001 / gpt-6 / 2026-10-11, MEDIUM static: normal weather-return path. Original MOV R0,R4; AR Cloudy E3A00002 returns 2. JOKER Misc.cpp ChangeWeather menu index 2 = cloudy; gohan.md 17.8 independently records 0..6 weather mapping. Earlier 3->5 and 4->6 seasonal remapping is overridden by a constant at this return. Special-room early returns are outside this patch. No new hardware test."

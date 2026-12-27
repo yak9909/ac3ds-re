@@ -132,6 +132,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。R0=件数/R1=id出力�
 0x00126554,repeatable,"Vapecord plugin ADDRESSES: SAVING
 他地域: USA=00126568  EUR=0012658C
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0012668C,func,[ACNL-F0922] 0x948D5C の物を消す
 0x00126BF0,func,"IDA-gpt-6-F002 (MEDIUM, 2026-10-11): converts signed milliseconds since 2000-01-01 to the native 12-byte date. Assembly/caller Time_DateFromSystemNs and execution of original input code at 2000-01-01, 2012-01-01, 2026-10-11, 2048-02-29 independently agree; weekday is Sunday=0. PC fixture is not hardware confirmation. Returns the computed year in R0."
 0x00127D34,line,gx_count
 0x00127D98,func,"[ACNL-F0709] MEDIUM. Static export producer/consumer and original code.bin checked; no hardware. ABI and typed members: see record.

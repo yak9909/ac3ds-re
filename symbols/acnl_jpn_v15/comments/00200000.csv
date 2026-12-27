@@ -431,7 +431,8 @@ IDA-gpt-6-F012 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent calle
 0x002ACAFC,repeatable,"Vapecord plugin ADDRESSES: SCARE_WHEN_RUNNING
 他地域: USA=002ACC00  EUR=002ACBFC  KOR=002ACAD4
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x002AE4C8,func,"SWKBD result adapter reference: ready [9580E1] gates [AD0278]. Code 2 uses text at this+40 / buffer this+44 then send/display; code 1 skips sends. Both invoke child [this+124] vtable+0x44 (BsSkb::sub_57B238), increment this+128. Next updates wait for [94A654]==0 before requesting parent deletion. Codes -2/-1/3 do not complete this caller. Original ARM PC test, external calls mocked."
+0x002AE4C8,func,"[ACNL-F0917] 入力の結果 2 で送る。0x949710 が -1 なら全体、ほかは個人
+SWKBD result adapter reference: ready [9580E1] gates [AD0278]. Code 2 uses text at this+40 / buffer this+44 then send/display; code 1 skips sends. Both invoke child [this+124] vtable+0x44 (BsSkb::sub_57B238), increment this+128. Next updates wait for [94A654]==0 before requesting parent deletion. Codes -2/-1/3 do not complete this caller. Original ARM PC test, external calls mocked."
 0x002AE960,repeatable,"Vapecord plugin ADDRESSES: DROP4
 他地域: USA=002AEA64  EUR=002AEA60  KOR=002AE938
 （プラグイン作者のラベル。検証済みの識別ではない）"
