@@ -233,6 +233,7 @@ world +X = 画面の下 / world -Z = 画面の右。（十字キーで +X 方向
 world +X = 画面の下 / world -Z = 画面の右。（十字キーで +X 方向へ動かすと画面では下へ、-Z 方向で右へ動いた。）
 したがって画面の横 c・縦 r へ格子状に並べるには x = 基点X + r*間隔 / z = 基点Z - c*間隔 とする。
 ★村のカメラ方位が固定であることが前提。屋内や別場面では未確認。"
+0x0052CE30,func,[ACNL-F0926] 建物は毎フレームここで行列を作る。位置の高さを足せば絵は合う
 0x0052D304,repeatable,"Vapecord plugin ADDRESSES: TOWN
 他地域: USA=0052E9D0  EUR=0052DA18  KOR=0052D028
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -1076,6 +1077,7 @@ F-62 で「Drop_FindTargetTile と同じ 3 テーブルを読むが正体不明�
 0x0059A900,line,"IDA-opus-5.5-F066: cb0 = fgobj_DrawList(userdata=proc, ctx, proc+0x3400+0x1AC = +13740); no call, the last word is a NOP and it falls through into 0x59A918. cb1 0x59BFEC does the same for +13752 with a B."
 0x0059A900,repeatable,"IDA-opus-5.5-F066: cb0 = fgobj_DrawList(userdata=proc, ctx, proc+0x3400+0x1AC = +13740); no call, the last word is a NOP and it falls through into 0x59A918. cb1 0x59BFEC does the same for +13752 with a B."
 0x0059A968,line,"IDA-opus-5.5-F058: R10 = 0x948E5C + 0x134 = off_948F90（村の物体の描画関数の表 {0x58F6B8,0},{0x58FA78,0}。obj+0x11D で引く）。この表を読むのはここだけ。gohan MapEditor3D が選んだ物体を赤くするために包む"
+0x0059B5C4,func,[ACNL-F0927] 木の置き場 0x984D14 の 20 個を埋める
 0x0059BAC4,line,"ぶつかった/揺すった の両方から呼ばれる (F-42)。区別はスタック引数 kind。
   ぶつかる : 呼び出し元 0x64E820  kind = 0
   揺する   : 呼び出し元 0x65F128  kind = 2
@@ -1369,6 +1371,7 @@ DigRecord (22B):
 0x005A1658,repeatable,"Vapecord plugin ADDRESSES: PROCKC
 他地域: USA=005A2D20  EUR=005A1D68  KOR=005A132C
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005A166C,func,[ACNL-F0927] マスを直に書く前に呼ぶ。呼ばないと記録と鍵が残る
 0x005A16B0,line,"掘削適用レコードを g_DigRecordArray(32x22B) の空きスロットに登録して実行。
 FieldObj_ApplyDigRecord(actionID, playerIdx, item0, item1, item2, X, Y, a8, a9, a10)
 引数1-4はレジスタ、5-10はスタック"
