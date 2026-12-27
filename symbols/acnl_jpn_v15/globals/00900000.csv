@@ -442,6 +442,7 @@ address,size,name,type,confidence,source,refs
 0x009483D8,4,g_ErrEulaMgr,applet_ErrEulaMgrPrefix *,,analysis,ACNL-F0815
 0x00948451,1,vc_LOADCHECK,,,legacy-idb,
 0x00948486,2,g_OpeningScreenId,unsigned __int16,,analysis,ACNL-F0812
+0x00948D5C,4,g_BossSys,,,analysis,ACNL-F0922
 0x00948D84,4,vc_CHATPOINTER,,,legacy-idb,
 0x00948DE8,4,vc_POINT1,,,legacy-idb,
 0x00948DEC,4,g_BsCharRoomViewMgr,T022_RoomViewSurfacePrefix *,,legacy-idb,
@@ -454,6 +455,7 @@ address,size,name,type,confidence,source,refs
 0x00949320,4,g_BsFtrMgr,,,legacy-idb,
 0x00949338,1,g_CatalogPreview,,,legacy-idb,
 0x00949534,4,vc_INSECT_DATA_POINTER,,,legacy-idb,
+0x00949710,4,g_FriendChatTarget,,,analysis,ACNL-F0917
 0x00949718,4,g_BsMenuBg,void *,MEDIUM,analysis,ACNL-F0756
 0x009499EA,1,g_BsMenuInputCommentActive,,,analysis,ACNL-F0809
 0x009499EC,4,g_ActiveBsMenuItem,void *,,legacy-idb,

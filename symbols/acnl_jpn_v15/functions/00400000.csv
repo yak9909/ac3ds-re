@@ -1,6 +1,7 @@
 address,size,name,prototype,confidence,source,refs,clone_of
 0x0040A038,32,vc_SET_MAX_PARTICIPANTS,,,legacy-idb,,
 0x0040A8F0,216,vc_NEX_SESSION_SEARCH_CRITERIA_CONSTRUCTOR,,,legacy-idb,,
+0x0044A0FC,272,,,,analysis,ACNL-F0919,
 0x0047CCAC,188,Mtx44_RotateForScreen,,,legacy-idb,,
 0x0047D28C,48,AngleU16_Cos,float __usercall@<S0>(unsigned int angle@<R0>),,legacy-idb,,
 0x0047D2C4,48,AngleU16_Sin,float __usercall@<S0>(unsigned int angle@<R0>),,legacy-idb,,

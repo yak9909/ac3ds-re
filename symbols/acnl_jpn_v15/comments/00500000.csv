@@ -5,24 +5,39 @@ address,kind,text
 0x00505A08,repeatable,"IDA-opus-5.5-F044 (MEDIUM static): lyt::TextAreaOneLine* vtable+8 (chat = 0x8FD6D8). Places decorations: +460/+476 per line = pending range [cursor-tm+36, cursor) (romaji composition highlight), +492/+508 = selection [min(+28,+20),max) when tm+32, +524/+528 = cellphone pending (cursor-1 when tm+132), +440/+448 = cursor."
 0x00509F44,line,IDA-opus-5.5-F044 (MEDIUM static): lyt::TextArea / TextAreaEx vtable+8. Same decoration rules as lyt_TextAreaOneLine_UpdateText.
 0x00509F44,repeatable,IDA-opus-5.5-F044 (MEDIUM static): lyt::TextArea / TextAreaEx vtable+8. Same decoration rules as lyt_TextAreaOneLine_UpdateText.
+0x0050C358,func,[ACNL-F0917] 通信のスレッドへの頼み 18（全体あて）
+0x0050C36C,func,[ACNL-F0917] 通信のスレッドへの頼み 19（個人あて）
 0x00510114,repeatable,"Vapecord plugin ADDRESSES: SEARCH_SESSIONS
 他地域: USA=0051173C  EUR=00510784  KOR=0050FA34
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00511680,func,[ACNL-F0919] 0x51181C の 1 が、部屋の一覧に入る数
 0x0051181C,repeatable,"Vapecord plugin ADDRESSES: SET_SESSION_INFO_LIST_BUFFER_SIZE
 他地域: USA=00512EB8  EUR=00511F00  KOR=005111B0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00511C8C,func,[ACNL-F0917] TextMessage を受け、係の +88 を最後の引数 0 で呼ぶ
+0x00511E50,func,[ACNL-F0917] お知らせの種類 102 で文を送る
+0x00511EA0,func,[ACNL-F0917] TextMessage を 1 人へ送る（DeliverMessage）
+0x005122D4,func,[ACNL-F0920] 種類 3002、属性 2 = 1 を探し、無ければ作る
 0x0051231C,repeatable,"Vapecord plugin ADDRESSES: CREATE_AUTO_MATCH_SESSION_ATTRIB_4
 他地域: USA=005139B8  EUR=00512A00  KOR=00511CB0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005129F4,func,[ACNL-F0919] 持ち主の番号で 1 件探して入る。無ければ 0x80000006
+0x00512F98,func,[ACNL-F0918] 種類を指定して、残っているお知らせを取る
+0x00513328,func,[ACNL-F0920] 種類 3002、属性 2 = 2 で作る
 0x00513420,repeatable,"Vapecord plugin ADDRESSES: CREATE_ONLINE_ISLAND_SESSION_GAME_MODE
 他地域: USA=00514ABC  EUR=00513B04  KOR=00512DB4
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00513510,repeatable,"Vapecord plugin ADDRESSES: JOIN_SESSION_BY_ID
 他地域: USA=00514BAC  EUR=00513BF4  KOR=00512EA4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0051355C,func,[ACNL-F0918] 種類 / 1000 で分ける。104〜108 は何もしない
+0x00513890,func,"[ACNL-F0918] (係, 種類, 値 1, 値 2, 文)。文は 256 字まで"
+0x00513C28,func,[ACNL-F0920] 今の部屋の属性 2 を 1 に変える。募集中にする役と読めるが、属性の意味は推定
 0x00513C38,repeatable,"Vapecord plugin ADDRESSES: MODIFY_ONLINE_ISLAND_SESSION_ATTRIBUTE
 他地域: USA=005152D4  EUR=0051431C  KOR=005135C4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00513CC4,func,[ACNL-F0920] 種類 3001 で作る
+0x005148A4,func,[ACNL-F0919] ログイン。2 つ目がサーバーの番号（0x86201）
 0x00516328,repeatable,"Vapecord plugin ADDRESSES: JOIN_SESSION_BY_OWNER_CALL
 他地域: USA=005179C4  EUR=00516A0C  KOR=00515CBC
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -189,6 +204,7 @@ IDA-gpt-6-F002 MEDIUM: shared keyboard result publisher, ready in R0, signed res
 0x00522D68,repeatable,"IDA-opus-5.5-F043 (MEDIUM static): creates sys::TextManager (160 B, vtbl 0x8FDAB4) -> [0x958114] and sys::LineManager (136 B). TM +8 length, +12 max length (word_AD0160), +16 UTF-16 buffer ([0x958108]), +20 cursor, +24 = -1, +36 romaji pending count, +40 extra, +132 cellphone pending."
 0x00523D38,line,"V2-F010: if requested material fields are not covered by model copy mask, returns original ResMaterial at this+8; covered fields use private copy when present. Default mask 0 retains shared resource fields despite per-instance Material wrappers. See 0x4AF068, 0x4ADBAC."
 0x00523D38,repeatable,"V2-F010: if requested material fields are not covered by model copy mask, returns original ResMaterial at this+8; covered fields use private copy when present. Default mask 0 retains shared resource fields despite per-instance Material wrappers. See 0x4AF068, 0x4ADBAC."
+0x005254C0,func,[ACNL-F0922] 準備のスレッドの +32。0x948D5C を確かめずに使う
 0x00526668,line,IDA-opus-5.5-F027 MEDIUM(静的): Structure_StampFootprint の 1 マス分。地形のマス（a3）に足元のマス（a4）を重ねる。足元の属性 0/0xA0/0xA1 は地形のまま。橋の板（属性 23/24、部分も同様）は 4 隅の u16 に +0x1084（3 つの 5 ビット欄それぞれ +4 段 = +32）。実機: 橋の床 16 = 川底 10 + 足元 2 + 4。
 0x00526668,repeatable,IDA-opus-5.5-F027 MEDIUM(静的): Structure_StampFootprint の 1 マス分。地形のマス（a3）に足元のマス（a4）を重ねる。足元の属性 0/0xA0/0xA1 は地形のまま。橋の板（属性 23/24、部分も同様）は 4 隅の u16 に +0x1084（3 つの 5 ビット欄それぞれ +4 段 = +32）。実機: 橋の床 16 = 川底 10 + 足元 2 + 4。
 0x00526A0C,line,"IDA-opus-5.5-F001 MEDIUM: 足元テンプレートの非0マス（0xA1 を除く）について、占有レイヤ dword_AB1DE4[第1引数] の (x,y) へ建物のスロット番号を書く（sub_2E5EB8）。"
@@ -364,6 +380,7 @@ while(1) { vtbl[0x64](this); }  = Framework_ProcOneFrame を回すだけ。
 0x0054F3B4,repeatable,"Vapecord plugin ADDRESSES: EFFECT
 他地域: USA=00550A80  EUR=00550C0C  KOR=0054F0D8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0054F668,func,[ACNL-F0921] 組を順に命令へ書く。書く先の残りを確かめない
 0x0055C060,repeatable,"Vapecord plugin ADDRESSES: KEEPCONNECTION_2_ORIGFUNC
 他地域: USA=0055D728  EUR=0055C770  KOR=0055BD80
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -1055,6 +1072,7 @@ F-62 で「Drop_FindTargetTile と同じ 3 テーブルを読むが正体不明�
 先頭 2 バイトを ID として流用し、赤いバラに見えるオブジェクトを出す。
   斧      (0x5A1198): a2 = ID 0x0014 (切り株)   kind = 4
   ぶつかる(0x59BBB0): a2 = g_EmptyItem (0x7FFE) kind = 0"
+0x0059A4A0,func,[ACNL-F0923] 品を飛ばす。モデルの無い番号では、0 の番地へ大きさを書いて止まる
 0x0059A900,line,"IDA-opus-5.5-F066: cb0 = fgobj_DrawList(userdata=proc, ctx, proc+0x3400+0x1AC = +13740); no call, the last word is a NOP and it falls through into 0x59A918. cb1 0x59BFEC does the same for +13752 with a B."
 0x0059A900,repeatable,"IDA-opus-5.5-F066: cb0 = fgobj_DrawList(userdata=proc, ctx, proc+0x3400+0x1AC = +13740); no call, the last word is a NOP and it falls through into 0x59A918. cb1 0x59BFEC does the same for +13752 with a B."
 0x0059A968,line,"IDA-opus-5.5-F058: R10 = 0x948E5C + 0x134 = off_948F90（村の物体の描画関数の表 {0x58F6B8,0},{0x58FA78,0}。obj+0x11D で引く）。この表を読むのはここだけ。gohan MapEditor3D が選んだ物体を赤くするために包む"
