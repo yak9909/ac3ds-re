@@ -26,6 +26,10 @@ tier = "A"
 [models."gpt-6-astra"]
 tier = "A"
 
+[models."dot"]
+tier = "A"
+aliases = ["chatgpt-dot"]
+
 [models."opus-5"]
 tier = "B"
 aliases = ["claude-opus-5"]
