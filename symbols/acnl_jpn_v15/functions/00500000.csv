@@ -258,6 +258,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0059A4A0,524,,,,analysis,ACNL-F0923,
 0x0059A900,24,fgobj_DrawCallbackLayer0,,,legacy-idb,,
 0x0059A918,236,fgobj_DrawList,,,legacy-idb,,
+0x0059B5C4,408,,,,analysis,ACNL-F0927,
 0x0059BAC4,248,FieldObj_BumpFellCaller,,,legacy-idb,,
 0x0059BC00,252,fgobj_Proc_CreateHeaps,,,legacy-idb,,
 0x0059BFEC,24,fgobj_DrawCallbackLayer1,,,legacy-idb,,
