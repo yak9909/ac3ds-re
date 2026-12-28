@@ -99,6 +99,7 @@ Catalog teardown releases catalog resources and sets byte_949D23=1, but does not
 [ACNL-F0819] MEDIUM: params は 11 語（select の arc・layout・pane・不明・select の名前・anim の arc・anim の名前 5 個）。params+12 は group+72 へ写すだけで意味は未確認。"
 0x0022C988,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Clones five animation resources into node, assigns node+292 group, sets mode via vt+92 and enabled via vt+68, appends node. Owned trash uses its own group/node and native cleanup, leaving letters/items intact. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0022CA38,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). RTTI-vtable DragIconGroup; main list0/registry node12/layout24/pane28, select anim32 and six40B anims76..315, flags316..319. Total320B confirmed by caller allocation and constructor. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
+0x0022F2E8,func,[ACNL-F0929] 通信状態の判定結果を渡して0x77または0x78を要求。受付時だけ状態を進める。
 0x0023390C,repeatable,"Vapecord plugin ADDRESSES: INVALIDGIVEITEMADDRESS
 他地域: USA=002339CC  EUR=002339EC  KOR=002338D8
 （プラグイン作者のラベル。検証済みの識別ではない）"

@@ -144,6 +144,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x001501B4,8,ModuleFtr_RegisterAcFtr_veneer,,,legacy-idb,,
 0x001501CC,8,ModuleFtr_UnregisterAcFtr_veneer,,,legacy-idb,,
 0x0015041C,8,,,,legacy-idb,,
+0x001504F4,8,TripList_ConstructorThunk,,,analysis,ACNL-F0929,
 0x00150C8C,8,,,,legacy-idb,,
 0x0015504C,468,,,,legacy-idb,,
 0x00165260,480,PostOffice_HostStorePocketLetters,,,legacy-idb,,

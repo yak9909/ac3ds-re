@@ -517,6 +517,7 @@ QADD16 / USAT16 の SIMD、係数 11277 / 29033 = YCbCr。
 0x001501CC,repeatable,IDA-opus-5.5-F105 (MEDIUM static): veneer to ModuleFtr seg0+0x1D14C FtrRec_UnregisterAcFtr. Called from AcFtr_DestroyBegin when Room_HasFlags(8): the record's +4 becomes -1 and the count drops. The decorate UI chips are NOT removed by this (chips are built once on editor In).
 0x0015041C,line,"IDA-opus-5.5-F023 LOW: BsStrcMgr_SpawnStructures が役場のとき、この戻り値（float[3] へのポインタ、[0]=x/[2]=z）を役場の位置に足して AcHomeTicketMachine（profile 0x9E）を作る。実機のずれ (-76, +52)。"
 0x0015041C,repeatable,"IDA-opus-5.5-F023 LOW: BsStrcMgr_SpawnStructures が役場のとき、この戻り値（float[3] へのポインタ、[0]=x/[2]=z）を役場の位置に足して AcHomeTicketMachine（profile 0x9E）を作る。実機のずれ (-76, +52)。"
+0x001504F4,func,[ACNL-F0929] 0x001504F8からModuleStationのtext+0x2938へ。駅の実測ではAliasCodeのperm=1でもリンク済み。
 0x00150C8C,line,IDA-opus-5.5-F050: CRO への中継。行き先 ModuleIndoor seg0 0xB3E0F8 = BsMenuInteriorEditor の ctor（村では ModuleIndoor が無い）
 0x00150C8C,repeatable,IDA-opus-5.5-F050: CRO への中継。行き先 ModuleIndoor seg0 0xB3E0F8 = BsMenuInteriorEditor の ctor（村では ModuleIndoor が無い）
 0x00152F64,line,gx_count

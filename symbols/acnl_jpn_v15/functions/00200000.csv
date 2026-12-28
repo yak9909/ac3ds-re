@@ -57,6 +57,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0022C88C,248,DragIconGroup_Setup,"void __fastcall(AcnlDragIconGroupF012 *group, const DragIconGroupSetupParams *params)",,legacy-idb,,
 0x0022C988,176,DragIconGroup_AddNode,"void *__fastcall(AcnlDragIconGroupF012 *group, AcnlPartsDragNodeF012 *node, void *drop_hit_pane)",,legacy-idb,,
 0x0022CA38,136,DragIconGroup_Ctor,AcnlDragIconGroupF010 *__fastcall(AcnlDragIconGroupF010 *self),,legacy-idb,,
+0x0022F2E8,44,TripList_RequestOpen,,,analysis,ACNL-F0929,
 0x00237868,536,TalkSaveTask_Step,,,legacy-idb,,
 0x0024220C,700,Building_RebuildOccupancy,,,legacy-idb,,
 0x002424F4,316,vc_PLACEBUILDING,,,legacy-idb,,
