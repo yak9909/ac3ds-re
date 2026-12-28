@@ -29,10 +29,13 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00616ED8,line,arg7
 0x00616FD8,line,"IDA-gpt-6-sol-F009: per-peer lower frame composer checks CanQueueForPeer again before copying. Header bits[1:0] carry pending ACK count from manager+112+peer, cleared after composing. Generic sender returns 1 after attempted queue regardless of this callee's final result."
 0x00616FD8,repeatable,"IDA-gpt-6-sol-F009: per-peer lower frame composer checks CanQueueForPeer again before copying. Header bits[1:0] carry pending ACK count from manager+112+peer, cleared after composing. Generic sender returns 1 after attempted queue regardless of this callee's final result."
+0x00617E74,func,[ACNL-F0930] 島の接続状態を進める。
 0x0061849C,line,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x0061849C,repeatable,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x0061ACB0,line,segmentCount
 0x0061BFF4,line,segmentCount
+0x0061CEA8,func,[ACNL-F0930] 島のマッチング開始。
+0x0061CEE0,func,[ACNL-F0930] 島のマッチング後の出発処理。
 0x0061DC68,line,segmentCount
 0x0061F3DC,line,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061F3DC,repeatable,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."

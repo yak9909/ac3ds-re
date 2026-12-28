@@ -13,6 +13,8 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0021B874,300,BsMenuCatalog_StartListEnter,,,legacy-idb,,
 0x0021BA4C,544,BsMenuCatalog_ListLeaveCalc,,,legacy-idb,,
 0x0021BC88,176,BsMenuCatalog_StartListLeave,,,legacy-idb,,
+0x0021BF80,204,Catalog_StepSearchKeyboard,,,analysis,ACNL-F0930,
+0x0021C24C,284,Catalog_OpenSearchKeyboard,,,analysis,ACNL-F0930,
 0x0021C76C,1160,BsMenuCatalog_Init,,,legacy-idb,,
 0x0021CC10,684,BsMenuCatalog_Update,,,legacy-idb,,
 0x0021CF20,352,BsMenuCatalog_End,,,legacy-idb,,

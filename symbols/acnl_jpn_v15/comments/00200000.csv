@@ -48,9 +48,11 @@ dFieldFactory.cpp 由来。vtable は 0x008598BC・0x008598F0・0x00859924・0x0
 0x0021B3F0,repeatable,"Vapecord plugin ADDRESSES: CHOOK
 他地域: USA=0021B4B0  EUR=0021B4D0  KOR=0021B3BC
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0021BF80,func,[ACNL-F0930] 検索入力の決定・取消と子画面の終了を確認。
 0x0021BFEC,repeatable,"Vapecord plugin ADDRESSES: CATALOGPOFFSET2
 他地域: USA=0021C0AC  EUR=0021C0CC  KOR=0021BFB8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0021C24C,func,[ACNL-F0930] 検索文字列の入力先を指定して画面574を開く。
 0x0021C348,repeatable,"Vapecord plugin ADDRESSES: CATALOGPOFFSET1
 他地域: USA=0021C408  EUR=0021C428  KOR=0021C314
 （プラグイン作者のラベル。検証済みの識別ではない）"
