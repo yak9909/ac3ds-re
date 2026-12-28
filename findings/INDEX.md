@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 927 | 840 |
+| acnl | 928 | 841 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -20,7 +20,7 @@
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
-| acnl | network | 21 |
+| acnl | network | 22 |
 | acnl | render | 175 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
@@ -549,6 +549,7 @@
 - ACNL-F0587 屋外XYZを下位 `0x0C` で書くための条件と副作用（2026-10-04、静的MEDIUM／実用性LOW）
 - ACNL-F0626 T022 カタログの生成器（Codex 依頼 t022_catalog_arc、gpt-6.1-sol xhigh、2026-10-07。打ち切り。記録 ID なし = 道具と生成物）
 - ACNL-F0929 村訪問リストの生成と駅モジュールのリンク
+- ACNL-F0930 オンライン島の通信状態と出発処理
 
 ## 未レビュー（reviewed_by が空）
 
@@ -1479,6 +1480,7 @@
 - ACNL-F0927 演出の途中のマスへ直に書くと記録と鍵が残り、そのマスが使えなくなる。木の置き場は 20
 - ACNL-F0928 道具のモデルが VRAM の枠（面 736・頂点 3,824 バイト）を超えると、行き先 0 の転送が終わらず、本線が待ち続ける
 - ACNL-F0929 村訪問リストの生成と駅モジュールのリンク
+- ACNL-F0930 オンライン島の通信状態と出発処理
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -2316,7 +2318,7 @@
 - acnl_jpn_v15 0x0094CC68: ACNL-F0513, ACNL-F0522, ACNL-F0523, ACNL-F0801
 - acnl_jpn_v15 0x0094D644: ACNL-F0606, ACNL-F0633, ACNL-F0750
 - acnl_jpn_v15 0x0094D648: ACNL-F0106, ACNL-F0633, ACNL-F0634
-- acnl_jpn_v15 0x0095133A: ACNL-F0093, ACNL-F0386, ACNL-F0387, ACNL-F0388, ACNL-F0395, ACNL-F0454
+- acnl_jpn_v15 0x0095133A: ACNL-F0093, ACNL-F0386, ACNL-F0387, ACNL-F0388, ACNL-F0395, ACNL-F0454, ACNL-F0930
 - acnl_jpn_v15 0x0095133B: ACNL-F0386, ACNL-F0872
 - acnl_jpn_v15 0x00955F8C: ACNL-F0459, ACNL-F0513, ACNL-F0587, ACNL-F0631, ACNL-F0746
 - acnl_jpn_v15 0x00955FF4: ACNL-F0040, ACNL-F0053, ACNL-F0058, ACNL-F0078, ACNL-F0084, ACNL-F0085, ACNL-F0482, ACNL-F0648, ACNL-F0673, ACNL-F0824
@@ -2390,6 +2392,7 @@
 - acnl_jpn_v15 0x009C30A4: ACNL-F0149, ACNL-F0150, ACNL-F0560, ACNL-F0561
 - acnl_jpn_v15 0x00A00000: ACNL-F0084, ACNL-F0085
 - acnl_jpn_v15 0x00A7E790: ACNL-F0503, ACNL-F0607, ACNL-F0608, ACNL-F0871
+- acnl_jpn_v15 0x00AA7990: ACNL-F0871, ACNL-F0930
 - acnl_jpn_v15 0x00AA7994: ACNL-F0084, ACNL-F0542, ACNL-F0592, ACNL-F0607, ACNL-F0609, ACNL-F0872, ACNL-F0873
 - acnl_jpn_v15 0x00AA7AD4: ACNL-F0111, ACNL-F0873
 - acnl_jpn_v15 0x00AA914C: ACNL-F0388, ACNL-F0486, ACNL-F0871
@@ -2413,7 +2416,7 @@
 - acnl/field: 80件
 - acnl/input: 17件
 - acnl/item: 48件
-- acnl/network: 21件
+- acnl/network: 22件
 - acnl/render: 175件
 - acnl/save: 11件
 - acnl/sound: 12件
