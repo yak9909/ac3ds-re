@@ -29,6 +29,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00616ED8,line,arg7
 0x00616FD8,line,"IDA-gpt-6-sol-F009: per-peer lower frame composer checks CanQueueForPeer again before copying. Header bits[1:0] carry pending ACK count from manager+112+peer, cleared after composing. Generic sender returns 1 after attempted queue regardless of this callee's final result."
 0x00616FD8,repeatable,"IDA-gpt-6-sol-F009: per-peer lower frame composer checks CanQueueForPeer again before copying. Header bits[1:0] carry pending ACK count from manager+112+peer, cleared after composing. Generic sender returns 1 after attempted queue regardless of this callee's final result."
+0x00617560,func,[ACNL-F0931] 先頭の通信枠0を保存ID 7に対応させる分岐。オンライン島の途中参加側でも対応表の先頭は7。
 0x00617E74,func,[ACNL-F0930] 島の接続状態を進める。
 0x0061849C,line,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x0061849C,repeatable,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
