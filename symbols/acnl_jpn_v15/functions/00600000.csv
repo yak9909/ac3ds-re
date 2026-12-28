@@ -22,6 +22,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00616DF4,20,NetGameMgr_SendFriendChatToAll,,,analysis,ACNL-F0917,
 0x00616E10,400,NetTransfer_SendSegments,"int __fastcall(int manager, unsigned int destination, const void **segmentPtrs, const unsigned int *segmentSizes, unsigned int segmentCount, ACNL_TransferType transferType, int arg7, int enforcePeerMasks, unsigned int preserveSequence)",,legacy-idb,,
 0x00616FD8,636,NetTransfer_QueueSegmentsForPeer,"int __fastcall(int manager, unsigned int peerIndex, const void **segmentPtrs, const unsigned int *segmentSizes, unsigned int segmentCount, ACNL_TransferType transferType, int arg7, int enforcePeerMasks, unsigned int preserveSequence)",,legacy-idb,,
+0x00617560,304,NetGame_InitHostPlayerSlots,,,analysis,ACNL-F0931,
 0x00617E74,140,NetGame_StepIslandConnection,,,analysis,ACNL-F0930,
 0x0061849C,228,NetTransfer_CanQueueForPeer,,,legacy-idb,,
 0x0061CEA8,52,IslandMatch_StartSearch,,,analysis,ACNL-F0930,
