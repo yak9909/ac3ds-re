@@ -533,6 +533,7 @@ g_GpuCmdPtr を記録長ぶん進める（＝場所を予約する）。
 0x007E8488,func,"[ACNL-F0775] MEDIUM/static: typed storage and verified member offsets in local_types.h; no IDB used. 
 [ACNL-F0766] MEDIUM（静的命令列＋呼び元／vtable）。7E848CでCharWriter ctor、+4C..60初期化。4B497Cの戻りからF8を引き、4BAFC4はSP上64Bへ。 TextWriterの全体型未登録のためvoid *。旧版は0x74Bを予約するが、ゲームのローカルwriterとコピー範囲は0x64B。"
 0x007EA690,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: profile0xCDのfactory。descriptor0x94E964の実名AcFtrCloth、8 B ctor/destructor表0x950424のctorポインタで照合。服/ワンピースの通常・壁対はItem.bin家具族30で同じprofileへ。派生実体/描画は未ロードCROのstub0x15048C以降で未確認。
+0x007EAA04,func,[ACNL-F0929] プロファイル595。0x77B8バイト確保後、駅モジュールの生成先へ分岐する。
 0x007EAF50,func,"IDA-gpt-6-F006 (MEDIUM; original ARM/caller/RTTI/data-table corroboration; hardware unverified, 2026-10-12): Allocates 38708 bytes then Chest ctor; registry entry 0x950F3C points here. RTTI/vtable ctor corroboration; ordinary menu61 vs Warehouse137 chosen later."
 0x007ECF98,line,"IDA-opus-5.5-F004: profile 0x80 AcStrcFieldObj factory: new 0x254 then ModuleOutdoor ctor via import veneer 0x1507CC (static.crs anonymous import, CRO seg0 0x00B28D98 at convenience base)."
 0x007ECF98,repeatable,"IDA-opus-5.5-F004: profile 0x80 AcStrcFieldObj factory: new 0x254 then ModuleOutdoor ctor via import veneer 0x1507CC (static.crs anonymous import, CRO seg0 0x00B28D98 at convenience base)."
