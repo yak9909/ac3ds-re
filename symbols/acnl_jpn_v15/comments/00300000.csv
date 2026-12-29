@@ -231,6 +231,7 @@ V2-F025 訂正（HIGH）: FileRes 部分は **holder+28**（a1+7 語）。した
 0x003B936C,func,[ACNL-F0925] プロトコル番号 3 の送り手
 0x003BFEC0,func,[ACNL-F0925] 2 番。接続先を係へ渡す
 0x003C9E74,func,[ACNL-F0925] 届いた頼みを番号で分ける。1・3 は接続先の一覧、2 は 1 つ
+0x003CD6B0,func,[ACNL-F0942] 通信更新とスナップショット生成後、命令完了待ち状態を公開待ち2に移す。
 0x003D9504,repeatable,"Vapecord plugin ADDRESSES: OFFSETPATCH_O3DS2
 他地域: USA=003DA824  EUR=003D986C  KOR=003D93C4
 （プラグイン作者のラベル。検証済みの識別ではない）"

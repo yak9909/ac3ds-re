@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 939 | 852 |
+| acnl | 946 | 859 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -20,14 +20,14 @@
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
-| acnl | network | 32 |
+| acnl | network | 38 |
 | acnl | render | 175 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
 | acnl | system | 64 |
 | acnl | text | 65 |
 | acnl | time | 3 |
-| acnl | ui | 79 |
+| acnl | ui | 80 |
 | hhd | input | 1 |
 | hhd | item | 4 |
 | hhd | render | 2 |
@@ -1496,6 +1496,13 @@
 - ACNL-F0939 純正島の受付・属性更新とSDKの汎用データ更新ジョブは別である
 - ACNL-F0940 純正の参加接続通知には、表示名とは別の8バイト数値情報がある
 - ACNL-F0941 島の先頭枠プロフィールは通常参加者の交換とは別の種別14で届く
+- ACNL-F0942 通常参加のサービス成功・ゲーム命令成功と参加開始済み印は別段階である
+- ACNL-F0943 新規通常参加の自枠確定は先頭通信枠の採用と通信キー表の受信を経る
+- ACNL-F0944 SDKの保留接続イベントには加入成功結果を公開するより先に配送する経路がある
+- ACNL-F0945 接続イベントから通常枠への情報採用には公開通信スナップショットの通番とキー一致を要する
+- ACNL-F0946 通常の島参加の同期許可は既存対象枠の成功返信を待ち、条件付きで到着通知要求が先行する
+- ACNL-F0947 参加同期の許可集合と参加プロフィール交換の完了集合は別に更新される
+- ACNL-F0948 島到着通知の要求受付と画面への表示は独立した更新段階である
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1550,6 +1557,7 @@
 - acnl_jpn_v15 0x00135980: ACNL-F0134, ACNL-F0138
 - acnl_jpn_v15 0x001359A0: ACNL-F0134, ACNL-F0138
 - acnl_jpn_v15 0x00136488: ACNL-F0395, ACNL-F0404
+- acnl_jpn_v15 0x001364A0: ACNL-F0942, ACNL-F0945
 - acnl_jpn_v15 0x00136D88: ACNL-F0138, ACNL-F0142
 - acnl_jpn_v15 0x00136F0C: ACNL-F0134, ACNL-F0138
 - acnl_jpn_v15 0x00136FDC: ACNL-F0138, ACNL-F0142
@@ -1568,6 +1576,10 @@
 - acnl_jpn_v15 0x00165448: ACNL-F0131, ACNL-F0512, ACNL-F0828
 - acnl_jpn_v15 0x00168E08: ACNL-F0066, ACNL-F0071, ACNL-F0073, ACNL-F0092, ACNL-F0671, ACNL-F0679, ACNL-F0680
 - acnl_jpn_v15 0x00176000: ACNL-F0135, ACNL-F0136
+- acnl_jpn_v15 0x001845AC: ACNL-F0933, ACNL-F0946
+- acnl_jpn_v15 0x001854E4: ACNL-F0933, ACNL-F0946
+- acnl_jpn_v15 0x00186214: ACNL-F0946, ACNL-F0947
+- acnl_jpn_v15 0x00186A64: ACNL-F0946, ACNL-F0947
 - acnl_jpn_v15 0x00186D24: ACNL-F0603, ACNL-F0931, ACNL-F0941
 - acnl_jpn_v15 0x00186E18: ACNL-F0603, ACNL-F0931, ACNL-F0941
 - acnl_jpn_v15 0x0018EBE4: ACNL-F0853, ACNL-F0860, ACNL-F0866
@@ -1754,6 +1766,7 @@
 - acnl_jpn_v15 0x0033E4A4: ACNL-F0473, ACNL-F0810
 - acnl_jpn_v15 0x003533D0: ACNL-F0723, ACNL-F0737, ACNL-F0738, ACNL-F0740, ACNL-F0742
 - acnl_jpn_v15 0x003B0000: ACNL-F0332, ACNL-F0333
+- acnl_jpn_v15 0x003CD6B0: ACNL-F0942, ACNL-F0945
 - acnl_jpn_v15 0x00400040: ACNL-F0216, ACNL-F0293, ACNL-F0294
 - acnl_jpn_v15 0x00463E24: ACNL-F0005, ACNL-F0006, ACNL-F0148, ACNL-F0176, ACNL-F0199, ACNL-F0320, ACNL-F0409, ACNL-F0413
 - acnl_jpn_v15 0x00483020: ACNL-F0723, ACNL-F0742
@@ -1875,13 +1888,17 @@
 - acnl_jpn_v15 0x0050FC8C: ACNL-F0935, ACNL-F0939
 - acnl_jpn_v15 0x00510114: ACNL-F0919, ACNL-F0938
 - acnl_jpn_v15 0x00511680: ACNL-F0919, ACNL-F0932
-- acnl_jpn_v15 0x005122D4: ACNL-F0920, ACNL-F0937
+- acnl_jpn_v15 0x005122D4: ACNL-F0920, ACNL-F0937, ACNL-F0942
 - acnl_jpn_v15 0x005129F4: ACNL-F0919, ACNL-F0938
+- acnl_jpn_v15 0x00512E80: ACNL-F0940, ACNL-F0944
 - acnl_jpn_v15 0x00513328: ACNL-F0920, ACNL-F0937
 - acnl_jpn_v15 0x0051355C: ACNL-F0918, ACNL-F0935
 - acnl_jpn_v15 0x00513C28: ACNL-F0920, ACNL-F0939
 - acnl_jpn_v15 0x00513CC4: ACNL-F0920, ACNL-F0935
 - acnl_jpn_v15 0x005148A4: ACNL-F0919, ACNL-F0932
+- acnl_jpn_v15 0x00515830: ACNL-F0940, ACNL-F0944, ACNL-F0945
+- acnl_jpn_v15 0x00515EB0: ACNL-F0939, ACNL-F0942
+- acnl_jpn_v15 0x00517014: ACNL-F0917, ACNL-F0945
 - acnl_jpn_v15 0x0051BA60: ACNL-F0906, ACNL-F0908
 - acnl_jpn_v15 0x0051EE50: ACNL-F0151, ACNL-F0559
 - acnl_jpn_v15 0x0051FF8C: ACNL-F0151, ACNL-F0901
@@ -2077,16 +2094,27 @@
 - acnl_jpn_v15 0x005FC344: ACNL-F0484, ACNL-F0778
 - acnl_jpn_v15 0x00600CD4: ACNL-F0684, ACNL-F0686
 - acnl_jpn_v15 0x00608864: ACNL-F0875, ACNL-F0878
+- acnl_jpn_v15 0x0060AA6C: ACNL-F0933, ACNL-F0948
+- acnl_jpn_v15 0x0060B3F4: ACNL-F0933, ACNL-F0948
 - acnl_jpn_v15 0x006109C4: ACNL-F0562, ACNL-F0692
 - acnl_jpn_v15 0x00611928: ACNL-F0692, ACNL-F0886
 - acnl_jpn_v15 0x00616460: ACNL-F0726, ACNL-F0727
+- acnl_jpn_v15 0x00616B1C: ACNL-F0945, ACNL-F0946
 - acnl_jpn_v15 0x00616E10: ACNL-F0440, ACNL-F0441
-- acnl_jpn_v15 0x00617560: ACNL-F0931, ACNL-F0941
-- acnl_jpn_v15 0x006189A0: ACNL-F0933, ACNL-F0941
+- acnl_jpn_v15 0x00617560: ACNL-F0931, ACNL-F0941, ACNL-F0942
+- acnl_jpn_v15 0x00617B48: ACNL-F0941, ACNL-F0943
+- acnl_jpn_v15 0x00617E74: ACNL-F0930, ACNL-F0943
+- acnl_jpn_v15 0x006189A0: ACNL-F0933, ACNL-F0941, ACNL-F0943, ACNL-F0946, ACNL-F0948
+- acnl_jpn_v15 0x00619AA0: ACNL-F0946, ACNL-F0947
+- acnl_jpn_v15 0x00619D9C: ACNL-F0940, ACNL-F0945
 - acnl_jpn_v15 0x0061EDB0: ACNL-F0935, ACNL-F0936
-- acnl_jpn_v15 0x0061F3DC: ACNL-F0933, ACNL-F0941
+- acnl_jpn_v15 0x0061F3DC: ACNL-F0933, ACNL-F0941, ACNL-F0947
 - acnl_jpn_v15 0x0061FC58: ACNL-F0603, ACNL-F0941
 - acnl_jpn_v15 0x006203E8: ACNL-F0933, ACNL-F0941
+- acnl_jpn_v15 0x00623544: ACNL-F0940, ACNL-F0945
+- acnl_jpn_v15 0x006266F4: ACNL-F0943, ACNL-F0946
+- acnl_jpn_v15 0x00629028: ACNL-F0940, ACNL-F0943, ACNL-F0945
+- acnl_jpn_v15 0x00629DB4: ACNL-F0940, ACNL-F0944, ACNL-F0945
 - acnl_jpn_v15 0x0064C688: ACNL-F0092, ACNL-F0106, ACNL-F0647, ACNL-F0651, ACNL-F0652, ACNL-F0653, ACNL-F0654, ACNL-F0660, ACNL-F0661, ACNL-F0662
 - acnl_jpn_v15 0x0064C68C: ACNL-F0651, ACNL-F0652, ACNL-F0653, ACNL-F0654
 - acnl_jpn_v15 0x0064C828: ACNL-F0603, ACNL-F0872, ACNL-F0873
@@ -2245,6 +2273,7 @@
 - acnl_jpn_v15 0x0075C934: ACNL-F0882, ACNL-F0883
 - acnl_jpn_v15 0x0075CA08: ACNL-F0882, ACNL-F0883
 - acnl_jpn_v15 0x0075CAB4: ACNL-F0548, ACNL-F0552, ACNL-F0882, ACNL-F0883
+- acnl_jpn_v15 0x0075D7CC: ACNL-F0946, ACNL-F0947
 - acnl_jpn_v15 0x00767200: ACNL-F0834, ACNL-F0843
 - acnl_jpn_v15 0x00769FB4: ACNL-F0618, ACNL-F0845
 - acnl_jpn_v15 0x0076BE04: ACNL-F0810, ACNL-F0811
@@ -2452,10 +2481,10 @@
 - acnl/field: 80件
 - acnl/input: 17件
 - acnl/item: 48件
-- acnl/network: 32件
+- acnl/network: 38件
 - acnl/render: 175件
 - acnl/save: 11件
 - acnl/sound: 12件
 - acnl/system: 64件
 - acnl/text: 65件
-- acnl/ui: 79件
+- acnl/ui: 80件

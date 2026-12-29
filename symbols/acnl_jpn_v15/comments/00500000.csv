@@ -7,6 +7,7 @@ address,kind,text
 0x00509F44,repeatable,IDA-opus-5.5-F044 (MEDIUM static): lyt::TextArea / TextAreaEx vtable+8. Same decoration rules as lyt_TextAreaOneLine_UpdateText.
 0x0050C358,func,[ACNL-F0917] 通信のスレッドへの頼み 18（全体あて）
 0x0050C36C,func,[ACNL-F0917] 通信のスレッドへの頼み 19（個人あて）
+0x0050F798,func,[ACNL-F0942] 明示加入の処理種別4に対する結果確認。成功後に上位通信制御が段階7へ進む。
 0x0050FC8C,func,[ACNL-F0939] MEDIUM: 参加受付を開放し、村通知は通知引数非零時だけ送る。通常島の開放は同引数0。
 0x00510114,repeatable,"Vapecord plugin ADDRESSES: SEARCH_SESSIONS
 他地域: USA=0051173C  EUR=00510784  KOR=0050FA34
@@ -16,6 +17,7 @@ address,kind,text
 0x0051181C,repeatable,"Vapecord plugin ADDRESSES: SET_SESSION_INFO_LIST_BUFFER_SIZE
 他地域: USA=00512EB8  EUR=00511F00  KOR=005111B0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00511A84,func,[ACNL-F0942] 自動加入のSDK結果非負を確認する。上位段階7、ゲーム命令完了、同期許可やプロフィール交換完了とは別。
 0x00511C8C,func,[ACNL-F0917] TextMessage を受け、係の +88 を最後の引数 0 で呼ぶ
 0x00511E50,func,[ACNL-F0917] お知らせの種類 102 で文を送る
 0x00511EA0,func,[ACNL-F0917] TextMessage を 1 人へ送る（DeliverMessage）
@@ -47,9 +49,13 @@ address,kind,text
 0x00513DF8,func,[ACNL-F0935] MEDIUM: 村のフレンド通知キャッシュから受信一覧へコピー。通知送信者番号は個々の住人番号ではない。
 0x005141CC,func,[ACNL-F0935] MEDIUM: 公開中の親機情報の更新。文の有効性と開放状態に依存して村通知を送出。
 0x005148A4,func,[ACNL-F0919] ログイン。2 つ目がサーバーの番号（0x86201）
+0x00515694,func,[ACNL-F0945] 通信スナップショットに通番と通信キー一覧を出力。
+0x00515EB0,func,[ACNL-F0942] 通常の参加成功分岐は通信位相7を設定し命令成功を公開する。ゲーム側の開始済み印/同期許可/完了印とは別。
 0x00516328,repeatable,"Vapecord plugin ADDRESSES: JOIN_SESSION_BY_OWNER_CALL
 他地域: USA=005179C4  EUR=00516A0C  KOR=00515CBC
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00517014,func,[ACNL-F0945] 通信更新通番を増加し、最大4件の通信キーと付随値を列挙。
+0x00517DA8,func,[ACNL-F0942] 自動加入命令6の非同期成功を得ると制御側の状態を5に変更。
 0x0051A540,repeatable,"Vapecord plugin ADDRESSES: OFFSETHOOK
 他地域: USA=0051BBDC  EUR=0051AC24  KOR=00519ED4
 （プラグイン作者のラベル。検証済みの識別ではない）"

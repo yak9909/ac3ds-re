@@ -331,6 +331,7 @@ GPU の排他権取得。呼び出し元 sub_12A9C8 / sub_12AB10。"
 マスク付きの GPU レジスタ書き込み。呼び出し元 sub_12ABF4。"
 0x001322F0,func,"[ACNL-F0712] MEDIUM. Static export producer/consumer and original code.bin checked; no hardware. ABI and typed members: see record.
 "
+0x00132AB4,func,[ACNL-F0942] 命令種別一致、待ち状態0、結果1の場合のみ成功。要求発行自体は成功ではない。
 0x001333C4,line,IDA-gpt-6.1-sol-F010 / MEDIUM: heap+0x50 はsigned確保方向（1/-1）。TryAlloc 0x55D8E8がLDRSBしalignmentへ乗算。反転heapで負alignment固定は先頭になるため、末尾選択はdirectionに合わせた符号が必要。
 0x00133A5C,func,"IDA-gpt-6.1-sol-F002: MEDIUM追補: Layout+16実装へ0x137B04→vslot+32(実装,0)を呼ぶ。Chip Out/Releaseはこれを呼ぶが、LayoutMgr intrusive nodeをUnlinkAllする関数ではない。
 IDA-gpt-6.1-sol-F008 / T022 fix5 / 2026-10-08。根拠 work/codex/out/t022_catalog_fix5/ida_evidence.json・native_checks.json。実機未検証。
@@ -379,6 +380,7 @@ GxQueue_Dispatch の case 4。★**テクスチャデータの転送。**
 confidence MEDIUM-HIGH。"
 0x001363A0,line,"IDA-opus-5.5-F022 MEDIUM(静的): ファイルパス {0,0,0} = base の RomFS。"
 0x001363A0,repeatable,"IDA-opus-5.5-F022 MEDIUM(静的): ファイルパス {0,0,0} = base の RomFS。"
+0x001364A0,func,[ACNL-F0942] 0x68バイトを通信側+0x68から公開+0xD0へコピー。命令完了公開待ち2を0にする。
 0x00136D88,line,"★GX_RequestDmaImpl — type 0 (F-100)。
 `MOV R12, #0` → `STRB R12, [SP,#0]` を直接確認（0x136DC8 / 0x136DD0）。
 ラッパ GX_RequestDma(0x13594C) はスタック引数に 1 を置いてここへ。"
@@ -601,8 +603,10 @@ a4=1(壊れる) なら効果音 0x1000639、0 なら 0x100063A。
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x001844B4,func,IDA-gpt-6-sol-F004: 6-byte Net packet 0x81 / BBS post receive. Pretendo Nimbus caps payloadSize at 0x1AC here. See work/evidence/network/pretendo_rce_comparison_20261004.md.
 0x001844DC,line,IDA-gpt-6-sol-F004: copies caller-controlled payloadSize into 0x1AC-byte stack post; no local upper-bound check before Mem_CopyBytes3.
-0x001845AC,func,[ACNL-F0933] 下位5ビットが種別、上位3ビットが対象枠。ローカル同期段階を1にする。
-0x001854E4,func,[ACNL-F0933] 先頭バイトが非零なら同期種別5、零なら0。送信枠を保留マスクに登録。
+0x001845AC,func,"[ACNL-F0946] packet20で既存側の同期種別/対象枠と段階1を設定。新規種別5参加本人は通常配布の対象外。
+[ACNL-F0933] 下位5ビットが種別、上位3ビットが対象枠。ローカル同期段階を1にする。"
+0x001854E4,func,"[ACNL-F0946] 転送7の受信で先頭側の対象枠の同期種別を保留。島フラグで種別5、村の種別0と区別。
+[ACNL-F0933] 先頭バイトが非零なら同期種別5、零なら0。送信枠を保留マスクに登録。"
 0x00185E68,repeatable,"Vapecord plugin ADDRESSES: ANTI_ANIM_1
 他地域: USA=00185EF8  EUR=00185F18
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -615,16 +619,20 @@ a4=1(壊れる) なら効果音 0x1000639、0 なら 0x100063A。
 0x00185EF8,repeatable,"Vapecord plugin ADDRESSES: ANTI_ANIM_4
 他地域: USA=00185F88  EUR=00185FA8
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00186214,func,[ACNL-F0947] packet28により同期種別0/5の対象枠を許可集合+0x1326Cへ加えて段階6へ。
+0x00186A64,func,[ACNL-F0947] 転送8の成功返信を受信し+0x1326Cに既存集合と自枠を追加。交換完了の+0x1326Eとは別。
 0x00186D24,line,"IDA-opus-5.5-F087: transfer subtype 11 (NetTransferHandlerTable[11]). Copies a whole 42,112-byte player profile into vc_PSOFFSET(sender), 50 bytes to sub_51C720 and sets NetPlayerSlot_SetSaveReadyFlag (session save flow). Only full-profile path besides subtype 6 that can update the copy's face (look record +2)."
 0x00186D24,repeatable,"IDA-opus-5.5-F087: transfer subtype 11 (NetTransferHandlerTable[11]). Copies a whole 42,112-byte player profile into vc_PSOFFSET(sender), 50 bytes to sub_51C720 and sets NetPlayerSlot_SetSaveReadyFlag (session save flow). Only full-profile path besides subtype 6 that can update the copy's face (look record +2)."
 0x00186E18,line,"IDA-opus-5.5-F087: transfer subtype 6 = join data (sender NetTransfer06_SendPlayerJoinData): profile 42,112 B + 1 B + 9,504 B + 50 B + room id. Host side also allocates and builds from the 0x2520 bytes. Not safe to resend mid-session (unverified)."
 0x00186E18,repeatable,"IDA-opus-5.5-F087: transfer subtype 6 = join data (sender NetTransfer06_SendPlayerJoinData): profile 42,112 B + 1 B + 9,504 B + 50 B + room id. Host side also allocates and builds from the 0x2520 bytes. Not safe to resend mid-session (unverified)."
+0x00186FD4,func,[ACNL-F0946] packet19の既存端末別の同期返信を先頭側のS+0xE[枠]へ格納。
 0x00187030,func,"IDA-gpt-6-sol-F002/F003: lower 2-byte transfer subtype 12 (0x0C), town chunk receive. Distinct from normal Net packet 0x0C and BBS packet 0x81; town upper bound not checked before copy.
 IDA-gpt-6-sol-F005: this handler performs ordinary memcpy into receiver process; it does not change code-page permissions or invalidate instruction cache. gohan wall-through PatchList targets .text instructions, so direct equivalence is not established."
 0x00187030,line,"IDA-gpt-6-sol-F007: measured TownBase 0x31F49A80 and XYZ 0x33099E50 yield town offset 0x11503D0, transfer streamOffset 0x11514BA for 12 XYZ bytes; copy-after bounds check absent. Every such OOB copy enters completion branch. No forged packet sent yet."
 0x00187030,repeatable,"IDA-gpt-6-sol-F007: measured TownBase 0x31F49A80 and XYZ 0x33099E50 yield town offset 0x11503D0, transfer streamOffset 0x11514BA for 12 XYZ bytes; copy-after bounds check absent. Every such OOB copy enters completion branch. No forged packet sent yet."
 0x00187200,line,"IDA-gpt-6-sol-F006: any out-of-town destination at own XYZ also passes townOffset+payloadSize >= 0x71880, so this completion path executes per forged packet; repeated sync is not a pure memcpy."
 0x00187B54,func,[ACNL-F0941] MEDIUM: 種別14受信。先頭枠のプロフィールを保存ID7へ対応付け、準備状態を更新する経路。
+0x00187E04,func,[ACNL-F0943] 転送1、先頭枠からの4×8B通信キー表を処理。変更枠があれば自枠確定を呼ぶ。数値プロフィールは含まない。
 0x00188340,line,"★g3d::FuncNode のレイヤー 0 コールバックの実例 (F-107)。
   cb(a1 = g_DrawContext, a2 = userdata)
   sub_4EFA00() → sub_4EDEEC()   前処理（sub_4EEDD8 冒頭でも呼ばれる）
