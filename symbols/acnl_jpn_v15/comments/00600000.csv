@@ -11,6 +11,8 @@ address,kind,text
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00606964,func,V2-F017 MEDIUM: SaveIo_DbgIsWholeIo89A60 と同じ形でサイズが 0x89B00(=563968)。戻り値は呼び出し元で使われない。どちらのファイルかは LOW
 0x006070CC,func,V2-F017 MEDIUM: byte_94B490(セーブアーカイブ準備済み、sub_1B8868が1) かつ dword_94B498(入出力中のオフセット)==0 かつ dword_94B49C(入出力中のサイズ)==sub_7573AC()=0x89A60 を返すだけ。両変数は sub_1B908C / sub_1B935C（sead::FileHandle で読み書き、終わると0）が設定。Save_GetTownBase / sub_2FB8CC / sub_2FB900 等27か所で sub_606964 と対で呼ばれるが、戻り値は使われない（Save_GetTownBase は直後に LDR R0 で上書き）。デバッグ用のアサートの残骸と推定。動作に影響なし
+0x0060AA6C,func,[ACNL-F0933] 表示番号から0x853950の表を引きSYS_2D_UIを表示。4は匿名の島到着文。
+0x0060B3F4,func,[ACNL-F0933] 通知4は島到着、5は帰還予告。表示条件、優先順位、状態による置換あり。
 0x0060BA04,line,anim
 0x00611618,func,V2-F019 MEDIUM: 部屋フラグ 8 のとき UnitCursor の資源（ScStage+0x420）と専用ヒープ（+0x418）を解放
 0x00611928,func,"[ACNL-F0692] UnitCursor load is conditional on Room_HasFlags(0x8,current). Heap allocator this+0x418 (heap pointer+0x41C), size0x5000, name UnitCursorRes; resource holder this+0x420 for Ftr/Chip/UnitCursor.bcres. ItemIndoor.bin has a different condition (0x8 OR 0x10000000 at 0x610A94); flag0x20000000 is used later for camping car info."
@@ -33,11 +35,14 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00617E74,func,[ACNL-F0930] 島の接続状態を進める。
 0x0061849C,line,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x0061849C,repeatable,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
+0x006189A0,func,[ACNL-F0933] 種別5は同期開始時に通知4を要求し、後の段階で参加データ交換を開始。表示可否は通知側が判定。
+0x00619C54,func,[ACNL-F0933] 通信枠が4未満なら同期領域+8+枠に種別を保存。
 0x0061ACB0,line,segmentCount
 0x0061BFF4,line,segmentCount
 0x0061CEA8,func,[ACNL-F0930] 島のマッチング開始。
 0x0061CEE0,func,[ACNL-F0930] 島のマッチング後の出発処理。
 0x0061DC68,line,segmentCount
+0x0061F3DC,func,[ACNL-F0933] 段階2で参加データを転送6、段階9で既存住人データを転送11で送る。
 0x0061F3DC,line,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061F3DC,repeatable,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061FA74,line,manager
@@ -47,6 +52,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x0061FC58,repeatable,"IDA-opus-5.5-F087: sends transfer subtype 6 (join data, broadcast 4) with Save_GetCurrentPlayer() profile 42,112 B, 1 B, NetGameMgr+30868 9,504 B, +78388 50 B, current room id."
 0x0061FE5C,func,IDA-gpt-6-sol-F002: sends successive town chunks with lower transfer subtype 12 and progress at context+4; normal sender limits town bytes to 0x71880.
 0x00620184,line,segmentCount
+0x006203E8,func,[ACNL-F0933] 対象枠本人は段階1、先頭枠は3、他の既存参加者は8から開始。
 0x00621374,repeatable,"Vapecord plugin ADDRESSES: UPDATE_ROOM_CONTROL
 他地域: USA=0062287C  EUR=006218B4  KOR=00620F1C
 （プラグイン作者のラベル。検証済みの識別ではない）"

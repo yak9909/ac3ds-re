@@ -153,7 +153,9 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x001703A8,364,FieldObj_PlayPlantEffect,"int __fastcall(void *item, int X, int Y, int destroyed)",,legacy-idb,,
 0x00183248,60,vc_DROP_INVALID_CHECK,,,legacy-idb,,
 0x001844B4,168,NetPkt81_BbsAddPost,"void __fastcall(unsigned int sourcePlayerIndex, const void *payload, unsigned int payloadSize)",,legacy-idb,,
+0x001845AC,40,NetPacket20_ReceiveTransition,,,analysis,ACNL-F0933,
 0x00184938,132,NetPkt82_BbsDeletePost,"int __fastcall(unsigned int sourcePlayerIndex, const unsigned int *postIndex, unsigned int payloadSize)",,legacy-idb,,
+0x001854E4,112,NetTransfer07_ReceiveJoinRequest,,,analysis,ACNL-F0933,
 0x00185E68,44,vc_ANTI_ANIM_1,,,legacy-idb,,
 0x00185E98,44,vc_ANTI_ANIM_2,,,legacy-idb,,0x00185E68
 0x00185EC8,44,vc_ANTI_ANIM_3,,,legacy-idb,,0x00185E68
