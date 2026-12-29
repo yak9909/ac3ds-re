@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 929 | 842 |
+| acnl | 930 | 843 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -20,7 +20,7 @@
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
-| acnl | network | 23 |
+| acnl | network | 24 |
 | acnl | render | 175 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
@@ -551,6 +551,7 @@
 - ACNL-F0929 村訪問リストの生成と駅モジュールのリンク
 - ACNL-F0930 オンライン島の通信状態と出発処理
 - ACNL-F0931 オンライン島の先頭プレイヤーは保存キャッシュ7に対応する
+- ACNL-F0932 本体フレンドへのログイン完了を待つ通信コマンド2
 
 ## 未レビュー（reviewed_by が空）
 
@@ -1483,6 +1484,7 @@
 - ACNL-F0929 村訪問リストの生成と駅モジュールのリンク
 - ACNL-F0930 オンライン島の通信状態と出発処理
 - ACNL-F0931 オンライン島の先頭プレイヤーは保存キャッシュ7に対応する
+- ACNL-F0932 本体フレンドへのログイン完了を待つ通信コマンド2
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1857,6 +1859,9 @@
 - acnl_jpn_v15 0x004F1664: ACNL-F0854, ACNL-F0860
 - acnl_jpn_v15 0x004F1CE4: ACNL-F0123, ACNL-F0149, ACNL-F0191, ACNL-F0197, ACNL-F0452, ACNL-F0500
 - acnl_jpn_v15 0x004F2334: ACNL-F0149, ACNL-F0500, ACNL-F0560
+- acnl_jpn_v15 0x0050E178: ACNL-F0919, ACNL-F0932
+- acnl_jpn_v15 0x00511680: ACNL-F0919, ACNL-F0932
+- acnl_jpn_v15 0x005148A4: ACNL-F0919, ACNL-F0932
 - acnl_jpn_v15 0x0051BA60: ACNL-F0906, ACNL-F0908
 - acnl_jpn_v15 0x0051EE50: ACNL-F0151, ACNL-F0559
 - acnl_jpn_v15 0x0051FF8C: ACNL-F0151, ACNL-F0901
@@ -2420,7 +2425,7 @@
 - acnl/field: 80件
 - acnl/input: 17件
 - acnl/item: 48件
-- acnl/network: 23件
+- acnl/network: 24件
 - acnl/render: 175件
 - acnl/save: 11件
 - acnl/sound: 12件
