@@ -32,6 +32,8 @@ F-372: no caller-side Result branch after SaveVram 47E490 or capture-transfer 47
 0x00489554,line,"F-359: existing game library-applet path: Prepare via sub_47FBE0, Start via sub_47F3F0, receive/wait via sub_12B110. Hard-coded appId 0x406 (error applet), parameter size 0xF80, handle [0x0096EAD4]. NOT a SWKBD entry; replacing ID alone is not valid. Candidate reference for independent SWKBD (0x401) launch study."
 0x00489554,repeatable,"F-359: existing game library-applet path: Prepare via sub_47FBE0, Start via sub_47F3F0, receive/wait via sub_12B110. Hard-coded appId 0x406 (error applet), parameter size 0xF80, handle [0x0096EAD4]. NOT a SWKBD entry; replacing ID alone is not valid. Candidate reference for independent SWKBD (0x401) launch study."
 0x00489570,line,timeoutNs
+0x00489E90,func,[ACNL-F0932] イベントのハンドルを検証し、本体のフレンドログインを要求する。
+0x0048A484,func,[ACNL-F0932] FRD_Login の IPC 0x30002 を送信。完了イベントは呼び出し元で待つ。
 0x0048D26C,func,"V2-F024 MEDIUM: メッシュ 1 つ分の GPU コマンドを積む。末尾の `Mem_CopyBytes(g_GpuCmdPtr, mesh+0x68, mesh+0x6C)` が要点で、**深度・ブレンド・アルファテストなどの描画状態はコード側には無く、bcres の MTOB に焼かれた PICA コマンド列をそのまま転送している**。よって描画状態は romfs 側を読めば静的に確定できる（tools/models3d/dump_material_state.py）。UnitCursor の m_UnitCursor は 0x0100 blend_mode=1 / **0x0101=0x01160000＝RGB は src*SRC_ALPHA + dst*ONE の加算合成** / 0x0104 アルファテスト無効 / 0x0105・0x0106 ステンシル無効 / **0x0107=0x41＝深度テスト有効・LESS**（byte mask=1 なので深度書き込みビットは書き換えず直前の状態を引き継ぐ）
 IDA-opus-5.5-F084: gohan PlayerClone はフェードの間だけこれを写した関数で描き、行列（sub_4957C4）と形（gfx_DrawShapePrimitives）の間に フレームバッファの読み書き（0x111/0x110/0x112..0x115、色の読み = 15）と定数アルファの合成（0x100..0x103）を積む。"
 0x0048D598,line,IDA-opus-5.5-F059: ctx[2]+28 (最後に行列を送った体) が同じなら SendModelMatrices を省く。同じ体を行列を変えて何度も描くには毎回 0 にする（gohan InstancedDraw）
