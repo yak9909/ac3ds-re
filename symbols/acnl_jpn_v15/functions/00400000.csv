@@ -15,6 +15,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x0047CCAC,188,Mtx44_RotateForScreen,,,legacy-idb,,
 0x0047D28C,48,AngleU16_Cos,float __usercall@<S0>(unsigned int angle@<R0>),,legacy-idb,,
 0x0047D2C4,48,AngleU16_Sin,float __usercall@<S0>(unsigned int angle@<R0>),,legacy-idb,,
+0x0047E120,420,,,,analysis,ACNL-F0951,
 0x0047E52C,40,GSPGPU_SaveVramSysArea_Ipc,,,legacy-idb,,
 0x0047EB80,292,GameAPT_TransferCaptureToApplet,,,legacy-idb,,
 0x0047F3F0,356,GameAPT_StartLibraryApplet,"int __fastcall(unsigned int appId, const void *param, unsigned int size, unsigned int sharedHandle)",,legacy-idb,,

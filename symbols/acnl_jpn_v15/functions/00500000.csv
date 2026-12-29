@@ -30,6 +30,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00515EB0,2884,,,,analysis,ACNL-F0942,
 0x00517014,708,,,,analysis,ACNL-F0945,
 0x00517DA8,144,,,,analysis,ACNL-F0942,
+0x00519A00,148,,,,analysis,ACNL-F0951,
 0x0051BBEC,24,vc_NPC_FUNC1,,,legacy-idb,,
 0x0051C720,104,,,,legacy-idb,,
 0x0051EC58,180,UiScreen_OpenChild,,,legacy-idb,,

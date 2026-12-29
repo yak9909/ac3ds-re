@@ -514,6 +514,8 @@ IDA-gpt-6-F008 / GPT-6 (2026-10-12, MEDIUM): T011 owned pocket UI enables native
 0x002BAF48,repeatable,IDA-opus-5.5-F053: 待機(0x2B9F5C)のときだけ +1224 = 取消の行、ChangeState(Select In 0x2B9F9C)。前に行の文字と幅（ChoiceStandardItem_SetRows）、基準（持ち物欄 sub_23FB5C）を入れる。
 0x002BAFC0,line,[ACNL-F0810] MEDIUM: self を返す。型 ItemSelectWindow は先頭 0x5CC までの部分だけ（全体は 0xB10 = 2832 B、+0x5D0 から 0xE0 x 6 のボタン節は型に含めない）。+0x14 state_frame は Ctor と ItemSelectWindow_Update が 0 にし、状態が変わらない間 Update が 1 ずつ足す。 / IDA-opus-5.5-F053: ItemSelectWindow（持ち物の選択窓）ctor。大きさ 2832 B（+1488 からボタン節 224x6）。+12/+16 状態 calc、+624 Layout、+956+12i 行（文字箱/下線/決定音）、+1204 基準ペイン、+1212 結果、+1228 外タッチ取消、+1236 基準位置。唯一の使い手は script::ChoiceStandardItem（+220）。
 0x002BAFC0,repeatable,[ACNL-F0810] MEDIUM: self を返す。型 ItemSelectWindow は先頭 0x5CC までの部分だけ（全体は 0xB10 = 2832 B、+0x5D0 から 0xE0 x 6 のボタン節は型に含めない）。+0x14 state_frame は Ctor と ItemSelectWindow_Update が 0 にし、状態が変わらない間 Update が 1 ずつ足す。 / IDA-opus-5.5-F053: ItemSelectWindow（持ち物の選択窓）ctor。大きさ 2832 B（+1488 からボタン節 224x6）。+12/+16 状態 calc、+624 Layout、+956+12i 行（文字箱/下線/決定音）、+1204 基準ペイン、+1212 結果、+1228 外タッチ取消、+1236 基準位置。唯一の使い手は script::ChoiceStandardItem（+220）。
+0x002BE964,func,[ACNL-F0953] 既存保存行が有効なら内容比較し、一致または空きに書く局所用途。
+0x002BEABC,func,[ACNL-F0953] 既存有効保存行と内容比較、別12B比較後に補助の欠落を補完。通常枠数値の全一致保証ではない。
 0x002BFCD4,line,"IDA-opus-5.5-F047 (MEDIUM static): (inv=player+27600, &item, lockByte, registerCatalog). Adds to the first free slot via Inventory_AddToFirstEmpty; 0 = full or not pocketable. Pick-up path: vc_WRITEITEM -> here with register=1. gohan PocketItem calls (inv,&item,0,0)."
 0x002BFCD4,repeatable,"IDA-opus-5.5-F047 (MEDIUM static): (inv=player+27600, &item, lockByte, registerCatalog). Adds to the first free slot via Inventory_AddToFirstEmpty; 0 = full or not pocketable. Pick-up path: vc_WRITEITEM -> here with register=1. gohan PocketItem calls (inv,&item,0,0)."
 0x002BFE8C,func,"IDA-gpt-6-F008: Confirms checked inventory writer32248C owns normalization before save slot write; subsequent statistic/update paths and fifth stack argument meaning are not fully audited. Retain name and existing type, next compare26FF50 tail-call/SP and other callers before full prototype/name. T011 owned raw writer intentionally avoids normalization, as PocketItem/F048."
@@ -682,6 +684,7 @@ R0 = dst / R1 = src / R2 = size。先頭で CMP R2,#3 / ANDS R12,R0,#3 と
 LDM/STM 0x20 バイト＋PLD の定石形。"
 0x002FBB8C,repeatable,"Mem_Copy(dst, src, bytes) — ワード単位 memcpy。
 LDM/STM 0x20 バイト＋PLD の定石形。"
+0x002FBDB0,func,[ACNL-F0953] 保存プロフィールの住人・村番号の両非0条件。名前、最新性、通信属性との全一致は検査しない。
 0x002FC878,line,"4バイト(u16x2)アイテムのコピー。dst=a1, src=a2"
 0x002FC878,repeatable,"Vapecord plugin ADDRESSES: COPYPASTEFUNC
 他地域: USA=002FC978  EUR=002FC8B8  KOR=002FC8E0
@@ -776,7 +779,8 @@ IDA-gpt-6-F002 MEDIUM: actual fifth argument is float bits at caller SP+0 (FLDS 
 0x002FEAAC,repeatable,"Vapecord plugin ADDRESSES: GET_ITEM_NAME
 他地域: USA=002FEA78  EUR=002FEA0C  KOR=002FE9E4
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x002FEB60,func,"[ACNL-F0941] MEDIUM: 通信枠から対応する保存先を取得。島の先頭枠は種別14交換で保存ID7となる経路。
+0x002FEB60,func,"[ACNL-F0953] 保存IO/通信枠対応表で保存先を取得する。番号組や内容の妥当性の判定は別。
+[ACNL-F0941] MEDIUM: 通信枠から対応する保存先を取得。島の先頭枠は種別14交換で保存ID7となる経路。
 [ACNL-F0934] 島通信中の解決先で住人番号は+0x55A6、村番号は+0x55BC。どちらも16ビット。セッション番号とは別。"
 0x002FEB60,repeatable,"[ACNL-F0746] MEDIUM; online slot 0..3, or >=4 for local player. Local branch returns [0xAA914C]; other slots resolve a save ID. Returns NULL during save IO or invalid mapping. Not a resident-array index.
 Previous label: vc_PSOFFSET (unverified plugin label).
@@ -786,6 +790,7 @@ Vapecord plugin ADDRESSES: PSOFFSET
 0x002FEB98,repeatable,"Vapecord plugin ADDRESSES: PLAYERDATACONDITION
 他地域: USA=002FEB64  EUR=002FEBEC  KOR=002FEAD0
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x002FEBF8,func,[ACNL-F0953] 保存プロフィール内容比較。番号対に加え名前・属性を検査する。
 0x002FEE38,line,"Field_GetItemAtXY(mapmgr, x, y, 0) -> そのマスのアイテム(4バイト)へのポインタ。
 mapmgr は Field_GetMapManager() で取得する"
 0x002FEE38,repeatable,"Vapecord plugin ADDRESSES: WORLDITEMCOORDS
