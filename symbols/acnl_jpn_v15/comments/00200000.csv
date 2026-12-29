@@ -102,6 +102,7 @@ Catalog teardown releases catalog resources and sets byte_949D23=1, but does not
 0x0022C988,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). Clones five animation resources into node, assigns node+292 group, sets mode via vt+92 and enabled via vt+68, appends node. Owned trash uses its own group/node and native cleanup, leaving letters/items intact. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0022CA38,func,"IDA-gpt-6-F010 / GPT-6 (2026-10-13, MEDIUM: original JPN ARM + independent caller/RTTI/source/vendor/ARM1176 fixture; hardware unverified). RTTI-vtable DragIconGroup; main list0/registry node12/layout24/pane28, select anim32 and six40B anims76..315, flags316..319. Total320B confirmed by caller allocation and constructor. Evidence docs/topics/inventory_controls_design.md, work/evidence/gohan_inventory_controls."
 0x0022F2E8,func,[ACNL-F0929] 通信状態の判定結果を渡して0x77または0x78を要求。受付時だけ状態を進める。
+0x0022FE40,func,[ACNL-F0935] MEDIUM: 村の公開名簿を再生成。有効通信枠の住人記録を除外枠以外から順詰めする。
 0x0023390C,repeatable,"Vapecord plugin ADDRESSES: INVALIDGIVEITEMADDRESS
 他地域: USA=002339CC  EUR=002339EC  KOR=002338D8
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -775,7 +776,8 @@ IDA-gpt-6-F002 MEDIUM: actual fifth argument is float bits at caller SP+0 (FLDS 
 0x002FEAAC,repeatable,"Vapecord plugin ADDRESSES: GET_ITEM_NAME
 他地域: USA=002FEA78  EUR=002FEA0C  KOR=002FE9E4
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x002FEB60,func,[ACNL-F0934] 島通信中の解決先で住人番号は+0x55A6、村番号は+0x55BC。どちらも16ビット。セッション番号とは別。
+0x002FEB60,func,"[ACNL-F0941] MEDIUM: 通信枠から対応する保存先を取得。島の先頭枠は種別14交換で保存ID7となる経路。
+[ACNL-F0934] 島通信中の解決先で住人番号は+0x55A6、村番号は+0x55BC。どちらも16ビット。セッション番号とは別。"
 0x002FEB60,repeatable,"[ACNL-F0746] MEDIUM; online slot 0..3, or >=4 for local player. Local branch returns [0xAA914C]; other slots resolve a save ID. Returns NULL during save IO or invalid mapping. Not a resident-array index.
 Previous label: vc_PSOFFSET (unverified plugin label).
 Vapecord plugin ADDRESSES: PSOFFSET

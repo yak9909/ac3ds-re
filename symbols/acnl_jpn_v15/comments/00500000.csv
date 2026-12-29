@@ -7,9 +7,11 @@ address,kind,text
 0x00509F44,repeatable,IDA-opus-5.5-F044 (MEDIUM static): lyt::TextArea / TextAreaEx vtable+8. Same decoration rules as lyt_TextAreaOneLine_UpdateText.
 0x0050C358,func,[ACNL-F0917] 通信のスレッドへの頼み 18（全体あて）
 0x0050C36C,func,[ACNL-F0917] 通信のスレッドへの頼み 19（個人あて）
+0x0050FC8C,func,[ACNL-F0939] MEDIUM: 参加受付を開放し、村通知は通知引数非零時だけ送る。通常島の開放は同引数0。
 0x00510114,repeatable,"Vapecord plugin ADDRESSES: SEARCH_SESSIONS
 他地域: USA=0051173C  EUR=00510784  KOR=0050FA34
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005114A4,func,[ACNL-F0940] MEDIUM: SDKのName属性は接続用8バイト数値情報の符号化文字列。住人名そのものとは異なる。
 0x00511680,func,[ACNL-F0919] 0x51181C の 1 が、部屋の一覧に入る数
 0x0051181C,repeatable,"Vapecord plugin ADDRESSES: SET_SESSION_INFO_LIST_BUFFER_SIZE
 他地域: USA=00512EB8  EUR=00511F00  KOR=005111B0
@@ -17,13 +19,17 @@ address,kind,text
 0x00511C8C,func,[ACNL-F0917] TextMessage を受け、係の +88 を最後の引数 0 で呼ぶ
 0x00511E50,func,[ACNL-F0917] お知らせの種類 102 で文を送る
 0x00511EA0,func,[ACNL-F0917] TextMessage を 1 人へ送る（DeliverMessage）
-0x005122D4,func,[ACNL-F0920] 種類 3002、属性 2 = 1 を探し、無ければ作る
+0x005122D4,func,"[ACNL-F0937] MEDIUM: 純正島の自動募集。NexCreateSessionSettingで文字列・アプリデータは空のまま。
+[ACNL-F0920] 種類 3002、属性 2 = 1 を探し、無ければ作る"
 0x0051231C,repeatable,"Vapecord plugin ADDRESSES: CREATE_AUTO_MATCH_SESSION_ATTRIB_4
 他地域: USA=005139B8  EUR=00512A00  KOR=00511CB0
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x005129F4,func,[ACNL-F0919] 持ち主の番号で 1 件探して入る。無ければ 0x80000006
+0x005129F4,func,"[ACNL-F0938] MEDIUM: 純正フレンド部屋検索は行から部屋番号を選び参加へ。汎用文字列/バイト列の名簿表示経路とは確認されない。
+[ACNL-F0919] 持ち主の番号で 1 件探して入る。無ければ 0x80000006"
+0x00512E80,func,[ACNL-F0940] MEDIUM: 成立側の接続イベントでSDKピアの数値属性を受け、登録通知先へ渡す。検索行の処理ではない。
 0x00512F98,func,[ACNL-F0918] 種類を指定して、残っているお知らせを取る
-0x00513328,func,[ACNL-F0920] 種類 3002、属性 2 = 2 で作る
+0x00513328,func,"[ACNL-F0937] MEDIUM: 純正島の新規作成。作成設定は数値のみを変更し文字列/アプリデータは空。
+[ACNL-F0920] 種類 3002、属性 2 = 2 で作る"
 0x00513420,repeatable,"Vapecord plugin ADDRESSES: CREATE_ONLINE_ISLAND_SESSION_GAME_MODE
 他地域: USA=00514ABC  EUR=00513B04  KOR=00512DB4
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -32,11 +38,14 @@ address,kind,text
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x0051355C,func,[ACNL-F0918] 種類 / 1000 で分ける。104〜108 は何もしない
 0x00513890,func,"[ACNL-F0918] (係, 種類, 値 1, 値 2, 文)。文は 256 字まで"
-0x00513C28,func,[ACNL-F0920] 今の部屋の属性 2 を 1 に変える。募集中にする役と読めるが、属性の意味は推定
+0x00513C28,func,"[ACNL-F0939] MEDIUM: 純正島の数値属性2を更新。名簿バイト列の更新ではない。
+[ACNL-F0920] 今の部屋の属性 2 を 1 に変える。募集中にする役と読めるが、属性の意味は推定"
 0x00513C38,repeatable,"Vapecord plugin ADDRESSES: MODIFY_ONLINE_ISLAND_SESSION_ATTRIBUTE
 他地域: USA=005152D4  EUR=0051431C  KOR=005135C4
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00513CC4,func,[ACNL-F0920] 種類 3001 で作る
+0x00513DF8,func,[ACNL-F0935] MEDIUM: 村のフレンド通知キャッシュから受信一覧へコピー。通知送信者番号は個々の住人番号ではない。
+0x005141CC,func,[ACNL-F0935] MEDIUM: 公開中の親機情報の更新。文の有効性と開放状態に依存して村通知を送出。
 0x005148A4,func,[ACNL-F0919] ログイン。2 つ目がサーバーの番号（0x86201）
 0x00516328,repeatable,"Vapecord plugin ADDRESSES: JOIN_SESSION_BY_OWNER_CALL
 他地域: USA=005179C4  EUR=00516A0C  KOR=00515CBC
@@ -709,9 +718,11 @@ g_RealTimeNs を基準に g_TimeOffsetNs / g_SystemTimeNs を張り直す (F-60)
 0x0056C794,repeatable,"Vapecord plugin ADDRESSES: GAMEKEYBOARD_FUNC2
 他地域: USA=0056DE5C  EUR=0056CEA4  KOR=0056C4B4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0056C8A8,func,[ACNL-F0936] MEDIUM: 住人名と属性を表示用に設定する。駅CROの一覧/詳細から使用。
 0x0056CE48,func,"[ACNL-F0755] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Embedded UTF16 buffer at +0x18, capacity38, 100-byte object. 6EDEE0 independent array stride100."
 0x0056D274,line,"IDA-opus-5.5-F049 (MEDIUM static; matches Ghidra-gpt-sol-5.6-ITEM-T011): (phrase, &item, a3). Clears phrase (vt+28); normal ids -> STR_Item_name[(id&0x7FFF)-0x2000]; special kinds build names; if still empty assigns WordRes(""???"" 0x9303F8) via vt+20. gohan hooks this for hidden-item custom names."
 0x0056D274,repeatable,"IDA-opus-5.5-F049 (MEDIUM static; matches Ghidra-gpt-sol-5.6-ITEM-T011): (phrase, &item, a3). Clears phrase (vt+28); normal ids -> STR_Item_name[(id&0x7FFF)-0x2000]; special kinds build names; if still empty assigns WordRes(""???"" 0x9303F8) via vt+20. gohan hooks this for hidden-item custom names."
+0x0056D46C,func,[ACNL-F0936] MEDIUM: 村情報の先頭を受け、その+2の村名を表示用に設定する。駅CROの再配置から照合。
 0x0056D66C,func,IDA-gpt-6.1-sol-F002: MEDIUM追補: 初期matrix更新(vslot+208)→状態遷移→親/相対座標解決0x571148→親子登録0x56F1B4。上載せの場合、最初のmatrixは親解決前で、次の通常Update内+208で確定する。request flag1の初期状態は表0x83E6D4により0、通常状態2まで待つ。最終化成功後に共通createが+102 bit1を設定。
 0x0056D66C,line,"AcFtr create phase 3: binds materials, creates the g3d model instance, applies preview scale, and selects render layer 2 for catalog mode."
 0x0056D66C,repeatable,"AcFtr create phase 3: binds materials, creates the g3d model instance, applies preview scale, and selects render layer 2 for catalog mode."
@@ -1476,6 +1487,7 @@ Room_RequestChange(this=&dword_ABB948, nextRoom, fadeOutA, fadeOutB, fadeInA, fa
 0x005C3CD0,repeatable,"Vapecord plugin ADDRESSES: SETUPMENU
 他地域: USA=005C5398  EUR=005C43E0  KOR=005C39A4
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x005C40E4,func,[ACNL-F0941] MEDIUM: 通信枠→保存ID対応を更新しキャッシュへコピー。種別14の先頭枠受信から使用。
 0x005C4524,repeatable,"Vapecord plugin ADDRESSES: PRESS
 他地域: USA=005C5BEC  EUR=005C4C34  KOR=005C41F8
 （プラグイン作者のラベル。検証済みの識別ではない）"

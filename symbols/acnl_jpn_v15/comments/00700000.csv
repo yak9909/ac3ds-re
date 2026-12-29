@@ -109,6 +109,7 @@ address,kind,text
 0x00724890,func,IDA-gpt-6.1-sol-F005 / MEDIUM: 現在外観属性+0x5..+0xCと予定+0xE..+0x15を比較する。日替り0x10BA08の現在/予定コピーと独立一致。外観種別+0x4/+0xDはこの比較の対象外。
 0x0072721C,line,IDA-opus-5.5-F058: TEV 段 24 B → 6 語。[0]RGB合成 [1..3]演算子 [4..6]入力 [7]倍率 [9]α合成 [10..12] [13..15] [16] [18..20]定数RGB [21]定数α [22]u16 レジスタ。ヘッダ 0x804F0000|レジスタ
 0x0072721C,repeatable,IDA-opus-5.5-F058: TEV 段 24 B → 6 語。[0]RGB合成 [1..3]演算子 [4..6]入力 [7]倍率 [9]α合成 [10..12] [13..15] [16] [18..20]定数RGB [21]定数α [22]u16 レジスタ。ヘッダ 0x804F0000|レジスタ
+0x0072DA4C,func,[ACNL-F0937] MEDIUM: 作成設定から長さ付きバイト列を出力。長さ0ならコピーなし。
 0x007364FC,line,"V2-F011: query-only original ARM code executed with Unicorn ARM11MPCore and strict code/read/write bounds; independent allocation ledger agrees for fg_treeA_4 in 23 Seasons x masks 0/0x10 (46 cases). mask0=932 bytes; mask0x10=1664; max alignment32. These are builder estimates, excluding allocator size+alignment overhead, heap metadata, assets and GPU buffers. Not a hardware allocation/rendering test."
 0x0073AA30,repeatable,"Vapecord plugin ADDRESSES: TPOSE
 他地域: USA=0073C290  EUR=0073B298  KOR=0073A5D8
@@ -380,6 +381,7 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075D804,line,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
 0x0075D804,repeatable,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
 0x0075D83C,func,[ACNL-F0930] 島のマッチング結果を返す。
+0x0075DA08,func,[ACNL-F0936] MEDIUM: MatchingList の188バイト行から4バイトヘッダを越えた46バイト住人記録を取得。駅一覧/詳細で使用。
 0x0075DF48,line,IDA-gpt-6-sol-F007: compute peer frame write pointer from scratch base and cursor for peer 0..3; returns 0 on invalid peer. Used by lower-transfer sender before copying header and segments.
 0x0075DF48,repeatable,IDA-gpt-6-sol-F007: compute peer frame write pointer from scratch base and cursor for peer 0..3; returns 0 on invalid peer. Used by lower-transfer sender before copying header and segments.
 0x0075DF68,line,IDA-gpt-6-sol-F009: reads manager+156+peer outstanding-frame counter under manager+78464 lock. CanQueueForPeer rejects payload when nonzero. Previous F008 name IsPeerFrameBusy was imprecise; user measured persistent value 1 while idle.

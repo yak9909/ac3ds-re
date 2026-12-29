@@ -624,6 +624,7 @@ IDA-gpt-6-sol-F005: this handler performs ordinary memcpy into receiver process;
 0x00187030,line,"IDA-gpt-6-sol-F007: measured TownBase 0x31F49A80 and XYZ 0x33099E50 yield town offset 0x11503D0, transfer streamOffset 0x11514BA for 12 XYZ bytes; copy-after bounds check absent. Every such OOB copy enters completion branch. No forged packet sent yet."
 0x00187030,repeatable,"IDA-gpt-6-sol-F007: measured TownBase 0x31F49A80 and XYZ 0x33099E50 yield town offset 0x11503D0, transfer streamOffset 0x11514BA for 12 XYZ bytes; copy-after bounds check absent. Every such OOB copy enters completion branch. No forged packet sent yet."
 0x00187200,line,"IDA-gpt-6-sol-F006: any out-of-town destination at own XYZ also passes townOffset+payloadSize >= 0x71880, so this completion path executes per forged packet; repeated sync is not a pure memcpy."
+0x00187B54,func,[ACNL-F0941] MEDIUM: 種別14受信。先頭枠のプロフィールを保存ID7へ対応付け、準備状態を更新する経路。
 0x00188340,line,"★g3d::FuncNode のレイヤー 0 コールバックの実例 (F-107)。
   cb(a1 = g_DrawContext, a2 = userdata)
   sub_4EFA00() → sub_4EDEEC()   前処理（sub_4EEDD8 冒頭でも呼ばれる）

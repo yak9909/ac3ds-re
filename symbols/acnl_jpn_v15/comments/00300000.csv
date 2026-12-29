@@ -238,3 +238,7 @@ V2-F025 訂正（HIGH）: FileRes 部分は **holder+28**（a1+7 語）。した
 他地域: USA=003DAA7C  EUR=003D9AC4  KOR=003D961C
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x003DEBD8,func,"IDA-gpt-6-F001 / gpt-6 / 2026-10-11, MEDIUM static: count numeric characters in NUL-terminated UTF-16; NULL returns -1. Counts ASCII/fullwidth digits, superscript/subscript, Roman/circled forms, and selected single number codepoints. Character ranges and count loop checked in ARM assembly; sole wrappers at 0x747408 and 0x747454 consume count for text validation. Name is an analysis name, not RTTI."
+0x003E59AC,func,[ACNL-F0938] MEDIUM: 最大256 UTF16単位の独立文字列欄を設定。表示名としての意味は未確定。
+0x003E5A40,func,[ACNL-F0938] MEDIUM: 別の最大512バイトの不透明な汎用列を設定。名簿型とは未確認。
+0x003FB1A8,func,[ACNL-F0938] MEDIUM: オンライン検索結果の1行ごとに人数・定員・受付などの数値、独立した文字列とバイト列を格納。各住人の名簿欄とは確認されない。
+0x003FC8D4,func,[ACNL-F0937] MEDIUM: 作成条件の数値属性、文字列、長さ付きバイト列をそれぞれ募集構造へ変換。純正島の初期条件は文字列・バイト列とも空。
