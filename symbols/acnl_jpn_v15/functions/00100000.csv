@@ -98,6 +98,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00131588,40,GSPGPU_RestoreVramSysArea_Ipc,,,legacy-idb,,
 0x001315B0,92,GSPGPU_WriteHWRegsWithMask,,,legacy-idb,,
 0x001322F0,172,,NwLytDrawInfo *__fastcall(NwLytDrawInfo *draw_info),MEDIUM,analysis,ACNL-F0712,
+0x00132AB4,192,,,,analysis,ACNL-F0942,
 0x00133564,168,sead_ExpHeap_Ctor,,,legacy-idb,,
 0x00133A5C,8,ssys_ma_lyt_Layout_UnbindAllAnimations,void __fastcall(SsysMaLayoutNode *layout),MEDIUM,legacy-idb,ACNL-F0766,
 0x00133A64,12,ssys_ma_lyt_LayoutMgr_GetInstance,SsysMaLayoutMgr *(),MEDIUM,analysis,ACNL-F0712,
@@ -107,6 +108,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00135980,32,GX_SetMemoryFill,,,legacy-idb,,
 0x001359A0,32,GX_SetTextureCopy,,,legacy-idb,,0x00135980
 0x001363A0,160,nnfs_MountBaseRomfs,,,legacy-idb,,
+0x001364A0,108,,,,analysis,ACNL-F0942,
 0x00136D88,124,GX_RequestDmaImpl,,,legacy-idb,,
 0x00136E68,108,GX_SetMemoryFillImpl,,,legacy-idb,,
 0x00136F0C,204,GX_SetCommandList,,,legacy-idb,,
@@ -160,10 +162,14 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00185E98,44,vc_ANTI_ANIM_2,,,legacy-idb,,0x00185E68
 0x00185EC8,44,vc_ANTI_ANIM_3,,,legacy-idb,,0x00185E68
 0x00185EF8,44,vc_ANTI_ANIM_4,,,legacy-idb,,0x00185E68
+0x00186214,72,NetPacket28_ReceiveTransitionCommit,,,analysis,ACNL-F0947,
+0x00186A64,212,NetTransfer08_ReceiveTransitionReply,,,analysis,ACNL-F0947,
 0x00186D24,160,NetTransfer11_ReceivePlayerProfile,,,legacy-idb,,
 0x00186E18,424,NetTransfer06_ReceivePlayerJoinData,,,legacy-idb,,
+0x00186FD4,28,NetPacket19_ReceiveTransitionReply,,,analysis,ACNL-F0946,
 0x00187030,528,NetTransfer12_ReceiveTownChunk,"unsigned int __fastcall(unsigned int sourcePlayerIndex, const ACNL_TownTransferFragmentHeader *chunk, unsigned int chunkSize)",,legacy-idb,,
 0x00187B54,496,NetTransfer14_ReceiveIslandHostData,,,analysis,ACNL-F0941,
+0x00187E04,240,NetTransfer01_ReceiveSlotMap,,,analysis,ACNL-F0943,
 0x00188340,136,,,,legacy-idb,,
 0x0018D0D0,4,j_AcFtr_Dtor,,,legacy-idb,,
 0x001902D0,676,BsLightMgr_FillLightSets,,,legacy-idb,,

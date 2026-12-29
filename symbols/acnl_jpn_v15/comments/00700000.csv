@@ -307,6 +307,8 @@ IDA-gpt-6.1-sol-F002: MEDIUM追補: 室別capacityのnull slot数を返す。通
 0x00744BFC,func,"IDA-gpt-6.1-sol-F001 / MEDIUM: R0=Footprint*、R1=セル索引。表[kind]の4方向ポインタ[(rot&3)] + 8*i、戻りはsigned int32(dx,dz)*。範囲外は0x85F8D4の(0,0)。0x6921F0..0x692210と原本表で照合。"
 0x007461D0,line,"IDA-opus-5.5-F045: lyt::Object FindPane(obj, name) = (*(obj+72))->vt+44(name, recursive 1). obj+72 = root pane."
 0x007461D0,repeatable,"IDA-opus-5.5-F045: lyt::Object FindPane(obj, name) = (*(obj+72))->vt+44(name, recursive 1). obj+72 = root pane."
+0x007462B8,func,[ACNL-F0945] 公開通信スナップショットの更新通番取得。人数ではない。
+0x007462E8,func,[ACNL-F0945] 公開通信スナップショットの4枠キー一致を検査。
 0x00746A38,line,IDA-gpt-6-sol-F008: reads connection object byte +40 under lock at +12.
 0x00746A38,repeatable,IDA-gpt-6-sol-F008: reads connection object byte +40 under lock at +12.
 0x00747430,func,"IDA-gpt-6-F001 / gpt-6, MEDIUM static: obtains text from provider vtable +0xC, counts numeric characters with Utf16_CountNumericCharacters, and returns count > argument limit. NULL provider returns false. Caller BsSkb 0x57D9EC passes limit 3 or 5 according to screen state. Provider class identity unresolved; preserve original function name."
@@ -378,6 +380,7 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075D7B0,repeatable,"Vapecord plugin ADDRESSES: PLAYSELECTOR
 他地域: USA=0075F010  EUR=0075E018  KOR=0075D358
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0075D7CC,func,[ACNL-F0947] 通常成立判定は交換完了集合+0x1326Eのbitと除外枠を読む。数値採用や同期許可集合とは別。
 0x0075D804,line,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
 0x0075D804,repeatable,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
 0x0075D83C,func,[ACNL-F0930] 島のマッチング結果を返す。
@@ -395,6 +398,7 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075E724,repeatable,"IDA-gpt-6-sol-F009 correction: reject special peer-session state only when a1[2]==0xFFFFFFFD (-3) AND a1[3]==0xFFFFFFFF (-1), per ARM AND/EOR test. Prior F008 comment incorrectly said a1[2]==2. Otherwise check connection object +40 active flag if present."
 0x0075EC04,line,"IDA-gpt-6-sol-F008: resolves 24-byte peer session entry in manager+176, calls NetPeerSession_IsUsable under manager+78464 lock; false if peer>=4."
 0x0075EC04,repeatable,"IDA-gpt-6-sol-F008: resolves 24-byte peer session entry in manager+176, calls NetPeerSession_IsUsable under manager+78464 lock; false if peer>=4."
+0x0075ECD0,func,[ACNL-F0943] 通常4枠の通信キー各8Bを送信表に格納。
 0x00761AAC,repeatable,"Vapecord plugin ADDRESSES: ACTOR_GET_FACING_POSITION
 他地域: USA=0076330C  EUR=00762314  KOR=00761654
 （プラグイン作者のラベル。検証済みの識別ではない）"
