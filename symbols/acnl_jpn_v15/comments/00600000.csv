@@ -11,12 +11,20 @@ address,kind,text
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00606964,func,V2-F017 MEDIUM: SaveIo_DbgIsWholeIo89A60 と同じ形でサイズが 0x89B00(=563968)。戻り値は呼び出し元で使われない。どちらのファイルかは LOW
 0x006070CC,func,V2-F017 MEDIUM: byte_94B490(セーブアーカイブ準備済み、sub_1B8868が1) かつ dword_94B498(入出力中のオフセット)==0 かつ dword_94B49C(入出力中のサイズ)==sub_7573AC()=0x89A60 を返すだけ。両変数は sub_1B908C / sub_1B935C（sead::FileHandle で読み書き、終わると0）が設定。Save_GetTownBase / sub_2FB8CC / sub_2FB900 等27か所で sub_606964 と対で呼ばれるが、戻り値は使われない（Save_GetTownBase は直後に LDR R0 で上書き）。デバッグ用のアサートの残骸と推定。動作に影響なし
+0x00608054,func,[ACNL-F0957] 共有通信セーブのデモ終了待ちで先頭側対象枠の返信を確認。純正島全場面への一般化不可。
 0x00608E9C,func,[ACNL-F0935] MEDIUM: 純正処理表の村にいる人のリスト更新。有効通信枠の住人記録から再生成する。
-0x0060A65C,func,[ACNL-F0948] 表示開始後の独立したアニメーション更新。
-0x0060AA6C,func,"[ACNL-F0948] 待機番号を表示番号に転記し文を取得。同期成功リプライと独立。
+0x0060A504,func,[ACNL-F0954] telopのin/out/pos資源と文字paneを解決、out終端を初期評価。
+0x0060A65C,func,"[ACNL-F0954] 通常in未完時はstepし評価。局所alphaの最初の非0評価はrate1時の時刻1（27）。画面提示とは別。
+[ACNL-F0948] 表示開始後の独立したアニメーション更新。"
+0x0060A6AC,func,[ACNL-F0954] 新規表示のin開始は時刻0評価。原本telop_inのalphaキー0→255、時刻0は文字も透明。
+0x0060AA6C,func,"[ACNL-F0954] 待機番号を表示番号に採用し文字を準備する。描画完了を意味しない。
+[ACNL-F0948] 待機番号を表示番号に転記し文を取得。同期成功リプライと独立。
 [ACNL-F0933] 表示番号から0x853950の表を引きSYS_2D_UIを表示。4は匿名の島到着文。"
 0x0060ADB0,func,[ACNL-F0948] 表示継続条件と保留番号の再判定。
 0x0060AE20,func,[ACNL-F0948] 待機中の番号と表示条件を別更新で確認して表示開始処理へ。
+0x0060AF50,func,[ACNL-F0955] BsTelopの別描画slot。layout+0x280を上画面の管理へ登録。画面出力とは別。
+0x0060AF70,func,[ACNL-F0955] テロップ構築と表示中通知の復帰経路。復帰は入場終端を評価するため通常の時刻0開始と異なる。
+0x0060B228,func,[ACNL-F0955] BsTelop現在状態の更新と位置アニメの別評価。描画登録は別slot。
 0x0060B3F4,func,"[ACNL-F0948] 要求4呼出しは実表示ではない。表示条件と優先度を判定して保留番号を更新。
 [ACNL-F0933] 通知4は島到着、5は帰還予告。表示条件、優先順位、状態による置換あり。"
 0x0060BA04,line,anim
@@ -25,6 +33,7 @@ address,kind,text
 0x00616510,func,[ACNL-F0726] MEDIUM。MemoryMgr vslot+0xC。第5引数pointerをR1へ移し、種別0x10000は+0x14のExpHeap vslot+0x1C、0x20000/0x30000は+0x18/+0x1CのVRAM heap vslot+0xCへ尾呼出し。alloc 0x6165A8・原本vtable 0x904FA4と照合。実機残量は未測定。
 0x006165A8,func,"[ACNL-F0726] MEDIUM。kind→alignmentは0x100:4、0x103:64、0x102/104/105:16、0x101および範囲外:128。疑似Cのdefaultでkindが残る形は誤り。SPからsizeを読む5引数。対のfreeは0x616510。正規VRAM確保経路の存在と手紙中の空きは別。
 IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[5] ExpHeap vtable+0x18へR0=heap/R1=stack上a5のsize/R2=整列でtail call。0x20000/0x30000はa1[6]/[7]のVRAM。0x105整列種別は16 Bに変換。command/icon移設先の根拠。 根拠 work/codex/out/t022_catalog_fix8/report.md。実機適用は親。"
+0x006166F0,func,[ACNL-F0949] 対象枠ごとに+0x13276/78/72/74の4マスク条件をロック内確認。数値復号・保存プロフィール検査とは別。
 0x00616818,repeatable,"Vapecord plugin ADDRESSES: SENDDATA1
 他地域: USA=00617D20  EUR=00616D58  KOR=006163C0
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -40,10 +49,12 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00616FD8,repeatable,"IDA-gpt-6-sol-F009: per-peer lower frame composer checks CanQueueForPeer again before copying. Header bits[1:0] carry pending ACK count from manager+112+peer, cleared after composing. Generic sender returns 1 after attempted queue regardless of this callee's final result."
 0x00617560,func,"[ACNL-F0942] 通常非先頭加入の成功後はゲーム管理+0x132ACのみ設定。先頭作成時の成立・自枠初期化と区別。
 [ACNL-F0931] 先頭の通信枠0を保存ID 7に対応させる分岐。オンライン島の途中参加側でも対応表の先頭は7。"
+0x00617734,func,[ACNL-F0956] ゲーム側の別の枠清掃は保存準備印、参加許可・交換完了を含む集合と通常枠を掃除する。
 0x00617B48,func,[ACNL-F0943] 非先頭の有効な自枠を決定し+0x132AEを設定。通常参加の転送1受信から呼ぶ。
 0x00617E74,func,"[ACNL-F0943] 新規島準備で通常/保留通信キー枠を初期化。旧接続の継承や再配置と別。
 [ACNL-F0930] 島の接続状態を進める。"
 0x00617FEC,func,[ACNL-F0942] 明示村参加の命令5成功後にゲーム管理+0x132ACを設定。
+0x0061849C,func,[ACNL-F0949] 通常送信の4マスクは交換段階1の個別判定と同じ。接続・送信待ち条件も別に確認する。
 0x0061849C,line,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x0061849C,repeatable,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x006189A0,func,"[ACNL-F0946] 通常新規島ではAC/AEから転送7。成立印維持の対象既存側の段階1末尾の通知4要求→後続段階4成功応答→先頭集約→参加側の種別8成功受信。実表示成功は待たない。
@@ -51,18 +62,23 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00619AA0,func,[ACNL-F0946] 対象への同期返答。自枠/通常成立枠/未成立枠でローカル・packet27・転送8を分ける。切断時は送信なしで真を返す枝があり実受領の保証ではない。
 0x00619C54,func,[ACNL-F0933] 通信枠が4未満なら同期領域+8+枠に種別を保存。
 0x00619D9C,func,[ACNL-F0940] MEDIUM: 接続通知の数値情報と通信側番号を保留中の相手情報へ格納する。
+0x00619E80,func,[ACNL-F0950] 参加側状態0x1Eは全対象準備印を待つ。次の画面側判定・交換完了とは別。
 0x0061ACB0,line,segmentCount
 0x0061BFF4,line,segmentCount
 0x0061CEA8,func,[ACNL-F0930] 島のマッチング開始。
-0x0061CEE0,func,[ACNL-F0930] 島のマッチング後の出発処理。
+0x0061CEE0,func,"[ACNL-F0957] 島移行の特定条件で交換完了要求と別応答待ちへ進む。プロフィール内容一致ではない。
+[ACNL-F0930] 島のマッチング後の出発処理。"
 0x0061DC68,line,segmentCount
+0x0061EC70,func,[ACNL-F0952] 3欄補助値一覧の整理で通常4枠の先頭値と両半語非0・先頭一致を確認する局所判定。
 0x0061EDB0,func,[ACNL-F0935] MEDIUM: 通知文を解析し村訪問表示行を構成。セッション番号と最大4枠の名簿は別。
-0x0061F3DC,func,"[ACNL-F0947] 通常交換終端は本人の転送10キュー成功後に+0x1326E/132ADを更新。既存側は完了連絡に応じて対象ビットを更新。
+0x0061F3DC,func,"[ACNL-F0949] 通常参加側段階1は許可集合の非自己各枠の通信条件を一巡確認後に2へ。共有の不可分全件スナップショットや値妥当性ではない。
+[ACNL-F0947] 通常交換終端は本人の転送10キュー成功後に+0x1326E/132ADを更新。既存側は完了連絡に応じて対象ビットを更新。
 [ACNL-F0941] MEDIUM: 到着同期後の交換を進行。先頭枠は段階10で種別14のプロフィールを送る経路。
 [ACNL-F0933] 段階2で参加データを転送6、段階9で既存住人データを転送11で送る。"
 0x0061F3DC,line,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061F3DC,repeatable,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061FA74,line,manager
+0x0061FC48,func,[ACNL-F0950] 対象枠の保存準備バイトを更新するだけ。保存プロフィールの検証はしない。
 0x0061FC48,line,IDA-gpt-6-sol-F006: set one of four per-player save-ready bytes at manager subobject +9+slot; called after player/town save receive. Bounds checks slot<4.
 0x0061FC48,repeatable,IDA-gpt-6-sol-F006: set one of four per-player save-ready bytes at manager subobject +9+slot; called after player/town save receive. Bounds checks slot<4.
 0x0061FC58,line,"IDA-opus-5.5-F087: sends transfer subtype 6 (join data, broadcast 4) with Save_GetCurrentPlayer() profile 42,112 B, 1 B, NetGameMgr+30868 9,504 B, +78388 50 B, current room id."
@@ -74,6 +90,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00621374,repeatable,"Vapecord plugin ADDRESSES: UPDATE_ROOM_CONTROL
 他地域: USA=0062287C  EUR=006218B4  KOR=00620F1C
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x00622428,func,[ACNL-F0957] 先頭側の許可集合非0枠の完了応答集約を呼ぶ。
 0x0062278C,line,manager
 0x0062325C,line,"IDA-gpt-6-sol-F009: adjusts manager+156+peer byte under manager+78464 lock by signed arg3. +1 at 0x62710C after outgoing frame >2B; negative low-two header bits at 0x62A0B4 on incoming frame. This is an outstanding/unacknowledged frame counter, not merely a scratch-buffer busy boolean."
 0x0062325C,repeatable,"IDA-gpt-6-sol-F009: adjusts manager+156+peer byte under manager+78464 lock by signed arg3. +1 at 0x62710C after outgoing frame >2B; negative low-two header bits at 0x62A0B4 on incoming frame. This is an outstanding/unacknowledged frame counter, not merely a scratch-buffer busy boolean."
@@ -82,6 +99,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x00623300,line,IDA-gpt-6-sol-F007: per-peer frame scratch structure at manager+120; clear its cursor dword at +20+4*peer before composing a new frame. Called by NetTransfer_QueueSegmentsForPeer.
 0x00623300,repeatable,IDA-gpt-6-sol-F007: per-peer frame scratch structure at manager+120; clear its cursor dword at +20+4*peer before composing a new frame. Called by NetTransfer_QueueSegmentsForPeer.
 0x00623504,func,[ACNL-F0940] MEDIUM: 現在の住人から接続用8バイト数値情報を構成。住人番号と村番号を含み、表示名ではない。
+0x00623544,func,[ACNL-F0951] 8B容量で復号を呼び結果を返す。呼出側で成否の検査有無を区別。
 0x006239AC,line,segmentCount
 0x00623F80,line,"★Net_SendPacket(packetType, dest, buf, size) (F-55)
   Net_PacketBegin(mgr); if (buf && size) Net_PacketWrite(mgr, buf, size); Net_PacketSend(mgr, type, dest);
@@ -105,7 +123,9 @@ REFERENCES/TEXTS/drop_method.txt の
 0x00624E40,repeatable,"Vapecord plugin ADDRESSES: ROOM_PRIORITY_SET_PACKET
 他地域: USA=00626348  EUR=00625380  KOR=006249E8
 （プラグイン作者のラベル。検証済みの識別ではない）"
-0x0062628C,func,[ACNL-F0943] 通常枠初期化後に8B通信キーのみ転記。数値採用とは別。
+0x00626164,func,[ACNL-F0950] 参加交換の非自己許可枠の保存準備チェックのラッパ。
+0x0062628C,func,"[ACNL-F0952] キーだけの通常枠初期化。数値初期値のまま有効キーが存在し得る。
+[ACNL-F0943] 通常枠初期化後に8B通信キーのみ転記。数値採用とは別。"
 0x006263FC,line,"IDA-gpt-6-sol-F009: processes each incoming peer batch. After consuming its queued data and normal 6-byte packets, sets pending ACK count at manager+112+peer to 1 (0x6266BC). Full packet/queue ownership beyond this use is still being characterized."
 0x006263FC,repeatable,"IDA-gpt-6-sol-F009: processes each incoming peer batch. After consuming its queued data and normal 6-byte packets, sets pending ACK count at manager+112+peer to 1 (0x6266BC). Full packet/queue ownership beyond this use is still being characterized."
 0x006266BC,line,"IDA-gpt-6-sol-F009: after processing an incoming peer batch, record one pending acknowledgement for this peer. This value becomes outgoing lower-transfer header low bits."
@@ -126,12 +146,15 @@ REFERENCES/TEXTS/drop_method.txt の
 0x00627B1C,func,[ACNL-F0935] MEDIUM: 村通知文を46バイト×4の記録へ解析。先頭のみ両番号を復元、後続は0xFFFF。
 0x006280CC,func,[ACNL-F0935] MEDIUM: 村公開通知の名簿を生成。先頭枠の村・住人番号と属性、最大4組の名称。更新は内部入口0x6280DCも使う。後続枠の実番号・通信枠は伝えない。
 0x00628D78,func,[ACNL-F0940] MEDIUM: 接続用数値属性を固定長の通信文字列へ変換して設定。名前の表示欄ではない。
-0x00629028,func,"[ACNL-F0945] M+0x132AC等、保留通番<=公開通番、公開キー一致を確認。通常枠へ相手ごとに採用し+0x13272を設定。ゲストは先頭枠初期化以外で通常枠のキー割当を待つ。
+0x00628EE0,func,[ACNL-F0956] 相手離脱通知は登録関連マスクと通常枠/保留枠を掃除するが、この関数内では+0x1326C/6Eを消さない。
+0x00629028,func,"[ACNL-F0951] 保留の通番・キー照合後に採用bit更新。復号成否や数値8Bの全要素の検査ではない。
+[ACNL-F0945] M+0x132AC等、保留通番<=公開通番、公開キー一致を確認。通常枠へ相手ごとに採用し+0x13272を設定。ゲストは先頭枠初期化以外で通常枠のキー割当を待つ。
 [ACNL-F0940] MEDIUM: 接続イベントから保留中の相手情報を通常枠へ登録する段階。"
 0x006296D4,func,[ACNL-F0940] MEDIUM: 接続判定は通信・遷移状態を確認。SDKから渡る文字列の名前/番号は判定に使わない。
 0x0062975C,func,[ACNL-F0943] 4枠キーの変更に伴い旧マスクを整理しキーのみ登録。全員の数値復号やプロフィール交換完了を待たない。
 0x00629CF4,func,[ACNL-F0943] 新規通信開始に伴う通常枠および保留枠の初期化。
-0x00629DB4,func,"[ACNL-F0945] 新規・空き保留枠に復号8Bと通信キー、イベント通番を保存。復号結果コードは検査しない。通常枠採用ではない。
+0x00629DB4,func,"[ACNL-F0951] 初期化した8Bを復号後、その結果長を検査せず保留記録へ格納。キーと数値妥当性は独立。
+[ACNL-F0945] 新規・空き保留枠に復号8Bと通信キー、イベント通番を保存。復号結果コードは検査しない。通常枠採用ではない。
 [ACNL-F0940] MEDIUM: 純正ピア接続通知。固定情報を数値へ復元し保留枠を設定する。住人名は後続プロフィール交換。"
 0x00629DB4,repeatable,"Vapecord plugin ADDRESSES: USER_JOINS
 他地域: USA=0062B2BC  EUR=0062A2F4  KOR=0062995C

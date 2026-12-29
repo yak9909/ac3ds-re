@@ -311,6 +311,8 @@ IDA-gpt-6.1-sol-F002: MEDIUM追補: 室別capacityのnull slot数を返す。通
 0x007462E8,func,[ACNL-F0945] 公開通信スナップショットの4枠キー一致を検査。
 0x00746A38,line,IDA-gpt-6-sol-F008: reads connection object byte +40 under lock at +12.
 0x00746A38,repeatable,IDA-gpt-6-sol-F008: reads connection object byte +40 under lock at +12.
+0x00746A60,func,[ACNL-F0953] 12B比較は746AB8と逆の戻りで1が一致。保存側の補助値比較に使う。
+0x00746AB8,func,[ACNL-F0952] 12B比較は両先頭非0なら先頭のみ、そうでなければ後続8B非0かつ一致。戻り1は不一致。
 0x00747430,func,"IDA-gpt-6-F001 / gpt-6, MEDIUM static: obtains text from provider vtable +0xC, counts numeric characters with Utf16_CountNumericCharacters, and returns count > argument limit. NULL provider returns false. Caller BsSkb 0x57D9EC passes limit 3 or 5 according to screen state. Provider class identity unresolved; preserve original function name."
 0x00747528,func,"[ACNL-F0752] MEDIUM; static original instructions and independent producer/consumer/vtable evidence. Returns embedded SafeString object (char pointer at +4), not char*. slots 0/1/2/4; all other values select slot3."
 0x0074798C,func,IDA-gpt-6.1-sol-F003 / MEDIUM（静的2経路）: 有効家具族（+0x11が1以上0x56未満）かつ(+0x19>>4)が4または5を壁配置家具として判定。TryPutが壁の側/向き/適格セルの分岐に利用。ROM147/148/49は全件class5、通常6/7は0、47は3。+0x1Bの意味から判断しない。
@@ -372,6 +374,7 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075CAB4,repeatable,"IDA-gpt-6-astra-F001: r0=curve coefficients, r1=out xyz, r2=in game xyz. radius=in.y+coeff[0]; angle=u16(trunc(float32(float32(coeff[1]*in.z)*182.04444885253906))). out=(in.x,cos16(angle)*radius,sin16(angle)*radius); r0 returns angle. ARM11 assembly + captured lookup + independent Python matched all float32 values. Not an ordinary affine translation."
 0x0075CDC4,line,"IDA-opus-5.5-F026: 区画ブロックのマス (x&15, y&15) の属性コード = block + 0x1C + 160*y + 10*x の +8 バイト。+0/+2/+4/+6 は 4 隅の u16（下位 5 ビット x8 = 高さ、sub_6A8C80）、+9 bit6 = 平ら。"
 0x0075CDC4,repeatable,"IDA-opus-5.5-F026: 区画ブロックのマス (x&15, y&15) の属性コード = block + 0x1C + 160*y + 10*x の +8 バイト。+0/+2/+4/+6 は 4 隅の u16（下位 5 ビット x8 = 高さ、sub_6A8C80）、+9 bit6 = 平ら。"
+0x0075D53C,func,[ACNL-F0957] 先頭枠の許可集合非0枠の応答バイトを全件検査。参加側保存準備バイトとは別。
 0x0075D798,repeatable,"Vapecord plugin ADDRESSES: GETPLAYER2
 他地域: USA=0075EFF8  EUR=0075E000  KOR=0075D340
 （プラグイン作者のラベル。検証済みの識別ではない）"
@@ -385,6 +388,8 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075D804,repeatable,[ACNL-F0812] returns byte NetGameMgr+0x132AD (set 1 in sub_617CF8 net init). Meaning not fixed; named by behavior. MEDIUM static.
 0x0075D83C,func,[ACNL-F0930] 島のマッチング結果を返す。
 0x0075DA08,func,[ACNL-F0936] MEDIUM: MatchingList の188バイト行から4バイトヘッダを越えた46バイト住人記録を取得。駅一覧/詳細で使用。
+0x0075DA38,func,[ACNL-F0950] 有効な自枠を前提に許可集合の非自己各枠の準備印E+9+slotの非0を確認。保存値そのものの確認ではない。
+0x0075DC5C,func,[ACNL-F0952] 通常枠の半語対検索と別12B比較の候補一致を区別。全員分の情報確定ではない。
 0x0075DF48,line,IDA-gpt-6-sol-F007: compute peer frame write pointer from scratch base and cursor for peer 0..3; returns 0 on invalid peer. Used by lower-transfer sender before copying header and segments.
 0x0075DF48,repeatable,IDA-gpt-6-sol-F007: compute peer frame write pointer from scratch base and cursor for peer 0..3; returns 0 on invalid peer. Used by lower-transfer sender before copying header and segments.
 0x0075DF68,line,IDA-gpt-6-sol-F009: reads manager+156+peer outstanding-frame counter under manager+78464 lock. CanQueueForPeer rejects payload when nonzero. Previous F008 name IsPeerFrameBusy was imprecise; user measured persistent value 1 while idle.
@@ -392,12 +397,15 @@ IDA-gpt-6.1-sol-F012 / MEDIUM追補。壁も層0/親なし・Finalize bit1後な
 0x0075DFEC,repeatable,"Vapecord plugin ADDRESSES: EXISTSFUNCTION
 他地域: USA=0075F84C  EUR=0075E854  KOR=0075DB94
 （プラグイン作者のラベル。検証済みの識別ではない）"
+0x0075E134,func,[ACNL-F0952] 両半語非0を要する最大32欄の半語対完全一致検索。
 0x0075E1B4,line,"IDA-gpt-6-sol-F009: returns peer pending ACK count at manager+112+peer (a1=manager+88, member +24+peer), 0 for invalid peer; consumed in outgoing lower-transfer header bits[1:0]."
 0x0075E1B4,repeatable,"IDA-gpt-6-sol-F009: returns peer pending ACK count at manager+112+peer (a1=manager+88, member +24+peer), 0 for invalid peer; consumed in outgoing lower-transfer header bits[1:0]."
 0x0075E724,line,"IDA-gpt-6-sol-F009 correction: reject special peer-session state only when a1[2]==0xFFFFFFFD (-3) AND a1[3]==0xFFFFFFFF (-1), per ARM AND/EOR test. Prior F008 comment incorrectly said a1[2]==2. Otherwise check connection object +40 active flag if present."
 0x0075E724,repeatable,"IDA-gpt-6-sol-F009 correction: reject special peer-session state only when a1[2]==0xFFFFFFFD (-3) AND a1[3]==0xFFFFFFFF (-1), per ARM AND/EOR test. Prior F008 comment incorrectly said a1[2]==2. Otherwise check connection object +40 active flag if present."
+0x0075E9B4,func,[ACNL-F0952] 通常枠先頭4Bと通信キー対応補助表の8Bを組み立てる。取得不可部分は0。
 0x0075EC04,line,"IDA-gpt-6-sol-F008: resolves 24-byte peer session entry in manager+176, calls NetPeerSession_IsUsable under manager+78464 lock; false if peer>=4."
 0x0075EC04,repeatable,"IDA-gpt-6-sol-F008: resolves 24-byte peer session entry in manager+176, calls NetPeerSession_IsUsable under manager+78464 lock; false if peer>=4."
+0x0075EC90,func,[ACNL-F0952] 通常枠の範囲と通信キー無効のみを検査し、8B数値先頭参照を返す。妥当性判定は別。
 0x0075ECD0,func,[ACNL-F0943] 通常4枠の通信キー各8Bを送信表に格納。
 0x00761AAC,repeatable,"Vapecord plugin ADDRESSES: ACTOR_GET_FACING_POSITION
 他地域: USA=0076330C  EUR=00762314  KOR=00761654

@@ -621,6 +621,7 @@ a4=1(壊れる) なら効果音 0x1000639、0 なら 0x100063A。
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00186214,func,[ACNL-F0947] packet28により同期種別0/5の対象枠を許可集合+0x1326Cへ加えて段階6へ。
 0x00186A64,func,[ACNL-F0947] 転送8の成功返信を受信し+0x1326Cに既存集合と自枠を追加。交換完了の+0x1326Eとは別。
+0x00186D24,func,[ACNL-F0950] 種別11受信は保存ポインタNULLで本体コピーをしない分岐でも後段で準備印を立てる。準備印はプロフィール妥当性の保証ではない。
 0x00186D24,line,"IDA-opus-5.5-F087: transfer subtype 11 (NetTransferHandlerTable[11]). Copies a whole 42,112-byte player profile into vc_PSOFFSET(sender), 50 bytes to sub_51C720 and sets NetPlayerSlot_SetSaveReadyFlag (session save flow). Only full-profile path besides subtype 6 that can update the copy's face (look record +2)."
 0x00186D24,repeatable,"IDA-opus-5.5-F087: transfer subtype 11 (NetTransferHandlerTable[11]). Copies a whole 42,112-byte player profile into vc_PSOFFSET(sender), 50 bytes to sub_51C720 and sets NetPlayerSlot_SetSaveReadyFlag (session save flow). Only full-profile path besides subtype 6 that can update the copy's face (look record +2)."
 0x00186E18,line,"IDA-opus-5.5-F087: transfer subtype 6 = join data (sender NetTransfer06_SendPlayerJoinData): profile 42,112 B + 1 B + 9,504 B + 50 B + room id. Host side also allocates and builds from the 0x2520 bytes. Not safe to resend mid-session (unverified)."
@@ -631,7 +632,8 @@ IDA-gpt-6-sol-F005: this handler performs ordinary memcpy into receiver process;
 0x00187030,line,"IDA-gpt-6-sol-F007: measured TownBase 0x31F49A80 and XYZ 0x33099E50 yield town offset 0x11503D0, transfer streamOffset 0x11514BA for 12 XYZ bytes; copy-after bounds check absent. Every such OOB copy enters completion branch. No forged packet sent yet."
 0x00187030,repeatable,"IDA-gpt-6-sol-F007: measured TownBase 0x31F49A80 and XYZ 0x33099E50 yield town offset 0x11503D0, transfer streamOffset 0x11514BA for 12 XYZ bytes; copy-after bounds check absent. Every such OOB copy enters completion branch. No forged packet sent yet."
 0x00187200,line,"IDA-gpt-6-sol-F006: any out-of-town destination at own XYZ also passes townOffset+payloadSize >= 0x71880, so this completion path executes per forged packet; repeated sync is not a pure memcpy."
-0x00187B54,func,[ACNL-F0941] MEDIUM: 種別14受信。先頭枠のプロフィールを保存ID7へ対応付け、準備状態を更新する経路。
+0x00187B54,func,"[ACNL-F0950] 種別14は先頭保存領域の処理と別の準備印更新を行う。準備印のみでは保存値の妥当性を検証しない。
+[ACNL-F0941] MEDIUM: 種別14受信。先頭枠のプロフィールを保存ID7へ対応付け、準備状態を更新する経路。"
 0x00187E04,func,[ACNL-F0943] 転送1、先頭枠からの4×8B通信キー表を処理。変更枠があれば自枠確定を呼ぶ。数値プロフィールは含まない。
 0x00188340,line,"★g3d::FuncNode のレイヤー 0 コールバックの実例 (F-107)。
   cb(a1 = g_DrawContext, a2 = userdata)
