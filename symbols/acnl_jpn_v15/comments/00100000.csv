@@ -601,6 +601,8 @@ a4=1(壊れる) なら効果音 0x1000639、0 なら 0x100063A。
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x001844B4,func,IDA-gpt-6-sol-F004: 6-byte Net packet 0x81 / BBS post receive. Pretendo Nimbus caps payloadSize at 0x1AC here. See work/evidence/network/pretendo_rce_comparison_20261004.md.
 0x001844DC,line,IDA-gpt-6-sol-F004: copies caller-controlled payloadSize into 0x1AC-byte stack post; no local upper-bound check before Mem_CopyBytes3.
+0x001845AC,func,[ACNL-F0933] 下位5ビットが種別、上位3ビットが対象枠。ローカル同期段階を1にする。
+0x001854E4,func,[ACNL-F0933] 先頭バイトが非零なら同期種別5、零なら0。送信枠を保留マスクに登録。
 0x00185E68,repeatable,"Vapecord plugin ADDRESSES: ANTI_ANIM_1
 他地域: USA=00185EF8  EUR=00185F18
 （プラグイン作者のラベル。検証済みの識別ではない）"
