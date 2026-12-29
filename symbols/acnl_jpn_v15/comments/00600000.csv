@@ -11,6 +11,7 @@ address,kind,text
 （プラグイン作者のラベル。検証済みの識別ではない）"
 0x00606964,func,V2-F017 MEDIUM: SaveIo_DbgIsWholeIo89A60 と同じ形でサイズが 0x89B00(=563968)。戻り値は呼び出し元で使われない。どちらのファイルかは LOW
 0x006070CC,func,V2-F017 MEDIUM: byte_94B490(セーブアーカイブ準備済み、sub_1B8868が1) かつ dword_94B498(入出力中のオフセット)==0 かつ dword_94B49C(入出力中のサイズ)==sub_7573AC()=0x89A60 を返すだけ。両変数は sub_1B908C / sub_1B935C（sead::FileHandle で読み書き、終わると0）が設定。Save_GetTownBase / sub_2FB8CC / sub_2FB900 等27か所で sub_606964 と対で呼ばれるが、戻り値は使われない（Save_GetTownBase は直後に LDR R0 で上書き）。デバッグ用のアサートの残骸と推定。動作に影響なし
+0x00608E9C,func,[ACNL-F0935] MEDIUM: 純正処理表の村にいる人のリスト更新。有効通信枠の住人記録から再生成する。
 0x0060AA6C,func,[ACNL-F0933] 表示番号から0x853950の表を引きSYS_2D_UIを表示。4は匿名の島到着文。
 0x0060B3F4,func,[ACNL-F0933] 通知4は島到着、5は帰還予告。表示条件、優先順位、状態による置換あり。
 0x0060BA04,line,anim
@@ -37,12 +38,15 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x0061849C,repeatable,"IDA-gpt-6-sol-F009: enforcePeerMasks gates four masks, but both modes require usable session and, for payload, outstanding-frame count manager+156+peer == 0. Persistent count 1 blocks both normal and bypass modes. F008's scratch-busy wording is superseded."
 0x006189A0,func,[ACNL-F0933] 種別5は同期開始時に通知4を要求し、後の段階で参加データ交換を開始。表示可否は通知側が判定。
 0x00619C54,func,[ACNL-F0933] 通信枠が4未満なら同期領域+8+枠に種別を保存。
+0x00619D9C,func,[ACNL-F0940] MEDIUM: 接続通知の数値情報と通信側番号を保留中の相手情報へ格納する。
 0x0061ACB0,line,segmentCount
 0x0061BFF4,line,segmentCount
 0x0061CEA8,func,[ACNL-F0930] 島のマッチング開始。
 0x0061CEE0,func,[ACNL-F0930] 島のマッチング後の出発処理。
 0x0061DC68,line,segmentCount
-0x0061F3DC,func,[ACNL-F0933] 段階2で参加データを転送6、段階9で既存住人データを転送11で送る。
+0x0061EDB0,func,[ACNL-F0935] MEDIUM: 通知文を解析し村訪問表示行を構成。セッション番号と最大4枠の名簿は別。
+0x0061F3DC,func,"[ACNL-F0941] MEDIUM: 到着同期後の交換を進行。先頭枠は段階10で種別14のプロフィールを送る経路。
+[ACNL-F0933] 段階2で参加データを転送6、段階9で既存住人データを転送11で送る。"
 0x0061F3DC,line,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061F3DC,repeatable,"IDA-opus-5.5-F089: join transfer state machine (a1 = ACNL_TownTransferState). 2: subtype 6 join data (broadcast). 3: subtype 13 to peers + 9 to [mgr+485]. 6: subtype 12 town chunks (host). 7: subtype 15. 9: subtype 11 = own profile 42,112 B + mgr+78388 50 B to peer [mgr+485] (sub_6BBE30 before, sub_6BC270 after). 0xA: sub_620174 (subtype 14, includes the profile)."
 0x0061FA74,line,manager
@@ -51,6 +55,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x0061FC58,line,"IDA-opus-5.5-F087: sends transfer subtype 6 (join data, broadcast 4) with Save_GetCurrentPlayer() profile 42,112 B, 1 B, NetGameMgr+30868 9,504 B, +78388 50 B, current room id."
 0x0061FC58,repeatable,"IDA-opus-5.5-F087: sends transfer subtype 6 (join data, broadcast 4) with Save_GetCurrentPlayer() profile 42,112 B, 1 B, NetGameMgr+30868 9,504 B, +78388 50 B, current room id."
 0x0061FE5C,func,IDA-gpt-6-sol-F002: sends successive town chunks with lower transfer subtype 12 and progress at context+4; normal sender limits town bytes to 0x71880.
+0x00620174,func,[ACNL-F0941] MEDIUM: 島先頭側の種別14交換。先頭側プロフィールを含む。
 0x00620184,line,segmentCount
 0x006203E8,func,[ACNL-F0933] 対象枠本人は段階1、先頭枠は3、他の既存参加者は8から開始。
 0x00621374,repeatable,"Vapecord plugin ADDRESSES: UPDATE_ROOM_CONTROL
@@ -63,6 +68,7 @@ IDA-gpt-6.1-sol-F011 / T022 fix8 / 2026-10-09。MEDIUM。memoryType0x10000はa1[
 0x006232CC,repeatable,"IDA-gpt-6-sol-F008: adds frame length to per-peer scratch cursor if <=0xD002, returns success flag."
 0x00623300,line,IDA-gpt-6-sol-F007: per-peer frame scratch structure at manager+120; clear its cursor dword at +20+4*peer before composing a new frame. Called by NetTransfer_QueueSegmentsForPeer.
 0x00623300,repeatable,IDA-gpt-6-sol-F007: per-peer frame scratch structure at manager+120; clear its cursor dword at +20+4*peer before composing a new frame. Called by NetTransfer_QueueSegmentsForPeer.
+0x00623504,func,[ACNL-F0940] MEDIUM: 現在の住人から接続用8バイト数値情報を構成。住人番号と村番号を含み、表示名ではない。
 0x006239AC,line,segmentCount
 0x00623F80,line,"★Net_SendPacket(packetType, dest, buf, size) (F-55)
   Net_PacketBegin(mgr); if (buf && size) Net_PacketWrite(mgr, buf, size); Net_PacketSend(mgr, type, dest);
@@ -103,6 +109,12 @@ REFERENCES/TEXTS/drop_method.txt の
 0x006276C4,repeatable,IDA-gpt-6-sol-F008: sets per-peer transfer counter to zero; normal frame composition calls this when arg7=0.
 0x006276F4,line,IDA-gpt-6-sol-F007: indexes NetTransferHandlerTable for subtype <0x1B and invokes handler; subtype 12 leads to NetTransfer12_ReceiveTownChunk.
 0x006276F4,repeatable,IDA-gpt-6-sol-F007: indexes NetTransferHandlerTable for subtype <0x1B and invokes handler; subtype 12 leads to NetTransfer12_ReceiveTownChunk.
+0x00627B1C,func,[ACNL-F0935] MEDIUM: 村通知文を46バイト×4の記録へ解析。先頭のみ両番号を復元、後続は0xFFFF。
+0x006280CC,func,[ACNL-F0935] MEDIUM: 村公開通知の名簿を生成。先頭枠の村・住人番号と属性、最大4組の名称。更新は内部入口0x6280DCも使う。後続枠の実番号・通信枠は伝えない。
+0x00628D78,func,[ACNL-F0940] MEDIUM: 接続用数値属性を固定長の通信文字列へ変換して設定。名前の表示欄ではない。
+0x00629028,func,[ACNL-F0940] MEDIUM: 接続イベントから保留中の相手情報を通常枠へ登録する段階。
+0x006296D4,func,[ACNL-F0940] MEDIUM: 接続判定は通信・遷移状態を確認。SDKから渡る文字列の名前/番号は判定に使わない。
+0x00629DB4,func,[ACNL-F0940] MEDIUM: 純正ピア接続通知。固定情報を数値へ復元し保留枠を設定する。住人名は後続プロフィール交換。
 0x00629DB4,repeatable,"Vapecord plugin ADDRESSES: USER_JOINS
 他地域: USA=0062B2BC  EUR=0062A2F4  KOR=0062995C
 （プラグイン作者のラベル。検証済みの識別ではない）"

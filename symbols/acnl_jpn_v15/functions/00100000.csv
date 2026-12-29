@@ -163,6 +163,7 @@ address,size,name,prototype,confidence,source,refs,clone_of
 0x00186D24,160,NetTransfer11_ReceivePlayerProfile,,,legacy-idb,,
 0x00186E18,424,NetTransfer06_ReceivePlayerJoinData,,,legacy-idb,,
 0x00187030,528,NetTransfer12_ReceiveTownChunk,"unsigned int __fastcall(unsigned int sourcePlayerIndex, const ACNL_TownTransferFragmentHeader *chunk, unsigned int chunkSize)",,legacy-idb,,
+0x00187B54,496,NetTransfer14_ReceiveIslandHostData,,,analysis,ACNL-F0941,
 0x00188340,136,,,,legacy-idb,,
 0x0018D0D0,4,j_AcFtr_Dtor,,,legacy-idb,,
 0x001902D0,676,BsLightMgr_FillLightSets,,,legacy-idb,,

@@ -1,6 +1,9 @@
 address,size,name,prototype,confidence,source,refs,clone_of
+0x00402B08,192,nn_pia_inet_NexCreateSessionSetting_Init,,,analysis,ACNL-F0937,
 0x0040A038,32,vc_SET_MAX_PARTICIPANTS,,,legacy-idb,,
 0x0040A8F0,216,vc_NEX_SESSION_SEARCH_CRITERIA_CONSTRUCTOR,,,legacy-idb,,
+0x00410288,68,,,,analysis,ACNL-F0939,
+0x004105E0,128,,,,analysis,ACNL-F0939,
 0x0044A0FC,272,,,,analysis,ACNL-F0919,
 0x0047CCAC,188,Mtx44_RotateForScreen,,,legacy-idb,,
 0x0047D28C,48,AngleU16_Cos,float __usercall@<S0>(unsigned int angle@<R0>),,legacy-idb,,
