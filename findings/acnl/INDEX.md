@@ -104,7 +104,7 @@
 | ACNL-F0098 | F-60: Vapecord の時間設定チートと、ゲーム自身の時計確定経路 | HIGH | ? | active |  |  |
 | ACNL-F0099 | F-61: `REFERENCES/CHEATS/drop.cpp` の「host drop」の正体 | HIGH | ? | active |  | 訂正あり |
 | ACNL-F0100 | F-62: チート「ドロップ16x16」（`REFERENCES/CHEATS/drop.txt`） | HIGH | ? | active |  |  |
-| ACNL-F0101 | F-63: `REFERENCES/CHEATS/drop.txt` の「host drop」— `drop.cpp` にない 6 行 | HIGH | ? | active |  |  |
+| ACNL-F0101 | F-63: `REFERENCES/CHEATS/drop.txt` の「host drop」— `drop.cpp` にない 6 行 | HIGH | ? | active |  | 訂正あり |
 | ACNL-F0102 | F-64: FOXXY の `pseudoType0x21` と、FOXXY 用 USA→JPN 変換 | HIGH | ? | active |  |  |
 | ACNL-F0103 | F-65: 通常ドロップの入口と、種別を変える AR コード | HIGH | ? | active |  |  |
 | ACNL-F0104 | F-66: オンライン髪型変更は虫取り網アクションから美容室状態 `0xB9` への迂回 | MEDIUM | ? | active |  |  |
@@ -962,3 +962,4 @@
 | ACNL-F0958 | 村データの受信は、位置・長さのほか、短い先頭片・送信者・自分がホストか・島かも検査しない | MEDIUM | S | active |  |  |
 | ACNL-F0959 | 通常パケット0x6Dは、送信者を確かめずに任意のマイデザインを写す・入れ替える・初期化する | MEDIUM | S | active |  |  |
 | ACNL-F0960 | 転送種別14・6・11の受信は、送信者の枠しだいで自分のプロフィールを書き換えられる | MEDIUM | S | active |  |  |
+| ACNL-F0961 | host drop は、自分で許可して全員へ配る改造。相手にも届くが、拾う操作では鍵が早く外れる | MEDIUM | S | active |  |  |
