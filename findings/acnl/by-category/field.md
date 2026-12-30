@@ -28,7 +28,7 @@
 | ACNL-F0085 | F-47 `0x596890` の実態 — 踏みつけ処理 `FieldObj_TrampleAt` — `HIGH` | `REFERENCES/CHEATS/outdoor.txt` の「歩いた場所の物を消す」が書き換えるアドレス。 | HIGH | ? |  |  |
 | ACNL-F0099 | F-61: `REFERENCES/CHEATS/drop.cpp` の「host drop」の正体 | confidence: **HIGH**（静的解析。素の命令・分岐先・Vapecord の表が三方で一致） | HIGH | ? |  | 訂正あり |
 | ACNL-F0100 | F-62: チート「ドロップ16x16」（`REFERENCES/CHEATS/drop.txt`） | confidence: **HIGH**（静的解析。off ブロック 113 word が実バイナリと完全一致し、 | HIGH | ? |  |  |
-| ACNL-F0101 | F-63: `REFERENCES/CHEATS/drop.txt` の「host drop」— `drop.cpp` にない 6 行 | confidence: **HIGH**（静的解析。素の命令・分岐先・Vapecord の表・ID 一覧が整合） | HIGH | ? |  |  |
+| ACNL-F0101 | F-63: `REFERENCES/CHEATS/drop.txt` の「host drop」— `drop.cpp` にない 6 行 | confidence: **HIGH**（静的解析。素の命令・分岐先・Vapecord の表・ID 一覧が整合） | HIGH | ? |  | 訂正あり |
 | ACNL-F0103 | F-65: 通常ドロップの入口と、種別を変える AR コード | confidence: **HIGH**（静的解析。チートの復元値と逆コンパイルが一致）/ 実機未検証 | HIGH | ? |  |  |
 | ACNL-F0131 | F-93: ドロップの可否判定は 2 段。F-65 コード B が無効だった理由 | confidence: **HIGH**（実機で検証。コード A・B の結果が予測と一致／不一致を確定させた） | HIGH | ? |  |  |
 | ACNL-F0386 | F-358（2026-09-08）: `BsFgProc::Setup` の正体 — `fgobj::Proc` のセットアップ段（＋しずえ会話スキップの下調べ） | confidence: **MEDIUM〜HIGH（静的のみ）**。**この作業中デバッガは切断されていた**（`is_debugger_on()==False`）。 | MEDIUM | ? |  |  |
