@@ -967,3 +967,6 @@
 | ACNL-F0963 | 島でフレンド登録ができないのは、通信相手の一覧が通信の種類 2 で別の道に入るため | MEDIUM | S | active |  |  |
 | ACNL-F0964 | 通信相手の IP アドレスは、相手 1 人ごとの Station（0x78 間隔）に入る | MEDIUM | S | active |  |  |
 | ACNL-F0965 | 島の自動募集は、参加に失敗すると探し直し、上限を超えると自分の島を作る | MEDIUM | S | active |  |  |
+| ACNL-F0966 | 自分で作った島も、着くまでに自動の募集から見つかる状態になる | MEDIUM | S | active |  |  |
+| ACNL-F0967 | 持ち主を指定した参加は FindByOwner で、Pretendo の公開ソースは対応していない | MEDIUM | S | active |  |  |
+| ACNL-F0968 | 島への参加が途中で消えても、参加を認める前なら、いる側はエラーにならない | MEDIUM | S | active |  |  |

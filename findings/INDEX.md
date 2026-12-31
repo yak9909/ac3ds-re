@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 963 | 876 |
+| acnl | 966 | 879 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -20,7 +20,7 @@
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
-| acnl | network | 52 |
+| acnl | network | 55 |
 | acnl | render | 175 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
@@ -1520,6 +1520,9 @@
 - ACNL-F0963 島でフレンド登録ができないのは、通信相手の一覧が通信の種類 2 で別の道に入るため
 - ACNL-F0964 通信相手の IP アドレスは、相手 1 人ごとの Station（0x78 間隔）に入る
 - ACNL-F0965 島の自動募集は、参加に失敗すると探し直し、上限を超えると自分の島を作る
+- ACNL-F0966 自分で作った島も、着くまでに自動の募集から見つかる状態になる
+- ACNL-F0967 持ち主を指定した参加は FindByOwner で、Pretendo の公開ソースは対応していない
+- ACNL-F0968 島への参加が途中で消えても、参加を認める前なら、いる側はエラーにならない
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1793,6 +1796,7 @@
 - acnl_jpn_v15 0x003B0000: ACNL-F0332, ACNL-F0333
 - acnl_jpn_v15 0x003CD6B0: ACNL-F0942, ACNL-F0945
 - acnl_jpn_v15 0x00400040: ACNL-F0216, ACNL-F0293, ACNL-F0294
+- acnl_jpn_v15 0x004499B0: ACNL-F0944, ACNL-F0968
 - acnl_jpn_v15 0x00463E24: ACNL-F0005, ACNL-F0006, ACNL-F0148, ACNL-F0176, ACNL-F0199, ACNL-F0320, ACNL-F0409, ACNL-F0413
 - acnl_jpn_v15 0x00483020: ACNL-F0723, ACNL-F0742
 - acnl_jpn_v15 0x0048D000: ACNL-F0132, ACNL-F0138
@@ -1910,16 +1914,16 @@
 - acnl_jpn_v15 0x004F1CE4: ACNL-F0123, ACNL-F0149, ACNL-F0191, ACNL-F0197, ACNL-F0452, ACNL-F0500
 - acnl_jpn_v15 0x004F2334: ACNL-F0149, ACNL-F0500, ACNL-F0560
 - acnl_jpn_v15 0x0050E178: ACNL-F0919, ACNL-F0932
-- acnl_jpn_v15 0x0050FC8C: ACNL-F0935, ACNL-F0939
+- acnl_jpn_v15 0x0050FC8C: ACNL-F0935, ACNL-F0939, ACNL-F0966
 - acnl_jpn_v15 0x00510114: ACNL-F0919, ACNL-F0938
 - acnl_jpn_v15 0x00511680: ACNL-F0919, ACNL-F0932
 - acnl_jpn_v15 0x00511A84: ACNL-F0942, ACNL-F0965
 - acnl_jpn_v15 0x005122D4: ACNL-F0920, ACNL-F0937, ACNL-F0942, ACNL-F0965
-- acnl_jpn_v15 0x005129F4: ACNL-F0919, ACNL-F0938
-- acnl_jpn_v15 0x00512E80: ACNL-F0940, ACNL-F0944
-- acnl_jpn_v15 0x00513328: ACNL-F0920, ACNL-F0937, ACNL-F0965
+- acnl_jpn_v15 0x005129F4: ACNL-F0919, ACNL-F0938, ACNL-F0967
+- acnl_jpn_v15 0x00512E80: ACNL-F0940, ACNL-F0944, ACNL-F0968
+- acnl_jpn_v15 0x00513328: ACNL-F0920, ACNL-F0937, ACNL-F0965, ACNL-F0966
 - acnl_jpn_v15 0x0051355C: ACNL-F0918, ACNL-F0935
-- acnl_jpn_v15 0x00513C28: ACNL-F0920, ACNL-F0939
+- acnl_jpn_v15 0x00513C28: ACNL-F0920, ACNL-F0939, ACNL-F0966
 - acnl_jpn_v15 0x00513CC4: ACNL-F0920, ACNL-F0935
 - acnl_jpn_v15 0x005148A4: ACNL-F0919, ACNL-F0932
 - acnl_jpn_v15 0x00515830: ACNL-F0940, ACNL-F0944, ACNL-F0945
@@ -2114,6 +2118,7 @@
 - acnl_jpn_v15 0x005CD3D8: ACNL-F0514, ACNL-F0854, ACNL-F0855
 - acnl_jpn_v15 0x005CD544: ACNL-F0505, ACNL-F0514
 - acnl_jpn_v15 0x005CD55C: ACNL-F0511, ACNL-F0512, ACNL-F0514
+- acnl_jpn_v15 0x005CD7D8: ACNL-F0815, ACNL-F0968
 - acnl_jpn_v15 0x005CD970: ACNL-F0026, ACNL-F0409
 - acnl_jpn_v15 0x005CE29C: ACNL-F0025, ACNL-F0026, ACNL-F0409
 - acnl_jpn_v15 0x005D58C8: ACNL-F0495, ACNL-F0913
@@ -2129,11 +2134,12 @@
 - acnl_jpn_v15 0x006109C4: ACNL-F0562, ACNL-F0692
 - acnl_jpn_v15 0x00611928: ACNL-F0692, ACNL-F0886
 - acnl_jpn_v15 0x00616460: ACNL-F0726, ACNL-F0727
-- acnl_jpn_v15 0x00616B1C: ACNL-F0945, ACNL-F0946
+- acnl_jpn_v15 0x00616B1C: ACNL-F0945, ACNL-F0946, ACNL-F0968
 - acnl_jpn_v15 0x00616E10: ACNL-F0440, ACNL-F0441, ACNL-F0949
 - acnl_jpn_v15 0x00617560: ACNL-F0931, ACNL-F0941, ACNL-F0942
 - acnl_jpn_v15 0x00617B48: ACNL-F0941, ACNL-F0943
 - acnl_jpn_v15 0x00617E74: ACNL-F0930, ACNL-F0943, ACNL-F0958
+- acnl_jpn_v15 0x00618074: ACNL-F0942, ACNL-F0967
 - acnl_jpn_v15 0x0061849C: ACNL-F0440, ACNL-F0949
 - acnl_jpn_v15 0x006189A0: ACNL-F0933, ACNL-F0941, ACNL-F0943, ACNL-F0946, ACNL-F0948
 - acnl_jpn_v15 0x00619AA0: ACNL-F0946, ACNL-F0947
@@ -2149,6 +2155,7 @@
 - acnl_jpn_v15 0x0061FE5C: ACNL-F0441, ACNL-F0958
 - acnl_jpn_v15 0x00620174: ACNL-F0941, ACNL-F0960
 - acnl_jpn_v15 0x006203E8: ACNL-F0933, ACNL-F0941
+- acnl_jpn_v15 0x00623504: ACNL-F0940, ACNL-F0967
 - acnl_jpn_v15 0x00623544: ACNL-F0940, ACNL-F0945, ACNL-F0951
 - acnl_jpn_v15 0x0062628C: ACNL-F0943, ACNL-F0952
 - acnl_jpn_v15 0x006266F4: ACNL-F0943, ACNL-F0946
@@ -2522,7 +2529,7 @@
 - acnl/field: 81件
 - acnl/input: 17件
 - acnl/item: 48件
-- acnl/network: 52件
+- acnl/network: 55件
 - acnl/render: 175件
 - acnl/save: 11件
 - acnl/sound: 12件
