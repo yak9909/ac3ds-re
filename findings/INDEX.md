@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 961 | 874 |
+| acnl | 963 | 876 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -20,7 +20,7 @@
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
-| acnl | network | 50 |
+| acnl | network | 52 |
 | acnl | render | 175 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
@@ -1518,6 +1518,8 @@
 - ACNL-F0961 host drop は、自分で許可して全員へ配る改造。相手にも届くが、拾う操作では鍵が早く外れる
 - ACNL-F0962 地面の品の拾い方を決める分かれ道と、拾い方を変える改造コードの働き
 - ACNL-F0963 島でフレンド登録ができないのは、通信相手の一覧が通信の種類 2 で別の道に入るため
+- ACNL-F0964 通信相手の IP アドレスは、相手 1 人ごとの Station（0x78 間隔）に入る
+- ACNL-F0965 島の自動募集は、参加に失敗すると探し直し、上限を超えると自分の島を作る
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1911,10 +1913,11 @@
 - acnl_jpn_v15 0x0050FC8C: ACNL-F0935, ACNL-F0939
 - acnl_jpn_v15 0x00510114: ACNL-F0919, ACNL-F0938
 - acnl_jpn_v15 0x00511680: ACNL-F0919, ACNL-F0932
-- acnl_jpn_v15 0x005122D4: ACNL-F0920, ACNL-F0937, ACNL-F0942
+- acnl_jpn_v15 0x00511A84: ACNL-F0942, ACNL-F0965
+- acnl_jpn_v15 0x005122D4: ACNL-F0920, ACNL-F0937, ACNL-F0942, ACNL-F0965
 - acnl_jpn_v15 0x005129F4: ACNL-F0919, ACNL-F0938
 - acnl_jpn_v15 0x00512E80: ACNL-F0940, ACNL-F0944
-- acnl_jpn_v15 0x00513328: ACNL-F0920, ACNL-F0937
+- acnl_jpn_v15 0x00513328: ACNL-F0920, ACNL-F0937, ACNL-F0965
 - acnl_jpn_v15 0x0051355C: ACNL-F0918, ACNL-F0935
 - acnl_jpn_v15 0x00513C28: ACNL-F0920, ACNL-F0939
 - acnl_jpn_v15 0x00513CC4: ACNL-F0920, ACNL-F0935
@@ -2135,6 +2138,8 @@
 - acnl_jpn_v15 0x006189A0: ACNL-F0933, ACNL-F0941, ACNL-F0943, ACNL-F0946, ACNL-F0948
 - acnl_jpn_v15 0x00619AA0: ACNL-F0946, ACNL-F0947
 - acnl_jpn_v15 0x00619D9C: ACNL-F0940, ACNL-F0945, ACNL-F0951
+- acnl_jpn_v15 0x00619E80: ACNL-F0950, ACNL-F0965
+- acnl_jpn_v15 0x0061CEA8: ACNL-F0930, ACNL-F0965
 - acnl_jpn_v15 0x0061CEE0: ACNL-F0930, ACNL-F0957
 - acnl_jpn_v15 0x0061E444: ACNL-F0947, ACNL-F0952
 - acnl_jpn_v15 0x0061EDB0: ACNL-F0935, ACNL-F0936
@@ -2517,7 +2522,7 @@
 - acnl/field: 81件
 - acnl/input: 17件
 - acnl/item: 48件
-- acnl/network: 50件
+- acnl/network: 52件
 - acnl/render: 175件
 - acnl/save: 11件
 - acnl/sound: 12件
