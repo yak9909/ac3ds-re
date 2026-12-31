@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 959 | 872 |
+| acnl | 961 | 874 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -16,11 +16,11 @@
 |---|---|---|
 | acnl | _product | 215 |
 | acnl | actor | 49 |
-| acnl | field | 80 |
+| acnl | field | 81 |
 | acnl | input | 17 |
 | acnl | item | 48 |
 | acnl | misc | 2 |
-| acnl | network | 49 |
+| acnl | network | 50 |
 | acnl | render | 175 |
 | acnl | save | 11 |
 | acnl | sound | 12 |
@@ -1516,6 +1516,8 @@
 - ACNL-F0959 通常パケット0x6Dは、送信者を確かめずに任意のマイデザインを写す・入れ替える・初期化する
 - ACNL-F0960 転送種別14・6・11の受信は、送信者の枠しだいで自分のプロフィールを書き換えられる
 - ACNL-F0961 host drop は、自分で許可して全員へ配る改造。相手にも届くが、拾う操作では鍵が早く外れる
+- ACNL-F0962 地面の品の拾い方を決める分かれ道と、拾い方を変える改造コードの働き
+- ACNL-F0963 島でフレンド登録ができないのは、通信相手の一覧が通信の種類 2 で別の道に入るため
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1763,6 +1765,7 @@
 - acnl_jpn_v15 0x002FF92C: ACNL-F0388, ACNL-F0819, ACNL-F0871
 - acnl_jpn_v15 0x00300A84: ACNL-F0810, ACNL-F0844
 - acnl_jpn_v15 0x003046C0: ACNL-F0878, ACNL-F0916
+- acnl_jpn_v15 0x00305F54: ACNL-F0904, ACNL-F0963
 - acnl_jpn_v15 0x0030744C: ACNL-F0885, ACNL-F0900, ACNL-F0903
 - acnl_jpn_v15 0x00307D08: ACNL-F0128, ACNL-F0129
 - acnl_jpn_v15 0x00308110: ACNL-F0387, ACNL-F0388
@@ -1779,7 +1782,9 @@
 - acnl_jpn_v15 0x00317CFC: ACNL-F0452, ACNL-F0453, ACNL-F0457, ACNL-F0559
 - acnl_jpn_v15 0x0031DECC: ACNL-F0483, ACNL-F0810
 - acnl_jpn_v15 0x0031E2B0: ACNL-F0483, ACNL-F0810
-- acnl_jpn_v15 0x0032248C: ACNL-F0422, ACNL-F0485, ACNL-F0486
+- acnl_jpn_v15 0x003223AC: ACNL-F0486, ACNL-F0962
+- acnl_jpn_v15 0x0032248C: ACNL-F0422, ACNL-F0485, ACNL-F0486, ACNL-F0962
+- acnl_jpn_v15 0x00326720: ACNL-F0771, ACNL-F0962
 - acnl_jpn_v15 0x00329994: ACNL-F0502, ACNL-F0601
 - acnl_jpn_v15 0x0033E4A4: ACNL-F0473, ACNL-F0810
 - acnl_jpn_v15 0x003533D0: ACNL-F0723, ACNL-F0737, ACNL-F0738, ACNL-F0740, ACNL-F0742
@@ -2509,10 +2514,10 @@
 
 - acnl/_product: 215件
 - acnl/actor: 49件
-- acnl/field: 80件
+- acnl/field: 81件
 - acnl/input: 17件
 - acnl/item: 48件
-- acnl/network: 49件
+- acnl/network: 50件
 - acnl/render: 175件
 - acnl/save: 11件
 - acnl/sound: 12件
