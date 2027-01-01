@@ -970,3 +970,6 @@
 | ACNL-F0966 | 自分で作った島も、着くまでに自動の募集から見つかる状態になる | MEDIUM | S | active |  |  |
 | ACNL-F0967 | 持ち主を指定した参加は FindByOwner で、Pretendo の公開ソースは対応していない | MEDIUM | S | active |  |  |
 | ACNL-F0968 | 島への参加が途中で消えても、参加を認める前なら、いる側はエラーにならない | MEDIUM | S | active |  |  |
+| ACNL-F0969 | 村名は村と住人ごとに別々に保存され、村の一致は番号と村名の両方で調べる | MEDIUM | S | active |  |  |
+| ACNL-F0970 | 手紙と住民の記録は村名の写しを持ち、古い名前のままだと別の村の物と判定される | MEDIUM | S | active |  |  |
+| ACNL-F0971 | 保存の作業の種類と、ベストフレンドのファイルだけを書く命令 | MEDIUM | S | active |  |  |
