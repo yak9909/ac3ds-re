@@ -6,7 +6,7 @@
 
 | scope | 件数 | active |
 |---|---|---|
-| acnl | 966 | 879 |
+| acnl | 968 | 881 |
 | hhd | 20 | 9 |
 | 3ds | 0 | 0 |
 
@@ -22,7 +22,7 @@
 | acnl | misc | 2 |
 | acnl | network | 55 |
 | acnl | render | 175 |
-| acnl | save | 11 |
+| acnl | save | 13 |
 | acnl | sound | 12 |
 | acnl | system | 64 |
 | acnl | text | 65 |
@@ -1523,6 +1523,8 @@
 - ACNL-F0966 自分で作った島も、着くまでに自動の募集から見つかる状態になる
 - ACNL-F0967 持ち主を指定した参加は FindByOwner で、Pretendo の公開ソースは対応していない
 - ACNL-F0968 島への参加が途中で消えても、参加を認める前なら、いる側はエラーにならない
+- ACNL-F0969 村名は村と住人ごとに別々に保存され、村の一致は番号と村名の両方で調べる
+- ACNL-F0970 手紙と住民の記録は村名の写しを持ち、古い名前のままだと別の村の物と判定される
 - HHD-F0001 慣性と、選択枠・ボタンの縞の合成（2026-10-05、MEDIUM〜HIGH: 静的 + HHD のスクショ 2 枚で合成の意味を照合）
 - HHD-F0002 髪のページ送り — ドラッグ・弾き・滑りの規則（2026-10-05、MEDIUM: 静的のみ。定数はすべて逆アセンブルの即値・リテラル）
 - HHD-F0003 髪・目の形の番号 → モデルのファイル（2026-10-05、MEDIUM: 静的のみ。ACNL のファイル名と照合）
@@ -1766,6 +1768,7 @@
 - acnl_jpn_v15 0x002FCE5C: ACNL-F0085, ACNL-F0465
 - acnl_jpn_v15 0x002FD064: ACNL-F0465, ACNL-F0843
 - acnl_jpn_v15 0x002FEB60: ACNL-F0106, ACNL-F0592, ACNL-F0746, ACNL-F0871, ACNL-F0931, ACNL-F0934, ACNL-F0941, ACNL-F0953
+- acnl_jpn_v15 0x002FEBF8: ACNL-F0953, ACNL-F0969
 - acnl_jpn_v15 0x002FEE38: ACNL-F0060, ACNL-F0092, ACNL-F0465
 - acnl_jpn_v15 0x002FF92C: ACNL-F0388, ACNL-F0819, ACNL-F0871
 - acnl_jpn_v15 0x00300A84: ACNL-F0810, ACNL-F0844
@@ -2009,6 +2012,7 @@
 - acnl_jpn_v15 0x0056A0EC: ACNL-F0522, ACNL-F0524
 - acnl_jpn_v15 0x0056A970: ACNL-F0093, ACNL-F0098
 - acnl_jpn_v15 0x0056C5BC: ACNL-F0093, ACNL-F0098
+- acnl_jpn_v15 0x0056D46C: ACNL-F0936, ACNL-F0969
 - acnl_jpn_v15 0x0056D66C: ACNL-F0122, ACNL-F0625, ACNL-F0907
 - acnl_jpn_v15 0x0056DAE4: ACNL-F0122, ACNL-F0625
 - acnl_jpn_v15 0x0056DE24: ACNL-F0122, ACNL-F0623, ACNL-F0625, ACNL-F0638, ACNL-F0907
@@ -2531,7 +2535,7 @@
 - acnl/item: 48件
 - acnl/network: 55件
 - acnl/render: 175件
-- acnl/save: 11件
+- acnl/save: 13件
 - acnl/sound: 12件
 - acnl/system: 64件
 - acnl/text: 65件
